@@ -1,0 +1,293 @@
+
+An ability card (also known as card) is a card that is assigned an ability, some extra skills and auto-abilities, and creates skillseeds post-battle. 
+Players may equip up to four ability cards per deck, and may choose another player's rental card in permitted areas. These will determine the abilities they have access to during battle.  
+## Contents  
+1 Types 
+2 Card level 
+3 Ability level 
+4 Extra skill 
+5 Skillseed 
+6 Selling Price  
+6.1 Base Dropped Cards Sell Price 
+6.2 Base Summoned Cards Sell Price   
+7 Release  
+7.1 Dropped Cards 
+7.2 Summoned Cards 
+7.3 Event Summon Cards 
+7.4 Item Exchange Cards   
+8 See also 
+9 References    
+## Types[] 
+Ability cards are categorized into two major types:  
+Summoned — Cards obtained via the Summon Cards menu using Summon Tickets and Supreme Tickets. Certain event cards sent to the present box also count as summoned. Further copies can be obtained in the Ability Shop using Ability Tickets. 
+Drops — Cards obtained via fiend drops, or trading in Sicarius component drops at the Item Exchange. 
+Exceptions: PuPu cards are fiend drops that can be obtained in the Ability Shop.  
+## Card level[] 
+Displayed to the top-right corner of the ability card and its thumbnail. 
+A player may equip up to four ability cards in a deck. The sum of equipped cards' level determines the deck's level, which in turn determines the deck's base attributes (HP, Attack, Break Power, and Magic). 
+The maximum card level of an ability card is determined by its rarity (★), and completion of specific story regions.  
+  | [colspan=5]Ability Card Rarity   | [colspan=2]Completion Requirement  
+  | ★1  | ★2  | ★3  | ★4  | ★5  | Chapter  | Area  
+  | 8  | 12  | 16  | 24  | N/A  | N/A  | N/A  
+  | 11  | 17  | 21  | 30  | 38  | Chapter 1  | Castle Cornelia  
+  | 14  | 22  | 26  | 36  | 44  | Chapter 2  | Teleport Stone Shrine  
+  | 17  | 26  | 30  | 42  | 50  | Chapter 3, Part 1[1]  | Queen's Keep  
+  | 20  | 30  | 35  | 48  | 56  | Chapter 3, Part 2[2]  | Teleport Stone Shrine  
+  | 20  | 35  | 40  | 54  | 62  | Chapter 4, Part 1  | Mogheim  
+  | 20  | 40  | 45  | 60  | 68  | Chapter 4, Part 2[3]  | Teleport Stone Shrine  
+  | 20  | 40  | 48  | 63  | 71  | Chapter 5, Part 1[4]  | Eddies of Fate  
+  | 20  | 40  | 50  | 66  | 74  | Chapter 5, Part 2[5]  | Teleport Stone Shrine  
+  | 20  | 40  | 50  | 70  | 80  | Chapter 8[6]  | Gate of Hope  
+## Ability level[] 
+Displayed to the right side of the ability name, the ability level (Lv.) determines the damage dealt to the enemy's HP and Break gauge, and eligibility of unlocking extra skills. Ability level is increased by fusing with ability cards of the same kind. Maximum ability level is increased by Card Augmentation.  
+  | Rarity  | Max Lv.
+(non-material)  | Max Lv.
+(support)  
+  | ★1  | 2  | 2  
+  | ★2  | 4  | 3  
+  | ★3  | 6  | 4  
+  | ★4  | 8  | 5  
+  | ★5  | 10  | 6  
+Ability cards without an ability are mainly material cards and egg cards.  
+## Extra skill[] Main article: Extra skill 
+Extra skills are the skills that appear as small square icons under the ability's stats. Not to be confused with auto-abilities, which are unlocked with fractals and appear on the second page in a list. Extra skills are counted as part of the card effect and are active even during rental; auto-abilities are bonus effects that are not active during rental. 
+The extra skills has 3 states:  
+Blacked out — This means the requirement for unlocking the skill has not been met. The skill is inactive and can not be unlocked. You need to raise the ability to the required level before any usage is counted towards the unlock. Even using Extranger will not unlock it. 
+Grayed out — This means the skill is inactive but can be unlocked through usage. Continue to use the ability in battle to unlock it. Using an Extranger will unlock the next skill immediately. Multiple skills are always unlocked one at a time, from left to right. 
+Lit up — This means the skill is active and nothing more needs to be done. 
+Make sure that the ability level requirement is met before trying to unlock it. 
+Ability cards that do not have extra skills are mainly scrolls and cards without an ability.  
+## Skillseed[] 
+Non-material ability cards have skillseed "nodes" that determine the number and type of skillseeds a player is rewarded at the end of battle. Each node gives 1 skillseed, and may be unlocked to give more. Ability cards may create up to two elements of skillseeds.  
+  | Rarity  | Node count  | Seeds per unlocked node  | Total skillseeds  
+  | ★1  | 4  | 3  | 12  
+  | ★2  | 5  | 3  | 15  
+  | ★3  | 6  | 4  | 24  
+  | ★4  | 7  | 4  | 28  
+  | ★5  | 8  | 7  | 56  
+## Selling Price[] 
+Each ability card can be sold through the Sell Cards option in Cards menu; Dropped Cards can be sold for Gil, while Summon Cards can be sold for Ability Tickets and Gil.  
+## Base Dropped Cards Sell Price[] 
+  | Rarity   | Offensive/Materials   | Support  
+  | 1★   | 200 Gil   | 300 Gil  
+  | 2★   | 400 Gil   | 600 Gil  
+  | 3★   | 1,200 Gil   | 1,800 Gil  
+  | 4★   | 1,800 Gil   | 3,600 Gil  
+## Base Summoned Cards Sell Price[] 
+  | [rowspan=2]Rarity   | [colspan=2]Offensive   | [colspan=2]Support Cards  
+  | Gil   | Ability Tickets   | Gil   | Ability Tickets  
+  | ★3   | 3,000 Gil   | 2 Tickets   | 4,500 Gil   | 2 Tickets  
+  | ★4   | 6,000 Gil   | 4 Tickets   | 9,000 Gil   | 4 Tickets  
+  | ★5   | 10,000 Gil   | 7 Tickets   | 15,000 Gil   | 7 Tickets  
+## Release[] 
+The two types of ability cards are released at different times. Dropped Cards are released with the release of Locations and Events, while the Summon Cards are released in Batches.  
+## Dropped Cards[] 
+  | Chapter Name   | Release Date  
+  | Chapter I: Blank Slate   | August 3rd, 2016  
+  | Chapter II: Hope and Prophecy   | August 3rd, 2016  
+  | Chapter III: Chaos and the Crown, Part 1   | October 6th, 2016  
+  | Chapter III: Chaos and the Crown, Part 2   | December 7th, 2016  
+  | Chapter IV Prologue: A New Light   | January 9th, 2017  
+  | Chapter IV: Doubt and Illusion, Part 1   | January 23th, 2017  
+  | Chapter IV: Doubt and Illusion, Part 2   | March 2nd, 2017  
+  | Chapter V: The First Warrior, Part 1   | June 1st, 2017  
+  | Chapter V: The First Warrior, Part 2   | July 2nd, 2017  
+  | Chapter VI: Bewitching Memories, Part 1   | October 3rd, 2017  
+  | Chapter VI: Bewitching Memories, Part 2   | November 2nd, 2017  
+  | Chapter VII: Light of Hope, Part 1   | March 9th, 2018  
+  | Chapter VII: Light of Hope, Part 2   | March 20th, 2018  
+  | Last Chapter: Closing the Loop‎‎   | May 7th, 2018  
+  | Event Name  | Release Date  | Information  
+  | PuPu Attacks!   | August 13th, 2016   | Special Event: PuPu Attacks!  
+  | Adamanterrapin Terror   | August 20th, 2016   | Battle Tower I: Adamanterrapin Terror  
+  | Chocobocalypse   | September 15th, 2016   | Special Event: Chocobocalypse  
+  | Dahaka Assault   | September 22nd, 2016   | Battle Tower II: Dahaka Assault  
+  | Omega and The Azure Witch   | October 27th, 2016   | Battle Tower III: Omega and The Azure Witch  
+  | Collective Limit Break   | November 17th, 2016   | Special Event: Collective Limit Break  
+  | Karma Season   | November 24th, 2016   | Battle Tower IV: Karma Season  
+  | Ultros Ultimatum   | December 29th, 2016   | Battle Tower V: Ultros Ultimatum  
+  | The Dark Moogles   | January 17th, 2017   | Special Event: The Dark Moogles  
+  | Gilgamesh's Challenge   | January 28th, 2017   | Battle Tower VI: Gilgamesh's Challenge  
+  | Eclipse Contact   | February 7th, 2017   | Special Event: Eclipse Contact  
+  | PuPu Strikes Back!   | March 14th, 2017   | Special Event: PuPu Strikes Back!  
+  | Scorpion Sting   | March 24th, 2017   | Battle Tower VII: Scorpion Sting  
+  | Solo Limit Break   | April 4th, 2017   | Special Event: Solo Limit Break  
+  | Terra Battle: Symphony of Reverie   | April 17th, 2017   | Special Event: Terra Battle: Symphony of Reverie  
+  | Aggregate Aggression   | April 21st, 2017   | Battle Tower VIII: Aggregate Aggression  
+  | Inferno Arena   | June 15th, 2017   | Battle Tower IX: Inferno Arena  
+  | FFXII: Light of the Skies   | July 12th, 2017   | Special Event: FFXII: Light of the Skies  
+  | FFXII: The Seraph's Blessing   | July 21st, 2017   | Battle Tower X: FFXII: The Seraph's Blessing  
+  | [rowspan=2]First Anniversary   | August 2nd, 2017   | Special Event: First Anniversary Part I  
+  | August 16th, 2017   | Special Event: First Anniversary Part II  
+  | Anniversary Ifrit & Shiva   | August 23rd, 2017   | Battle Tower XI: Anniversary Ifrit & Shiva  
+  | [rowspan=2]FFXIII: Lightning Resurrection   | September 5th, 2017   | Special Event: FFXIII: Lightning Resurrection, Part 1  
+  | September 15th, 2017   | Special Event: FFXIII: Lightning Resurrection, Part 2  
+  | FFXIII: Lightning's Shadow   | September 23rd, 2017   | Battle Tower XII: FFXIII: Lightning's Shadow  
+  | Dahaka Returns!   | October 24th, 2017   | Battle Tower XIII: Dahaka Returns!  
+  | Omega and the Azure Witch's Revenge   | November 21st, 2017   | Battle Tower XIV: Omega and the Azure Witch's Revenge  
+  | FFVII: Eclipse Contact   | December 2nd, 2017   | Special Event: Eclipse Contact Returns!  
+  | Aggregate Aggression 2017   | December 22nd, 2017   | Battle Tower XV: Aggregate Aggression 2017  
+  | Infidel Arena   | January 22nd, 2018   | Battle Tower XVI: Infidel Arena  
+  | FFVII: Fatal Calling   | February 1st, 2018   | Special Event: Fatal Calling  
+  | FFVII: Last Calling   | February 22nd, 2018   | Battle Tower XVII: FFVII: Last Calling   
+## Summoned Cards[] 
+  | Batch Number   | Release Date   | Information  
+  | Batch I   | August 3rd, 2016   | Batch I  
+  | Batch II   | August 13th, 2016   | Batch II  
+  | Batch III   | September 1st, 2016   | Batch III  
+  | Batch IV   | October 5th, 2016   | Batch IV  
+  | Batch V   | November 24th, 2016   | Batch V (top)  
+  | Batch VI   | December 7th, 2016   | Batch VI  
+  | Batch VII   | January 23rd, 2017   | Batch VII  
+  | Batch March 2017 I   | March 2nd, 2017   | March 2017 Batch I  
+  | Batch March 2017 II   | March 9th, 2017   | March 2017 Batch II  
+  | Batch April 2017 I   | April 4th, 2017   | April 2017 Batch I  
+  | Batch April 2017 II   | April 17th, 2017   | April 2017 Batch II  
+  | Batch May 2017 I   | May 2nd, 2017   | May 2017 Batch I  
+  | Batch May 2017 II   | May 16th, 2017   | May 2017 Batch II  
+  | Batch June 2017 I   | June 1st, 2017   | June 2017 Batch I  
+  | Batch June 2017 II   | June 15th, 2017   | June 2017 Batch II  
+  | Batch July 2017 I   | July 2nd, 2017   | July 2017 Batch I  
+  | Batch July 2017 II   | July 21st, 2017   | July 2017 Batch II  
+  | Batch August 2017 I   | August 2nd, 2017   | August 2017 Batch I  
+  | Batch August 2017 II   | August 16th, 2017   | August 2017 Batch II  
+  | Batch September 2017 I   | September 5th, 2017   | September 2017 Batch I  
+  | Batch September 2017 II   | September 15th, 2017   | September 2017 Batch II  
+  | Batch October 2017 I   | October 3rd, 2017   | October 2017 Batch I  
+  | Batch October 2017 II   | October 16th, 2017   | October 2017 Batch II  
+  | Batch November 2017 I   | November 2nd, 2017   | November 2017 Batch I  
+  | Batch November 2017 II   | November 16th, 2017   | November 2017 Batch II  
+  | Batch December 2017 I   | December 2nd, 2017   | December 2017 Batch I  
+  | Batch December 2017 II   | December 17th, 2017   | December 2017 Batch II  
+  | Batch January 2018 I   | January 1st, 2018   | January 2018 Batch I  
+  | Batch January 2018 II   | January 17th, 2018   | January 2018 Batch II  
+  | Batch February 2018 I   | February 1st, 2018   | February 2018 Batch I  
+  | Batch February 2018 II   | February 15th, 2018   | February 2018 Batch II  
+  | Batch March 2018 Cait Sith   | March 2nd, 2018   | Boosted Greater Summon Featuring Caith Sith  
+  | Batch March 2018 I   | March 9th, 2018   | March 2018 Batch I  
+  | Batch March 2018 II   | March 20th, 2018   | March 2018 Batch II  
+  | Batch April 2018 Sazh   | April 1st, 2018   | Boosted Greater Summon Featuring Sazh  
+  | Batch April 2018 Nabaat   | April 11th, 2018   | Boosted Greater Summon Featuring Nabaat  
+  | Batch April 2018 Vesna Krasna   | April 21st, 2018   | Boosted Greater Summon Featuring Vesna Krasna  
+  | Batch May 2018 Eorzean Paladin   | May 1st, 2018   | Boosted Greater Summon Featuring Eorzean Paladin  
+  | Batch May 2018 Eorzean Bard   | May 11th, 2018   | Boosted Greater Summon Featuring Eorzean Bard  
+  | Batch May 2018 Crimson Archer   | May 22nd, 2018   | Boosted Greater Summon Featuring Crimson Archer  
+  | Batch June 2018 Nachtflug   | June 1st, 2018   | Boosted Greater Summon Featuring Nachtflug  
+  | Batch June 2018 Primeval Witch   | June 11th, 2018   | Boosted Greater Summon Featuring Primeval Witch  
+  | Batch June 2018 Prima Donna   | June 21st, 2018   | Boosted Greater Summon Featuring Prima Donna  
+  | Batch July 2018 Beach Queen   | July 1st, 2018   | Boosted Greater Summon Featuring Beach Queen  
+  | Batch July 2018 Deep Diver   | July 11th, 2018   | Boosted Greater Summon Featuring Deep Diver  
+  | Batch July 2018 Mellow Mermaid   | July 21st, 2018   | Boosted Greater Summon Featuring Mellow Mermaid  
+  | Batch August 2018 Tidus & Auron   | August 1st, 2018   | Boosted Greater Summon Featuring Tidus & Auron  
+  | Batch August 2018 Ascetic   | August 11th, 2018   | Boosted Greater Summon Featuring Ascetic  
+  | Batch August 2018 Proud Cygnus   | August 21st, 2018   | Boosted Greater Summon Featuring Proud Cygnus  
+  | Batch September 2018 Yuna & Rikku   | September 1st, 2018   | Boosted Greater Summon Featuring Yuna & Rikku  
+  | Batch September 2018 Vana'diel Geomancer   | September 11th, 2018   | Boosted Greater Summon Featuring Vana'diel Geomancer  
+  | Batch September 2018 Vana'diel Monk   | September 21st, 2018   | Boosted Greater Summon Featuring Vana'diel Monk  
+  | Batch October 2018 Shorn One   | October 1st, 2018   | Boosted Greater Summon Featuring Shorn One  
+  | Batch October 2018 Skyseer   | October 16th, 2018   | Boosted Greater Summon Featuring Skyseer  
+  | Batch November 2018 Nightwalker   | November 1st, 2018   | Boosted Greater Summon Featuring Nightwalker  
+  | Batch November 2018 Gambler   | November 15th, 2018   | Boosted Greater Summon Featuring Gambler  
+  | Batch December 2018 Yuffie   | December 1st, 2018   | Boosted Greater Summon Featuring Yuffie  
+  | Batch December 2018 Tifa & Vincent   | December 17th, 2018   | Boosted Greater Summon Featuring Tifa & Vincent  
+  | Batch January 2019 Wild Rider   | January 1st, 2019   | Boosted Greater Summon Featuring Wild Rider  
+  | Batch January 2019 Jet Stunner   | January 15th, 2019   | Boosted Greater Summon Featuring Jet Stunner  
+  | Batch February 2019 Kefka   | February 1st, 2019   | Boosted Greater Summon Featuring Kefka  
+  | Batch February 2019 Terra   | February 15th, 2019   | Boosted Greater Summon Featuring Terra  
+  | Batch March 2019 Gardien   | March 1st, 2019   | Boosted Greater Summon Featuring Gardien  
+  | Batch March 2019 Toreador   | March 15th, 2019   | Boosted Greater Summon Featuring Toreador  
+  | Batch April 2019 Gilgamesh   | April 1st, 2019   | Gilgamesh's Gala Greater Summon  
+  | Batch April 2019 Cacciatrice   | April 16th, 2019   | Boosted Greater Summon Featuring Cacciatrice  
+  | Batch May 2019 Vanille   | May 1st, 2019   | Boosted Greater Summon Featuring Vanille  
+  | Batch May 2019 Serah   | May 16th, 2019   | Boosted Greater Summon Featuring Serah  
+  | Batch June 2019 Scharfrichter   | May 31st, 2019   | Boosted Greater Summon Featuring Scharfrichter  
+  | Batch June 2019 Kämpfer   | June 15th, 2019   | Boosted Greater Summon Featuring Kämpfer  
+  | Batch July 2019 Tropical Traveler   | July 1st, 2019   | Boosted Greater Summon Featuring Tropical Traveler  
+  | Batch July 2019 Vagabond   | July 16th, 2019   | Boosted Greater Summon Featuring Vagabond  
+  | Batch August 2019 Squall & Seifer   | August 1st, 2019   | FFVIII Boosted Greater Summon Featuring Squall & Seifer  
+  | Batch August 2019 Ultimecia   | August 16th, 2019   | FFVIII Boosted Greater Summon Featuring Ultimecia  
+  | Batch September 2019 Reisender   | September 1st, 2019   | Boosted Greater Summon Featuring Reisender  
+  | Batch September 2019 Wahrsager   | September 16th, 2019   | Boosted Greater Summon Featuring Wahrsager  
+  | Batch October 2019 Aerith & Turks   | October 1st, 2019   | FFVII Boosted Greater Summon Featuring Aerith & Turks  
+  | Batch October 2019 Tifa   | October 16th, 2019   | FFVII Boosted Greater Summon Featuring Tifa  
+  | Batch November 2019 The Phantom   | November 1st, 2019   | Boosted Greater Summon Featuring The Phantom  
+  | Batch November 2019 The Mourner   | November 15th, 2019   | Boosted Greater Summon Featuring The Mourner  
+  | Batch November 2019 The Sweetheart   | November 29th, 2019   | Boosted Greater Summon Featuring The Sweetheart  
+  | Batch December 2019 Chevalier Noir   | December 10th, 2019   | Boosted Greater Summon Featuring Chevalier Noir  
+  | Batch December 2019 The Pure Lady   | December 21st, 2019   | Boosted Greater Summon Featuring The Pure Lady  
+  | Batch January 2020 Jecht & Lulu   | January 1st, 2020   | Boosted Greater Summon Featuring Jecht & Lulu  
+  | Batch January 2020 Paine   | January 15th, 2020   | Boosted Greater Summon Featuring Paine!?  
+  | Batch February 2020 I   | February 1st, 2020   | Batch February 2020 I  
+  | Batch February 2020 II   | February 15th, 2020   | Batch February 2020 II  
+  | Batch March 2020 I   | March 1st, 2020   | Batch March 2020 I  
+  | Batch March 2020 II   | March 16th, 2020   | Batch March 2020 II  
+  | Batch March 2020 III   | March 27th, 2020   | Batch March 2020 III   
+## Event Summon Cards[] 
+Below are Time-Limited Cards meaning there are only available during the period stated.  
+  | Batch Name   | Start Date   | End Date   | Information  
+  | [rowspan=2]FFRK Summon I   | September 8th, 2016   | October 7th, 2016   | [rowspan=4]FFRK Summon
+FFRK Summon Returns (bottom)  
+  | April 4th, 2017   | April 17th, 2017  
+  | [rowspan=2]FFRK Summon II   | September 8th, 2016   | October 7th, 2016  
+  | April 4th, 2017   | April 17th, 2017  
+  | PICTLOGICA Summon I   | October 10th, 2016   | October 17th, 2016   | [rowspan=3]PICTLOGICA Summon  
+  | PICTLOGICA Summon II   | October 17th, 2016   | October 24th, 2016  
+  | PICTLOGICA Summon III   | October 24th, 2016   | October 30th, 2016  
+  | FF Type-0 Summon I   | November 8th, 2016   | November 24th, 2016   | FF Type-0 Summon I  
+  | FFX-2 Summon I   | November 24th, 2016   | December 6th, 2016   | FFX Summon I (bottom)  
+  | DISSIDIA FF Summon I   | December 15th, 2016   | January 1st, 2017   | DISSIDIA FF Summon I  
+  | DISSIDIA FF Summon II   | January 1st, 2017   | January 12th, 2017   | DISSIDIA FF Summon II  
+  | DISSIDIA FF Summon III   | January 12th, 2017   | January 23th, 2017   | DISSIDIA FF Summon III  
+  | Chinese New Year's Special Summon I   | January 23th, 2017   | February 7th, 2017   | Chinese New Year's Special Summon I (bottom)  
+  | [rowspan=2]FFVII REMAKE Summon I   | February 7th, 2017   | February 18th, 2017   | FFVII REMAKE Summon I  
+  | December 2th, 2017   | December 17th, 2017   | FFVII REMAKE Boosted Greater Summon  
+  | [rowspan=2]FFVII REMAKE Summon II   | February 18th, 2017   | March 23th, 2017   | FFVII REMAKE Summon II  
+  | December 2th, 2017   | December 17th, 2017   | FFVII REMAKE Boosted Greater Summon  
+  | FFXV Summon I   | March 17th, 2017   | March 25th, 2017   | FFVX Summon I  
+  | FFXV Summon II   | March 25th, 2017   | April 1st, 2017   | FFVX Summon II  
+  | FFXIV Summon I   | June 9th, 2017   | June 15th, 2017   | FFXIV Summon I  
+  | FFXIV Summon II   | June 26th, 2017   | July 2nd, 2017   | FFXIV Summon II  
+  | [rowspan=2]FFXII Summon I   | July 12th, 2017   | July 21th, 2017   | FFXII Summon I  
+  | August 11th, 2018   | August 15th, 2018   | FFXII & FFXIII Greater Summon Pack  
+  | 1st Anniversary Greater Summon I   | August 2nd, 2017   | August 16th, 2017   | 1st Anniversary Greater Summon I  
+  | 1st Anniversary Greater Summon II   | August 16th, 2017   | September 1st, 2017   | 1st Anniversary Greater Summon II  
+  | [rowspan=2]FFXIII Summon I   | September 5th, 2017   | September 15th, 2017   | FFXIII Summon I  
+  | August 11th, 2018   | August 15th, 2018   | FFXII & FFXIII Greater Summon Pack  
+  | [rowspan=2]FFXIII Summon II   | September 15th, 2017   | October 3rd, 2017   | FFXIII Summon II  
+  | August 11th, 2018   | August 15th, 2018   | FFXII & FFXIII Greater Summon Pack  
+  | FFRK Summon III   | January 1st, 2018   | January 17th, 2018   | FFRK Summon III  
+  | [rowspan=3]Limited Revival Greater Summon I   | February 1st, 2018   | February 7th, 2018   | Limited Revival Greater Summon  
+  | June 4th, 2018   | June 10th, 2018   | Limited Revival Greater Summon  
+  | August 3rd, 2018   | August 9th, 2018   | Limited Revival Greater Summon  
+  | FFVII Weapon Limited Greater Summon I   | February 8th, 2018   | February 12th, 2018   | FFVII Weapon Limited Greater Summon I  
+  | FFVII Weapon Limited Greater Summon II   | February 15th, 2018   | February 19th, 2018   | FFVII Weapon Limited Greater Summon II  
+  | Act 1 Anniversary Greater Summon I   | May 1st, 2018   | May 11th, 2018   | Act 1 Anniversary Greater Summon I  
+  | Act 1 Anniversary Greater Summon II   | May 11th, 2018   | May 22nd, 2018   | Act 1 Anniversary Greater Summon II  
+  | Summer Dream Limited Greater Summon I   | July 6th, 2018   | July 10th, 2018   | Summer Dream Limited Greater Summon  
+  | FFX Limited Greater Summon I   | August 15th, 2018   | August 19th, 2018   | FFX Limited Greater Summon I  
+  | FFXI Limited Greater Summon I   | September 13th, 2018   | September 17th, 2018   | FFXI Limited Greater Summon I  
+  | FFXI Limited Greater Summon II   | September 26th, 2018   | September 30th, 2018   | FFXI Limited Greater Summon II  
+  | FFX Limited Greater Summon II   | October 1st, 2018   | October 16th, 2018   | FFX Limited Greater Summon II  
+  | FFVII Limited Greater Summon: Jenova   | December 21st, 2018   | December 25th, 2018   | FFVII Limited Greater Summon: Jenova  
+  | Warrior of Despair Anniversary Greater Summon I   | February 1st, 2019   | February 15th, 2019   | Warrior of Despair Anniversary Greater Summon I  
+  | Warrior of Despair Anniversary Greater Summon II   | February 15th, 2019   | March 1st, 2019   | Warrior of Despair Anniversary Greater Summon II  
+  | Summer Dream Season 2 Limited Greater Summon I   | July 5th, 2019   | July 9th, 2019   | Summer Dream Season 2 Limited Greater Summon I  
+  | Summer Dream Season 2 Limited Greater Summon II   | July 20th, 2019   | July 24th, 2019   | Summer Dream Season 2 Limited Greater Summon II  
+  | FFVIII G. F. Limited Greater Summon I   | August 8th, 2019   | August 11th, 2019   | FFVIII G. F. Limited Greater Summon I  
+  | FFVIII G. F. Limited Greater Summon II   | August 21st, 2019   | August 24th, 2019   | FFVIII G. F. Limited Greater Summon II  
+  | FFVII Limited Greater Summon Rivals I   | October 11th, 2019   | October 15th, 2019   | FFVII Limited Greater Summon Rivals I  
+  | FFVII Limited Greater Summon Rivals II   | October 21st, 2019   | October 25th, 2019   | FFVII Limited Greater Summon Rivals II   
+## Item Exchange Cards[] See: Item Exchange#Abilities 
+## See also[] 
+Table of Ability Cards (huge table) 
+Cards Exp. Chart 
+Card Augmentation 
+Ability Shop 
+Summon Cards 
+## References[]  
+↑ ［2016/10］Chapter III "Chaos and the Crown," Part 1!  
+↑ ［2016/12］ Chapter III "Chaos and the Crown" Part 2!  
+↑ [Mar 2017] Chapter IV: Doubt and Illusion, Part 2!  
+↑ [June 2017] Chapter V: The First Warrior, Part 1!  
+↑ [July 2017] Chapter V: The First Warrior, Part 2!  
+↑ [May 2018] Final Chapter: Closing the Loop, Part 2 Released!       

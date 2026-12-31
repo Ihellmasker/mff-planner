@@ -1,0 +1,441 @@
+
+The following is a compilation of tables to show how the Percentage Change of Ability Level Increase are calculated in a fusion. 
+Easiest combinations numbers use dropped cards with same card name fusing with each other. 
+A Mog Amulet multiply the fusion rate by 1.5, you need more than 67% without this bonus to get 100%. 
+Excel Table  
+## Contents  
+1 Attack Abilities  
+1.1 Fusing Gatcha Cards with each other 
+1.2 Fusing a Gatcha Card with Dropped cards 
+1.3 Fusing Dropped Cards with the same card name with each other 
+1.4 Fusing Dropped Cards with different card name/rarity with each other   
+2 Support Abilities  
+2.1 Fusing Gatcha Cards with each other 
+2.2 Fusing Gatcha Cards with Dropped Cards 
+2.3 Fusing Dropped Cards with the same card name with each other 
+2.4 Fusing Dropped Cards with the different card name/rarity with each other   
+3 Scroll Cards  
+3.1 Fusing a FFRK Attack Card with Scrolls 
+3.2 Fusing Support scrolls with each other 
+3.3 Fusing FFRK Support Cards with scrolls   
+4 See also    
+## Attack Abilities[] 
+## Fusing Gatcha Cards with each other[] 
+Normal
+With 1 Mog Amulet
+Mobius Day
+Both
+  | [rowspan=2]Ability Level Upgrade 
+of the Base Card    | [colspan=9]Ability Level of the Card Used   | [colspan=2]Easiest Combination  
+  | Lv.1   | Lv.2   | Lv.3   | Lv.4   | Lv.5   | Lv.6   | Lv.7   | Lv.8   | Lv.9   | Materials   | Total Lv.1  
+  | 1→2   | 100%   | -   | -   | -   | -   | -   | -   | -   | -   | 1 x Lv.1   | 1+1  
+  | 2→3   | 50%   | 70%   | 100%   | -   | -   | -   | -   | -   | -   | 2 x Lv.1   | 2  
+  | 3→4   | 50%   | 70%   | 100%   | -   | -   | -   | -   | -   | -   | 2 x Lv.1   | 2  
+  | 4→5   | 30%   | 40%   | 60%   | 90%   | 100%   | -   | -   | -   | -   | 4 x Lv.1   | 4  
+  | 5→6   | 25%   | 35%   | 55%   | 85%   | 100%   | -   | -   | -   | -   | 4 x Lv.1   | 4  
+  | 6→7   | 20%   | 25%   | 35%   | 50%   | 70%   | 95%   | 100%   | -   | -   | 5 x Lv.1   | 5  
+  | 7→8   | 15%   | 20%   | 30%   | 45%   | 65%   | 90%   | 100%   | -   | -   | 5 x Lv.2   | 10  
+  | 8→9   | 10%   | 13%   | 19%   | 28%   | 40%   | 55%   | 73%   | 94%   | 100%   | 2 x Lv.1 
+2 x Lv.5    | 22  
+  | 9→10   | 10%   | 13%   | 19%   | 28%   | 40%   | 55%   | 73%   | 94%   | 100%   | 2 x Lv.1 
+2 x Lv.5    | 22  
+  The total of Lv.1 for the easiest combination assumes you fuse all your cards during a Normal Day without Mog Amulet.
+  | [rowspan=2]Ability Level Upgrade 
+of the Base Card    | [colspan=9]Ability Level of the Card Used   | [colspan=2]Easiest Combination  
+  | Lv.1   | Lv.2   | Lv.3   | Lv.4   | Lv.5   | Lv.6   | Lv.7   | Lv.8   | Lv.9   | Materials   | Total Lv.1  
+  | 1→2   | 100%   | -   | -   | -   | -   | -   | -   | -   | -   | 1 x Lv.1   | useless  
+  | 2→3   | 50%   | 70%   | 100%   | -   | -   | -   | -   | -   | -   | 2 x Lv.1   | useless  
+  | 3→4   | 50%   | 70%   | 100%   | -   | -   | -   | -   | -   | -   | 2 x Lv.1   | useless  
+  | 4→5   | 30%   | 40%   | 60%   | 90%   | 100%   | -   | -   | -   | -   | 3 x Lv.1   | 3  
+  | 5→6   | 25%   | 35%   | 55%   | 85%   | 100%   | -   | -   | -   | -   | 3 x Lv.1   | 3  
+  | 6→7   | 20%   | 25%   | 35%   | 50%   | 70%   | 95%   | 100%   | -   | -   | 4 x Lv.1   | 4  
+  | 7→8   | 15%   | 20%   | 30%   | 45%   | 65%   | 90%   | 100%   | -   | -   | 2 x Lv.1 
+2 x Lv.2    | 6  
+  | 8→9   | 10%   | 13%   | 19%   | 28%   | 40%   | 55%   | 73%   | 94%   | 100%   | 3 x Lv.1 
+1 x Lv.5    | 13  
+  | 9→10   | 10%   | 13%   | 19%   | 28%   | 40%   | 55%   | 73%   | 94%   | 100%   | 3 x Lv.1 
+1 x Lv.5    | 13  The total of Lv.1 for the easiest combination assumes you fuse all your cards during a Normal Day with Mog Amulet.
+  | [rowspan=2]Ability Level Upgrade 
+of the Base Card    | [colspan=9]Ability Level of the Card Used   | [colspan=2]Easiest Combination  
+  | Lv.1   | Lv.2   | Lv.3   | Lv.4   | Lv.5   | Lv.6   | Lv.7   | Lv.8   | Lv.9   | Materials   | Total Lv.1  
+  | 1→2   | 100%   | -   | -   | -   | -   | -   | -   | -   | -   | 1 x Lv.1   | 1+1  
+  | 2→3   | 60%   | 84%   | 100%   | -   | -   | -   | -   | -   | -   | 2 x Lv.1   | 2  
+  | 3→4   | 60%   | 84%   | 100%   | -   | -   | -   | -   | -   | -   | 2 x Lv.1   | 2  
+  | 4→5   | 36%   | 48%   | 72%   | 100%   | -   | -   | -   | -   | -   | 3 x Lv.1   | 3  
+  | 5→6   | 30%   | 42%   | 66%   | 100%   | -   | -   | -   | -   | -   | 4 x Lv.1   | 4  
+  | 6→7   | 24%   | 30%   | 42%   | 60%   | 84%   | 100%   | -   | -   | -   | 5 x Lv.1   | 5  
+  | 7→8   | 18%   | 24%   | 36%   | 54%   | 78%   | 100%   | -   | -   | -   | 3 x Lv.1 
+2 x Lv.2    | 7  
+  | 8→9   | 12%   | 15%   | 22%   | 33%   | 48%   | 66%   | 87%   | 100%   | -   | 2 x Lv.1 
+2 x Lv.2 
+1 x Lv.5    | 15  
+  | 9→10   | 12%   | 15%   | 22%   | 33%   | 48%   | 66%   | 87%   | 100%   | -   | 2 x Lv.1 
+2 x Lv.2 
+1 x Lv.5    | 15  The total of Lv.1 for the easiest combination assumes you fuse all your cards during a Mobius Day without Mog Amulet.
+  | [rowspan=2]Ability Level Upgrade 
+of the Base Card    | [colspan=9]Ability Level of the Card Used   | [colspan=2]Easiest Combination  
+  | Lv.1   | Lv.2   | Lv.3   | Lv.4   | Lv.5   | Lv.6   | Lv.7   | Lv.8   | Lv.9   | Materials   | Total Lv.1  
+  | 1→2   | 100%   | -   | -   | -   | -   | -   | -   | -   | -   | 1 x Lv.1   | useless  
+  | 2→3   | 60%   | 84%   | 100%   | -   | -   | -   | -   | -   | -   | 2 x Lv.1   | useless  
+  | 3→4   | 60%   | 84%   | 100%   | -   | -   | -   | -   | -   | -   | 2 x Lv.1   | useless  
+  | 4→5   | 36%   | 48%   | 72%   | 100%   | -   | -   | -   | -   | -   | 2 x Lv.1   | 2  
+  | 5→6   | 30%   | 42%   | 66%   | 100%   | -   | -   | -   | -   | -   | 3 x Lv.1   | 3  
+  | 6→7   | 24%   | 30%   | 42%   | 60%   | 84%   | 100%   | -   | -   | -   | 3 x Lv.1   | 3  
+  | 7→8   | 18%   | 24%   | 36%   | 54%   | 78%   | 100%   | -   | -   | -   | 4 x Lv.1   | 4  
+  | 8→9   | 12%   | 15%   | 22%   | 33%   | 48%   | 66%   | 87%   | 100%   | -   | 3 x Lv.1 
+1 x Lv.4    | 9  
+  | 9→10   | 12%   | 15%   | 22%   | 33%   | 48%   | 66%   | 87%   | 100%   | -   | 3 x Lv.1 
+1 x Lv.4    | 9  The total of Lv.1 for the easiest combination assumes you fuse all your cards during a Mobius Day with Mog Amulet.
+  | [rowspan=2]Ability Level Upgrade 
+of the Base Card    | [rowspan=2]Ability Ticket 
+Used    | [rowspan=2]Total Ability 
+Ticket Used    | [colspan=2]Mobius Day  
+  | Without Mog Amulet 96% gamble   | With Mog Amulet    
+  | 1→2   | 3   | 3   | -   | -  
+  | 2→3   | 6   | 9   | -   | -  
+  | 3→4   | 6   | 15   | -   | -   
+  | 4→5   | 9   | 24   | -   | -   
+  | 5→6   | 11   | 35   | -   | -   
+  | 6→7   | 25   | 60   | (4*)4 x Lv.1=96%
+you save 5 Ability Ticket
+OR
+(4*)3 x Lv.1 + (4*)1 x Lv.2* = 100%
+you save 2 Ability Ticket
+   | (4*)3 x Lv.1
+you save 10 Ability Ticket  
+  | 7→8   | 35   | 95   | (4*)3 x Lv.1 + (4*)2 x Lv.2*=100%
+you save 4 Ability Ticket
+   | (4*)4 x Lv.1
+you save 15 Ability Ticket  
+  | 8→9   | 68   | 163   | (5*)1 x Lv.4* + (5*)1 x Lv.6* = 99%
+you save 2 Ability Ticket
+   | (5*)1 x Lv.4 (1 x 33%)* + (5*)3 x Lv.1 (3 x 12%)
+you save 21 Ability Ticket
+  | 9→10   | 69   | 232   | (5*)1 x Lv.4* + (5*)1 x Lv.6* = 99%
+you save 3 Ability Ticket
+   | (5*)1 x Lv.4* (1 x 33%) + (5*)3 x Lv.1 (3 x 12%)
+you save 22 Ability Ticket
+*always use tickets to lvl up fodders ability  
+## Fusing a Gatcha Card with Dropped cards[] 
+This includes 4 stars and more Multiplayer Boss ability cards like Ifrit, Shiva, ...  
+Normal
+With 1 Mog Amulet
+Mobius Day
+Both
+  | [rowspan=2]Ability Level Upgrade 
+of the Base Card    | [colspan=9]Ability Level of the Card Used   | [colspan=2]Easiest Combination  
+  | Lv.1   | Lv.2   | Lv.3   | Lv.4   | Lv.5   | Lv.6   | Lv.7   | Lv.8   | Lv.9   | Materials   | Total Lv.1  
+  | 1→2   | 40%   | 80%   | 100%   | -   | -   | -   | -   | -   | -   | 3 x Lv.1   | 3  
+  | 2→3   | 20%   | 40%   | 80%   | 100%   | -   | -   | -   | -   | -   | 5 x Lv.1   | 5  
+  | 3→4   | 20%   | 40%   | 80%   | 100%   | -   | -   | -   | -   | -   | 5 x Lv.1   | 5  
+  | 4→5   | 10%   | 20%   | 40%   | 70%   | 100%   | -   | -   | -   | -   | 3 x Lv.1 
+1 x Lv.4    | 14  
+  | 5→6   | 10%   | 20%   | 40%   | 70%   | 100%   | -   | -   | -   | -   | 3 x Lv.1 
+1 x Lv.4    | 14  
+  | 6→7   | 5%   | 10%   | 20%   | 35%   | 55%   | 80%   | 100%   | -   | -   | 4 x Lv.1 
+1 x Lv.6    | 25  
+  | 7→8   | 5%   | 10%   | 20%   | 35%   | 55%   | 80%   | 100%   | -   | -   | 4 x Lv.1 
+1 x Lv.6    | 25  
+  | 8→9   | 3%   | 6%   | 12%   | 21%   | 33%   | 48%   | 66%   | 87%   | 100%   | 2 x Lv.1 
+2 x Lv.6    | 44  
+  | 9→10   | 3%   | 6%   | 12%   | 21%   | 33%   | 48%   | 66%   | 87%   | 100%   | 2 x Lv.1 
+2 x Lv.6    | 44  The total of Lv.1 for the easiest combination assumes you fuse all your cards during a Normal Day without Mog Amulet.
+  | [rowspan=2]Ability Level Upgrade 
+of the Base Card    | [colspan=9]Ability Level of the Card Used   | [colspan=2]Easiest Combination  
+  | Lv.1   | Lv.2   | Lv.3   | Lv.4   | Lv.5   | Lv.6   | Lv.7   | Lv.8   | Lv.9   | Materials   | Total Lv.1  
+  | 1→2   | 40%   | 80%   | 100%   | -   | -   | -   | -   | -   | -   | 2 x Lv.1   | 2  
+  | 2→3   | 20%   | 40%   | 80%   | 100%   | -   | -   | -   | -   | -   | 4 x Lv.1   | 4  
+  | 3→4   | 20%   | 40%   | 80%   | 100%   | -   | -   | -   | -   | -   | 4 x Lv.1   | 4  
+  | 4→5   | 10%   | 20%   | 40%   | 70%   | 100%   | -   | -   | -   | -   | 3 x Lv.1 
+1 x Lv.3    | 10  
+  | 5→6   | 10%   | 20%   | 40%   | 70%   | 100%   | -   | -   | -   | -   | 3 x Lv.1 
+1 x Lv.3    | 10  
+  | 6→7   | 5%   | 10%   | 20%   | 35%   | 55%   | 80%   | 100%   | -   | -   | 3 x Lv.1 
+1 x Lv.5    | 19  
+  | 7→8   | 5%   | 10%   | 20%   | 35%   | 55%   | 80%   | 100%   | -   | -   | 3 x Lv.1 
+1 x Lv.5    | 19  
+  | 8→9   | 3%   | 6%   | 12%   | 21%   | 33%   | 48%   | 66%   | 87%   | 100%   | 1 x Lv.4 
+1 x Lv.6    | 32  
+  | 9→10   | 3%   | 6%   | 12%   | 21%   | 33%   | 48%   | 66%   | 87%   | 100%   | 1 x Lv.4 
+1 x Lv.6    | 32  The total of Lv.1 for the easiest combination assumes you fuse all your cards during a Normal Day with Mog Amulet.
+  | [rowspan=2]Ability Level Upgrade 
+of the Base Card    | [colspan=9]Ability Level of the Card Used   | [colspan=2]Easiest Combination  
+  | Lv.1   | Lv.2   | Lv.3   | Lv.4   | Lv.5   | Lv.6   | Lv.7   | Lv.8   | Lv.9   | Materials   | Total Lv.1  
+  | 1→2   | 48%   | 96%   | 100%   | -   | -   | -   | -   | -   | -   | 3 x Lv.1   | 3  
+  | 2→3   | 24%   | 48%   | 96%   | 100%   | -   | -   | -   | -   | -   | 5 x Lv.1   | 5  
+  | 3→4   | 24%   | 48%   | 96%   | 100%   | -   | -   | -   | -   | -   | 5 x Lv.1   | 5  
+  | 4→5   | 12%   | 24%   | 48%   | 84%   | 100%   | -   | -   | -   | -   | 2 x Lv.1 
+1 x Lv.4    | 11  
+  | 5→6   | 12%   | 24%   | 48%   | 84%   | 100%   | -   | -   | -   | -   | 2 x Lv.1 
+1 x Lv.4    | 11  
+  | 6→7   | 6%   | 12%   | 24%   | 42%   | 66%   | 96%   | 100%   | -   | -   | 1 x Lv.1 
+1 x Lv.6    | 20  
+  | 7→8   | 6%   | 12%   | 24%   | 42%   | 66%   | 96%   | 100%   | -   | -   | 1 x Lv.1 
+1 x Lv.6    | 20  
+  | 8→9   | 4%   | 7%   | 14%   | 25%   | 39%   | 57%   | 79%   | 100%   | -   | 1 x Lv.1 
+1 x Lv.5 
+1 x Lv.6    | 34  
+  | 9→10   | 4%   | 7%   | 14%   | 25%   | 39%   | 57%   | 79%   | 100%   | -   | 1 x Lv.1 
+1 x Lv.5 
+1 x Lv.6    | 34  The total of Lv.1 for the easiest combination assumes you fuse all your cards during a Mobius Day without Mog Amulet.
+  | [rowspan=2]Ability Level Upgrade 
+of the Base Card    | [colspan=9]Ability Level of the Card Used   | [colspan=2]Easiest Combination  
+  | Lv.1   | Lv.2   | Lv.3   | Lv.4   | Lv.5   | Lv.6   | Lv.7   | Lv.8   | Lv.9   | Materials   | Total Lv.1  
+  | 1→2   | 48%   | 96%   | 100%   | -   | -   | -   | -   | -   | -   | 2 x Lv.1   | 2  
+  | 2→3   | 24%   | 48%   | 96%   | 100%   | -   | -   | -   | -   | -   | 3 x Lv.1   | 3  
+  | 3→4   | 24%   | 48%   | 96%   | 100%   | -   | -   | -   | -   | -   | 3 x Lv.1   | 3  
+  | 4→5   | 12%   | 24%   | 48%   | 84%   | 100%   | -   | -   | -   | -   | 2 x Lv.1 
+1 x Lv.3    | 8  
+  | 5→6   | 12%   | 24%   | 48%   | 84%   | 100%   | -   | -   | -   | -   | 2 x Lv.1 
+1 x Lv.3    | 8  
+  | 6→7   | 6%   | 12%   | 24%   | 42%   | 66%   | 96%   | 100%   | -   | -   | 1 x Lv.1 
+1 x Lv.5    | 15  
+  | 7→8   | 6%   | 12%   | 24%   | 42%   | 66%   | 96%   | 100%   | -   | -   | 1 x Lv.1 
+1 x Lv.5    | 15  
+  | 8→9   | 4%   | 7%   | 14%   | 25%   | 39%   | 57%   | 79%   | 100%   | -   | 3 x Lv.1 
+1 x Lv.6    | 22  
+  | 9→10   | 4%   | 7%   | 14%   | 25%   | 39%   | 57%   | 79%   | 100%   | -   | 3 x Lv.1 
+1 x Lv.6    | 22  The total of Lv.1 for the easiest combination assumes you fuse all your cards during a Mobius Day with Mog Amulet.
+## Fusing Dropped Cards with the same card name with each other[] 
+This includes 3 stars Multiplayer Boss ability cards like Ifrit, Shiva, ...
+ Added info from ★5 dropped card Summer Break Ultros (Card)
+ It seems that this rates are only valid if both cards have the same rarity, so fuse ★3 with ★3 or fuse ★5 with ★5, but not like fuse ★4 with ★3.  
+Normal
+With 1 Mog Amulet
+Mobius Day
+Both
+  | [rowspan=2]Ability Level Upgrade 
+of the Base Card    | [colspan=10]Ability Level of the Card Used   | [colspan=2]Easiest Combination  
+  | Lv.1   | Lv.2   | Lv.3   | Lv.4   | Lv.5   | Lv.6   | Lv.7   | Lv.8   | Lv.9   | Lv.10   | Materials   | Total Lv.1  
+  | 1→2   | 50%   | 100%?   | -   | -   | -   | -   | -   | -   | -   | -   | 2 x Lv.1   | 1+2  
+  | 2→3   | 30%   | 50%   | 100%?   | -   | -   | -   | -   | -   | -   | -   | 4 x Lv.1   | 4  
+  | 3→4   | 30%   | 50%   | 100%?   | -   | -   | -   | -   | -   | -   | -   | 4 x Lv.1   | 4  
+  | 4→5   | 20%   | 30%   | 50%   | 80%   | 100%   | -   | -   | -   | -   | -   | 5 x Lv.1   | 5  
+  | 5→6   | 20%   | 30%   | 50%   | 80%   | 100%   | -   | -   | -   | -   | -   | 5 x Lv.1   | 5  
+  | 6→7   | 15%   | 20%   | 30%   | 45%   | 65%   | 90%   | 100%   | -   | -   | -   | 5 x Lv.2   | 15  
+  | 7→8   | 15%   | 20%   | 30%   | 45%   | 65%   | 90%   | 100%   | -   | -   | -   | 5 x Lv.2   | 15  
+  | 8→9   | 10%   | 12.5%?   | 18.3%?   | 27.5%?   | 40%   | 55%   | 72.5%?   |    | 100%   | -   |    |   
+  | 9→10   | 10%   | 12.5%?   | 18.3%?   | 27.5%?   | 40%   | 55%   | 72.5%?   |    | 100%   | -   |    |    The total of Lv.1 for the easiest combination assumes you fuse all your cards during a Normal Day without Mog Amulet.
+  | [rowspan=2]Ability Level Upgrade 
+of the Base Card    | [colspan=5]Ability Level of the Card Used   | [colspan=2]Easiest Combination  
+  | Lv.1   | Lv.2   | Lv.3   | Lv.4   | Lv.5   | Materials   | Total Lv.1  
+  | 1→2   | 50%   | 100%   | -   | -   | -   | 2 x Lv.1   | useless  
+  | 2→3   | 30%   | 50%   | 100%   | -   | -   | 3 x Lv.1   | 3  
+  | 3→4   | 30%   | 50%   | 100%   | -   | -   | 3 x Lv.1   | 3  
+  | 4→5   | 20%   | 30%   | 50%   | 80%   | 100%   | 4 x Lv.1   | 4  
+  | 5→6   | 20%   | 30%   | 50%   | 80%   | 100%   | 4 x Lv.1   | 4  The total of Lv.1 for the easiest combination assumes you fuse all your cards during a Normal Day with Mog Amulet.
+  | [rowspan=2]Ability Level Upgrade 
+of the Base Card    | [colspan=10]Ability Level of the Card Used   | [colspan=2]Easiest Combination  
+  | Lv.1   | Lv.2   | Lv.3   | Lv.4   | Lv.5   | Lv.6   | Lv.7   | Lv.8   | Lv.9   | Lv.10   | Materials   | Total Lv.1  
+  | 1→2   | 60%   | 100%   | -   | -   | -   | -   | -   | -   | -   | -   | 2 x Lv.1   | 1+2  
+  | 2→3   | 36%   | 60%   | 100%   | -   | -   | -   | -   | -   | -   | -   | 3 x Lv.1   | 3  
+  | 3→4   | 36%   | 60%   | 100%   | -   | -   | -   | -   | -   | -   | -   | 3 x Lv.1   | 3  
+  | 4→5   | 24%   | 36%   | 60%   | 96%   | 100%   | -   | -   | -   | -   | -   | 5 x Lv.1   | 5  
+  | 5→6   | 24%   | 36%   | 60%   | 96%   | 100%   | -   | -   | -   | -   | -   | 5 x Lv.1   | 5  
+  | 6→7   | 18%   | 24%   | 36%   | 54%   | 78%   | 100%   | -   | -   | -   | -   | 3 x Lv.1 
+2 x Lv.2    | 9  
+  | 7→8   | 18%   | 24%   | 36%   | 54%   | 78%   | 100%   | -   | -   | -   | -   | 3 x Lv.1 
+2 x Lv.2    | 9  
+  | 8→9   | 12%   | 15%   | 22%   | 33%   | 48%   | 66%   | 87%   | 100%   | -   | -   |    |   
+  | 9→10   | 12%   | 15%   | 22%   | 33%   | 48%   | 66%   | 87%   | 100%   | -   | -   |    |    The total of Lv.1 for the easiest combination assumes you fuse all your cards during a Mobius Day without Mog Amulet.
+  | [rowspan=2]Ability Level Upgrade 
+of the Base Card    | [colspan=5]Ability Level of the Card Used   | [colspan=2]Easiest Combination  
+  | Lv.1   | Lv.2   | Lv.3   | Lv.4   | Lv.5   | Materials   | Total Lv.1  
+  | 1→2   | 60%   | 100%   | -   | -   | -   | 2 x Lv.1   | useless  
+  | 2→3   | 36%   | 60%   | 100%   | -   | -   | 2 x Lv.1   | 2  
+  | 3→4   | 36%   | 60%   | 100%   | -   | -   | 2 x Lv.1   | 2  
+  | 4→5   | 24%   | 36%   | 60%   | 96%   | 100%   | 3 x Lv.1   | 3  
+  | 5→6   | 24%   | 36%   | 60%   | 96%   | 100%   | 3 x Lv.1   | 3  The total of Lv.1 for the easiest combination assumes you fuse all your cards during a Mobius Day with Mog Amulet.
+## Fusing Dropped Cards with different card name/rarity with each other[] 
+Normal
+Mobius Day
+  | [rowspan=2]Ability Level Upgrade 
+of the Base Card    | [colspan=5]Ability Level of the Card Used   | [colspan=2]Easiest Combination  
+  | Lv.1   | Lv.2   | Lv.3   | Lv.4   | Lv.5   | Materials   | Total Lv.1  
+  | 1→2   | 40%   | 80%   | 100%   | -   | -   | 3 x Lv.1   | 3  
+  | 2→3   | 20%   | 40%   | 80%   | 100%   | -   | 5 x Lv.1   | 5  
+  | 3→4   | 20%   | 40%   | 80%   | 100%   | -   | 5 x Lv.1   | 5  
+  | 4→5   | 10%   | 20%   | 40%   | 70%   | 100%   | 3 x Lv.1 
+1 x Lv.4    | 14  
+  | 5→6   | 10%   | 20%   | 40%   | 70%   | 100%   | 3 x Lv.1 
+1 x Lv.4    | 14  The total of Lv.1 for the easiest combination assumes you fuse all your cards during a Normal Day.
+  | [rowspan=2]Ability Level Upgrade 
+of the Base Card    | [colspan=5]Ability Level of the Card Used   | [colspan=2]Easiest Combination  
+  | Lv.1   | Lv.2   | Lv.3   | Lv.4   | Lv.5   | Materials   | Total Lv.1  
+  | 1→2   | 48%   | 96%   | 100%   | -   | -   | 3 x Lv.1   | 3  
+  | 2→3   | 24%   | 48%   | 96%   | 100%   | -   | 5 x Lv.1   | 5  
+  | 3→4   | 24%   | 48%   | 96%   | 100%   | -   | 5 x Lv.1   | 5  
+  | 4→5   | 12%   | 24%   | 48%   | 84%   | 100%   | 2 x Lv.1 
+1 x Lv.4    | 11  
+  | 5→6   | 12%   | 24%   | 48%   | 84%   | 100%   | 2 x Lv.1 
+1 x Lv.4    | 11  The total of Lv.1 for the easiest combination assumes you fuse all your cards during a Mobius Day.
+## Support Abilities[] 
+## Fusing Gatcha Cards with each other[] 
+Normal
+With 1 Mog Amulet
+Mobius Day
+Both
+  | [rowspan=2]Ability Level Upgrade 
+of the Base Card    | [colspan=5]Ability Level of the Card Used   | [colspan=2]Easiest Combination  
+  | Lv.1   | Lv.2   | Lv.3   | Lv.4   | Lv.5   | Materials   | Total Lv.1  
+  | 1→2   | 100%   | -   | -   | -   | -   | 1 x Lv.1   | 1+1  
+  | 2→3   | 50%   | 70%   | 100%   | -   | -   | 2 x Lv.1   | 2  
+  | 3→4   | 25%   | 35%   | 85%   | 100%   | -   | 4 x Lv.1   | 4  
+  | 4→5   | 15%   | 20%   | 45%   | 90%   | 100%   | 4 x Lv.1 
+1 x Lv.3    | 8  
+  | 5→6   | 10%   | 13%   | 28%   | 55%   | 94%   | 2 x Lv.1 
+3 x Lv.3    | 14  The total of Lv.1 for the easiest combination assumes you fuse all your cards during a Normal Day without Mog Amulet.
+  | [rowspan=2]Ability Level Upgrade 
+of the Base Card    | [colspan=5]Ability Level of the Card Used   | [colspan=2]Easiest Combination  
+  | Lv.1   | Lv.2   | Lv.3   | Lv.4   | Lv.5   | Materials   | Total Lv.1  
+  | 1→2   | 100%   | -   | -   | -   | -   | 1 x Lv.1   | useless  
+  | 2→3   | 50%   | 70%   | 100%   | -   | -   | 2 x Lv.1   | useless  
+  | 3→4   | 25%   | 35%   | 85%   | 100%   | -   | 3 x Lv.1   | 3  
+  | 4→5   | 15%   | 20%   | 45%   | 90%   | 100%   | 2 x Lv.1 
+1 x Lv.3    | 6  
+  | 5→6   | 10%   | 13%   | 28%   | 55%   | 94%   | 2 x Lv.1 
+1 x Lv.4    | 10  The total of Lv.1 for the easiest combination assumes you fuse all your cards during a Normal Day with Mog Amulet.
+  | [rowspan=2]Ability Level Upgrade 
+of the Base Card    | [colspan=5]Ability Level of the Card Used   | [colspan=2]Easiest Combination  
+  | Lv.1   | Lv.2   | Lv.3   | Lv.4   | Lv.5   | Materials   | Total Lv.1  
+  | 1→2   | 100%   | -   | -   | -   | -   | 1 x Lv.1   | 1+1  
+  | 2→3   | 60%   | 84%   | 100%   | -   | -   | 2 x Lv.1   | 2  
+  | 3→4   | 30%   | 42%   | 100%   | -   | -   | 4 x Lv.1   | 4  
+  | 4→5   | 18%   | 24%   | 54%   | 100%   | -   | 3 x Lv.1 
+1 x Lv.3    | 7  
+  | 5→6   | 12%   | 15%   | 33%   | 66%   | 100%   | 3 x Lv.1 
+1 x Lv.4    | 11  The total of Lv.1 for the easiest combination assumes you fuse all your cards during a Mobius Day without Mog Amulet.
+  | [rowspan=2]Ability Level Upgrade 
+of the Base Card    | [colspan=5]Ability Level of the Card Used   | [colspan=2]Easiest Combination  
+  | Lv.1   | Lv.2   | Lv.3   | Lv.4   | Lv.5   | Materials   | Total Lv.1  
+  | 1→2   | 100%   | -   | -   | -   | -   | 1 x Lv.1   | useless  
+  | 2→3   | 60%   | 84%   | 100%   | -   | -   | 2 x Lv.1   | useless  
+  | 3→4   | 30%   | 42%   | 100%   | -   | -   | 3 x Lv.1   | 3  
+  | 4→5   | 18%   | 24%   | 54%   | 100%   | -   | 4 x Lv.1   | 4  
+  | 5→6   | 12%   | 15%   | 33%   | 66%   | 100%   | 3 x Lv.1 
+1 x Lv.3    | 7  The total of Lv.1 for the easiest combination assumes you fuse all your cards during a Mobius Day with Mog Amulet.
+## Fusing Gatcha Cards with Dropped Cards[] 
+Normal
+With 1 Mog Amulet
+Mobius Day
+Both
+  | [rowspan=2]Ability Level Upgrade 
+of the Base Card    | [colspan=5]Ability Level of the Card Used   | [colspan=2]Easiest Combination  
+  | Lv.1   | Lv.2   | Lv.3   | Lv.4   | Lv.5   | Materials   | Total Lv.1  
+  | 1→2   | 40%   | 80%   | 100%   | -   | -   | 3 x Lv.1   | 3  
+  | 2→3   | 20%   | 40%   | 100%   | -   | -   | 5 x Lv.1   | 5  
+  | 3→4   | 10%   | 20%   | 70%   | 100%   | -   | 3 x Lv.1 
+1 x Lv.3    | 10  
+  | 4→5   | 5%   | 10%   | 35%   | 80%   | 100%   | 4 x Lv.1 
+1 x Lv.4    | 16  
+  | 5→6   | 3%   | 6%   | 21%   | 48%   | 87%   | 2 x Lv.1 
+2 x Lv.4    | 26  The total of Lv.1 for the easiest combination assumes you fuse all your cards during a Normal Day without Mog Amulet.
+  | [rowspan=2]Ability Level Upgrade 
+of the Base Card    | [colspan=5]Ability Level of the Card Used   | [colspan=2]Easiest Combination  
+  | Lv.1   | Lv.2   | Lv.3   | Lv.4   | Lv.5   | Materials   | Total Lv.1  
+  | 1→2   | 40%   | 80%   | 100%   | -   | -   | 2 x Lv.1   | 2  
+  | 2→3   | 20%   | 40%   | 100%   | -   | -   | 4 x Lv.1   | 4  
+  | 3→4   | 10%   | 20%   | 70%   | 100%   | -   | 1 x Lv.3   | 7  
+  | 4→5   | 5%   | 10%   | 35%   | 80%   | 100%   | 1 x Lv.4   | 12  
+  | 5→6   | 3%   | 6%   | 21%   | 48%   | 87%   | 1 x Lv.3 
+1 x Lv.4    | 19  The total of Lv.1 for the easiest combination assumes you fuse all your cards during a Normal Day with Mog Amulet.
+  | [rowspan=2]Ability Level Upgrade 
+of the Base Card    | [colspan=5]Ability Level of the Card Used   | [colspan=2]Easiest Combination  
+  | Lv.1   | Lv.2   | Lv.3   | Lv.4   | Lv.5   | Materials   | Total Lv.1  
+  | 1→2   | 48%   | 96%   | 100%   | -   | -   | 3 x Lv.1   | 3  
+  | 2→3   | 24%   | 48%   | 100%   | -   | -   | 5 x Lv.1   | 5  
+  | 3→4   | 12%   | 24%   | 84%   | 100%   | -   | 2 x Lv.1 
+1 x Lv.3    | 8  
+  | 4→5   | 6%   | 12%   | 42%   | 96%   | 100%   | 1 x Lv.1 
+1 x Lv.4    | 12  
+  | 5→6   | 3%   | 7%   | 25%   | 57%   | 100%   | 2 x Lv.4   | 22  The total of Lv.1 for the easiest combination assumes you fuse all your cards during a Mobius Day without Mog Amulet.
+  | [rowspan=2]Ability Level Upgrade 
+of the Base Card    | [colspan=5]Ability Level of the Card Used   | [colspan=2]Easiest Combination  
+  | Lv.1   | Lv.2   | Lv.3   | Lv.4   | Lv.5   | Materials   | Total Lv.1  
+  | 1→2   | 48%   | 96%   | 100%   | -   | -   | 2 x Lv.1   | 2  
+  | 2→3   | 24%   | 48%   | 100%   | -   | -   | 3 x Lv.1   | 3  
+  | 3→4   | 12%   | 24%   | 84%   | 100%   | -   | 1 x Lv.3   | 6  
+  | 4→5   | 6%   | 12%   | 42%   | 96%   | 100%   | 1 x Lv.4   | 11  
+  | 5→6   | 3%   | 7%   | 25%   | 57%   | 100%   | 1 x Lv.1 
+1 x Lv.2 
+1 x Lv.4    | 15  The total of Lv.1 for the easiest combination assumes you fuse all your cards during a Mobius Day with Mog Amulet.
+## Fusing Dropped Cards with the same card name with each other[] 
+Normal
+With 1 Mog Amulet
+Mobius Day
+Both
+  | [rowspan=2]Ability Level Upgrade 
+of the Base Card    | [colspan=4]Ability Level of the Card Used   | [colspan=2]Easiest Combination  
+  | Lv.1   | Lv.2   | Lv.3   | Lv.4   | Materials   | Total Lv.1  
+  | 1→2   | 50%   | 100%   | -   | -   | 2 x Lv.1   | 1+2  
+  | 2→3   | 30%   | 50%   | 100%   | -   | 4 x Lv.1   | 4  
+  | 3→4   | 20%   | 30%   | 80%   | 100%   | 5 x Lv.1   | 5  The total of Lv.1 for the easiest combination assumes you fuse all your cards during a Normal Day without Mog Amulet.
+  | [rowspan=2]Ability Level Upgrade 
+of the Base Card    | [colspan=4]Ability Level of the Card Used   | [colspan=2]Easiest Combination  
+  | Lv.1   | Lv.2   | Lv.3   | Lv.4   | Materials   | Total Lv.1  
+  | 1→2   | 50%   | 100%   | -   | -   | 2 x Lv.1   | useless  
+  | 2→3   | 30%   | 50%   | 100%   | -   | 3 x Lv.1   | 3  
+  | 3→4   | 20%   | 33%   | 80%   | 100%   | 4 x Lv.1   | 4  The total of Lv.1 for the easiest combination assumes you fuse all your cards during a Normal Day with Mog Amulet.
+  | [rowspan=2]Ability Level Upgrade 
+of the Base Card    | [colspan=4]Ability Level of the Card Used   | [colspan=2]Easiest Combination  
+  | Lv.1   | Lv.2   | Lv.3   | Lv.4   | Materials   | Total Lv.1  
+  | 1→2   | 60%   | 100%   | -   | -   | 2 x Lv.1   | 1+2  
+  | 2→3   | 36%   | 60%   | 100%   | -   | 3 x Lv.1   | 3  
+  | 3→4   | 24%   | 36%   | 96%   | 100%   | 5 x Lv.1   | 5  The total of Lv.1 for the easiest combination assumes you fuse all your cards during a Mobius Day without Mog Amulet.
+  | [rowspan=2]Ability Level Upgrade 
+of the Base Card    | [colspan=4]Ability Level of the Card Used   | [colspan=2]Easiest Combination  
+  | Lv.1   | Lv.2   | Lv.3   | Lv.4   | Materials   | Total Lv.1  
+  | 1→2   | 60%   | 100%   | -   | -   | 2 x Lv.1   | useless  
+  | 2→3   | 36%   | 60%   | 100%   | -   | 2 x Lv.1   | 2  
+  | 3→4   | 24%   | 39%   | 96%   | 100%   | 3 x Lv.1   | 3  The total of Lv.1 for the easiest combination assumes you fuse all your cards during a Mobius Day with Mog Amulet.
+## Fusing Dropped Cards with the different card name/rarity with each other[] 
+Normal
+Mobius Day
+  | [rowspan=2]Ability Level Upgrade 
+of the Base Card    | [colspan=4]Ability Level of the Card Used   | [colspan=2]Easiest Combination  
+  | Lv.1   | Lv.2   | Lv.3   | Lv.4   | Materials   | Total Lv.1  
+  | 1→2   | 40%   | 80%   | 100%   | -   | 3 x Lv.1   | 3  
+  | 2→3   | 20%   | 40%   | 100%   | -   | 5 x Lv.1   | 5  
+  | 3→4   | 10%   | 20%   | 70%   | 100%   | 3 x Lv.1 
+1 x Lv.3    | 10  
+  | 4→5   | 5%   | 10%   | 35%   | 80%   | 4 x Lv.1 
+1 x Lv.4    | 16  The total of Lv.1 for the easiest combination assumes you fuse all your cards during a Normal Day without Mog Amulet.
+  | [rowspan=2]Ability Level Upgrade 
+of the Base Card    | [colspan=4]Ability Level of the Card Used   | [colspan=2]Easiest Combination  
+  | Lv.1   | Lv.2   | Lv.3   | Lv.4   | Materials   | Total Lv.1  
+  | 1→2   | 48%   | 96%   | 100%   | -   | 3 x Lv.1   | 3  
+  | 2→3   | 24%   | 48%   | 100%   | -   | 5 x Lv.1   | 5  
+  | 3→4   | 12%   | 24%   | 84%   | 100%   | 2 x Lv.1 
+1 x Lv.3    | 8  
+  | 4→5   | 6%   | 12%   | 42%   | 96%   | 1 x Lv.1 
+1 x Lv.4    | 12  The total of Lv.1 for the easiest combination assumes you fuse all your cards during a Mobius Day without Mog Amulet.
+Credits: Ghuanda 
+## Scroll Cards[] 
+Addendum by SqualLyuk  
+## Fusing a FFRK Attack Card with Scrolls[] 
+## Fusing Support scrolls with each other[] 
+## Fusing FFRK Support Cards with scrolls[] 
+Normal
+Mobius Day
+  | [rowspan=2]Ability Level Upgrade 
+of the Base Card    | [colspan=4]Ability Level of the Card Used   | [colspan=2]Easiest Combination  
+  | Lv.2   | Lv.3   | Lv.4   | Materials   | Total Lv.2  
+  | 1→2   | 40%   | 80%   | 100%   | 2 x Lv.2   | 2  
+  | 2→3   | 40%   | 100%   | -   | 3 x Lv.2   | 3  
+  | 3→4   | 20%   | 70%   | 100%   | 5 x Lv.2   | 5  
+  | 4→5   | 10%   | 35%   | 80%?   | 2 x Lv.3 
+2 x Lv.2    | 9   
+  | 5→6   | 6%   | 21%   | ?%?   | 5 x Lv.3   | 15  The total of Lv.1 for the easiest combination assumes you fuse all your cards during a Normal Day without Mog Amulet.
+  | [rowspan=2]Ability Level Upgrade 
+of the Base Card    | [colspan=4]Ability Level of the Card Used   | [colspan=2]Easiest Combination  
+  | Lv.2   | Lv.3   | Lv.4   | Materials   | Total Lv.2 Scrolls  
+  | 1→2   | 96%   | 100%   |    | 1 x Lv.2 (once more if you are unlucky on your 1st try)   | 1  
+  | 2→3   | 48%   | 100%   |    | 3 x Lv.2  Scroll   | 3   
+  | 3→4   | 24%   | 84%   | 100%   | 1 x Lv.2  Scroll 
+1 x Lv.3 Scroll    | 4  
+  | 4→5   | 12%   | 42%   | 96%   | 1x Lv.4 Scroll, 1x Lv2 Scroll   | 7  
+  | 5→6   | 7%   | 25%   | 57%   | 4x Lv.3 Scroll   | 12  The total of Lv.1 for the easiest combination assumes you fuse all your cards during a Mobius Day without Mog Amulet.
+Credits: Ghuanda  
+## See also[] 
+Abilities 
+Cards     

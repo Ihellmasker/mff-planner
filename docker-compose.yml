@@ -1,0 +1,10 @@
+services:
+  mff-planner:
+    build: .
+    ports:
+      - "3000:3000"
+    volumes:
+      - mff-data:/data
+    restart: unless-stopped
+volumes:
+  mff-data:
