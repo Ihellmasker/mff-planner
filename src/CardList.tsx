@@ -2,7 +2,7 @@ import { CopyIcon, PencilIcon, Trash2Icon } from 'lucide-react'
 import { useMemo, type ComponentProps } from 'react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import { ElementIcon } from './Element'
+import { ELEMENT_TINT, ElementIcon } from './Element'
 import { byAbility } from './lib/group'
 import { MAX_LEVEL } from './lib/solver'
 import { statuses, type Status } from './lib/status'
@@ -103,7 +103,10 @@ export function CardList({ cards, selectedId, ...actions }: Actions & { cards: O
   return (
     <div className="grid gap-6">
       {byAbility(cards).map((group) => (
-        <section key={group.ability} className="grid gap-2">
+        <section
+          key={group.ability}
+          className={`grid gap-2 rounded-xl border p-3 ${ELEMENT_TINT[group.element as keyof typeof ELEMENT_TINT] ?? ''}`}
+        >
           <h3 className="flex items-center gap-2 text-lg font-semibold">
             <ElementIcon element={group.element} />
             {group.ability}

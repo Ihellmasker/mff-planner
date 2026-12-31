@@ -15,6 +15,7 @@ export function byAbility(cards: OwnedCard[]): AbilityGroup[] {
     const ability = card.ability.toLowerCase()
     let group = groups.get(ability)
     if (!group) groups.set(ability, (group = { ability: card.ability, element: card.element, mains: [], stacks: [] }))
+    if (group.element === 'None') group.element = card.element
     if (card.role === 'main') {
       group.mains.push(card)
       continue

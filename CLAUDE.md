@@ -25,7 +25,7 @@ Status: first version built.
 ## Data model
 - Element is required, one of None (default), Fire, Water, Wind, Earth, Light, Dark, Life, Prismatic (in that order); icons in `public/elements/`.
 One `card` table: name, ability, kind (attack/support), source (summoned/dropped), element, rarity, level, role (main/fodder), image file. One row is one physical card; identical fodder is only stacked in the UI (`src/lib/group.ts`). Main cards are added one at a time. Cards with the same name and ability share an image.
-- My cards is grouped by ability: main cards, then fodder stacks under them.
+- My cards is grouped by ability: main cards, then fodder stacks under them. Each group is tinted by element (`ELEMENT_TINT` in `src/Element.tsx`); a first pass, to be reviewed by the user.
 
 ## Game rules
 Source: wiki pages saved by the user, text in `docs/wiki/`. Rates as data: `data/fusion-rates.json`. Blank Project may differ; do not guess numbers.
