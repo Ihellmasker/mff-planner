@@ -40,6 +40,11 @@ Source: wiki pages saved by the user, text in `docs/wiki/`. Rates as data: `data
 - Augmentation keeps the ability level: 3 star Lv6 becomes 4 star Lv6, 2 levels below the max of 8 (user).
 - Fodder may be a different rarity from the main card (user). Wiki: for dropped<dropped, same-name rates need equal rarity; otherwise use `dropped<dropped-other` (different name/rarity).
 
+## Card list
+- Built for 150+ main cards: compact rows grouped by ability, fodder folded until opened.
+- Search, element, rarity and status filters; sorts (ready first by default) in `src/lib/view.ts`. Filters reset on reload.
+- Badges are worked out in a Web Worker (`src/useStatuses.ts`), cached by what affects them.
+
 ## Main card status
 - Badges in My cards (`src/lib/status.ts`): maxed, or ready for current / next rarity max, normally or only on Mobius Day. Amulets are ignored (user).
 - Next rarity also tries maxing the current rarity before augmenting. Each card is checked alone, so mains sharing fodder can all show ready.

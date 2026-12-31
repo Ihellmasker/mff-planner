@@ -88,7 +88,7 @@ export default function App() {
         main={selected}
         onClose={() => {
           setSelectedId(undefined)
-          document.querySelector<HTMLElement>('button[aria-pressed="true"]')?.focus()
+          document.querySelector<HTMLElement>('button[title="Show fusion check"][aria-pressed="true"]')?.focus()
         }}
       />
     </div>

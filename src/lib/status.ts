@@ -32,3 +32,9 @@ export function statuses(main: OwnedCard, cards: OwnedCard[]): Status[] {
   if (found.length) return found
   return [unsure ? { label: 'Too many combinations to check', tone: 'unknown' } : { label: 'Needs fodder', tone: 'short' }]
 }
+
+/** Everything a card's badges depend on, so unchanged cards aren't checked again. */
+export function statusKey(main: OwnedCard, fodder: OwnedCard[]): string {
+  const pile = fodder.map((c) => `${c.source}${c.rarity}.${c.level}`).sort()
+  return [main.kind, main.source, main.rarity, main.level, ...pile].join()
+}

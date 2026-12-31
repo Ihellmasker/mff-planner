@@ -1,12 +1,15 @@
-import { CopyIcon, PencilIcon, Trash2Icon } from 'lucide-react'
-import { useMemo, type ComponentProps } from 'react'
+import { ChevronRightIcon, CopyIcon, PencilIcon, Trash2Icon } from 'lucide-react'
+import { useMemo, useState, type ComponentProps } from 'react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
+import { CardFilters } from './CardFilters'
 import { ELEMENT_TINT, ElementIcon } from './Element'
-import { byAbility } from './lib/group'
+import { byAbility, type AbilityGroup } from './lib/group'
 import { MAX_LEVEL } from './lib/solver'
-import { statuses, type Status } from './lib/status'
+import type { Status } from './lib/status'
 import type { OwnedCard } from './lib/types'
+import { NO_FILTERS, viewGroups } from './lib/view'
+import { useStatuses } from './useStatuses'
 
 type Actions = {
   onSelect: (card: OwnedCard) => void
@@ -29,16 +32,16 @@ function IconButton({ label, variant = 'outline', ...props }: ComponentProps<typ
 }
 
 /** `stack` holds the identical fodder cards this row stands for. */
-type RowProps = Actions & { card: OwnedCard; stack?: OwnedCard[]; selected?: boolean; status?: Status[] }
+type RowProps = Actions & { card: OwnedCard; stack?: OwnedCard[]; selected?: boolean; status?: Status[] | 'checking' }
 
 function Row({ card, stack, selected, status, onSelect, onEdit, onCopy, onDelete }: RowProps) {
   const count = stack?.length
-  const size = stack ? 'size-10' : 'size-16'
+  const size = stack ? 'size-8' : 'size-10'
   const one = count && count > 1 ? ' one' : ''
   const summary = (
     <>
       {card.image ? (
-        <img src={`/images/${card.image}`} alt="" className={`${size} rounded object-cover`} />
+        <img src={`/images/${card.image}`} alt="" loading="lazy" className={`${size} rounded object-cover`} />
       ) : (
         <span className={`${size} block rounded bg-muted`} />
       )}
@@ -46,7 +49,8 @@ function Row({ card, stack, selected, status, onSelect, onEdit, onCopy, onDelete
         {card.name} · {card.rarity}★ · {card.level}/{MAX_LEVEL[card.kind][card.rarity - 1]}
         {count ? ` · ×${count}` : ''}
       </span>
-      {status && (
+      {status === 'checking' && <Badge className={TONES.short}>Checking…</Badge>}
+      {Array.isArray(status) && (
         <span className="flex flex-wrap gap-1">
           {status.map(({ label, tone }) => (
             <Badge key={label} className={TONES[tone]}>{label}</Badge>
@@ -55,9 +59,9 @@ function Row({ card, stack, selected, status, onSelect, onEdit, onCopy, onDelete
       )}
     </>
   )
-  const layout = 'flex min-w-56 flex-1 flex-wrap items-center gap-3 text-left'
+  const layout = 'flex min-w-56 flex-1 flex-wrap items-center gap-2 text-sm text-left'
   return (
-    <div className={`flex flex-wrap items-center gap-3 rounded-lg border p-2 ${selected ? 'border-primary bg-muted/50' : ''}`}>
+    <div className={`flex flex-wrap items-center gap-2 rounded-lg border p-1.5 ${selected ? 'border-primary bg-muted/50' : ''}`}>
       {card.role === 'main' ? (
         <button
           type="button"
@@ -93,38 +97,65 @@ function Row({ card, stack, selected, status, onSelect, onEdit, onCopy, onDelete
   )
 }
 
-export function CardList({ cards, selectedId, ...actions }: Actions & { cards: OwnedCard[]; selectedId?: number }) {
-  // Checking the fodder is a search, so only redo it when the cards change.
-  const status = useMemo(
-    () => new Map(cards.filter((c) => c.role === 'main').map((c) => [c.id, statuses(c, cards)])),
-    [cards],
-  )
-  if (!cards.length) return <p className="text-muted-foreground">No cards yet.</p>
+type GroupProps = Actions & { group: AbilityGroup; selectedId?: number; status: Map<number, Status[]> }
+
+function Group({ group, selectedId, status, ...actions }: GroupProps) {
+  const [open, setOpen] = useState(false)
+  const fodder = group.stacks.reduce((sum, stack) => sum + stack.length, 0)
   return (
-    <div className="grid gap-6">
-      {byAbility(cards).map((group) => (
-        <section
-          key={group.ability}
-          className={`grid gap-2 rounded-xl border p-3 ${ELEMENT_TINT[group.element as keyof typeof ELEMENT_TINT] ?? ''}`}
-        >
-          <h3 className="flex items-center gap-2 text-lg font-semibold">
-            <ElementIcon element={group.element} />
-            {group.ability}
-          </h3>
-          {group.mains.map((card) => (
-            <Row key={card.id} card={card} selected={card.id === selectedId} status={status.get(card.id)} {...actions} />
-          ))}
-          {group.stacks.length > 0 && (
-            <ul className="ml-4 grid gap-2 border-l pl-3 sm:ml-8">
-              {group.stacks.map((stack) => (
-                <li key={stack[0].id}>
-                  <Row card={stack[0]} stack={stack} {...actions} />
-                </li>
-              ))}
-            </ul>
-          )}
-        </section>
+    <section className={`grid gap-1.5 rounded-xl border p-2 ${ELEMENT_TINT[group.element as keyof typeof ELEMENT_TINT] ?? ''}`}>
+      <div className="flex items-center justify-between gap-2">
+        <h3 className="flex items-center gap-2 font-semibold">
+          <ElementIcon element={group.element} />
+          {group.ability}
+        </h3>
+        {fodder ? (
+          <Button variant="ghost" size="sm" aria-expanded={open} onClick={() => setOpen(!open)}>
+            <ChevronRightIcon className={open ? 'rotate-90' : ''} />
+            {fodder} fodder
+          </Button>
+        ) : (
+          <span className="px-2.5 text-sm text-muted-foreground">0 fodder</span>
+        )}
+      </div>
+      {group.mains.map((card) => (
+        <Row key={card.id} card={card} selected={card.id === selectedId} status={status.get(card.id) ?? 'checking'} {...actions} />
       ))}
+      {open && (
+        <ul className="ml-4 grid gap-1.5 border-l pl-3 sm:ml-8">
+          {group.stacks.map((stack) => (
+            <li key={stack[0].id}>
+              <Row card={stack[0]} stack={stack} {...actions} />
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  )
+}
+
+export function CardList({ cards, ...props }: Actions & { cards: OwnedCard[]; selectedId?: number }) {
+  const [filters, setFilters] = useState(NO_FILTERS)
+  const groups = useMemo(() => byAbility(cards), [cards])
+  const { current, lastKnown, pending } = useStatuses(cards)
+  if (!cards.length) return <p className="text-muted-foreground">No cards yet.</p>
+
+  const total = cards.filter((c) => c.role === 'main').length
+  // Until every card has been checked once, sorting by readiness would keep shuffling the list.
+  const settled = lastKnown.size >= total
+  const shown = viewGroups(groups, (c) => (settled ? lastKnown : current).get(c.id), filters)
+  const count = shown.reduce((sum, group) => sum + group.mains.length, 0)
+
+  return (
+    <div className="grid gap-3">
+      <CardFilters filters={filters} onChange={setFilters} />
+      <p className="text-sm text-muted-foreground" aria-live="polite">
+        Showing {count} of {total} main cards{pending > 0 && ` · checking ${pending}…`}
+      </p>
+      {shown.map((group) => (
+        <Group key={group.ability.toLowerCase()} group={group} status={current} {...props} />
+      ))}
+      {!shown.length && <p className="text-muted-foreground">Nothing matches these filters.</p>}
     </div>
   )
 }
