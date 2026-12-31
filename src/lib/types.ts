@@ -1,6 +1,6 @@
 import type { Kind, Source } from './solver'
 
-export const ELEMENTS = ['Fire', 'Water', 'Wind', 'Earth', 'Light', 'Dark', 'Life'] as const
+export const ELEMENTS = ['None', 'Fire', 'Water', 'Wind', 'Earth', 'Light', 'Dark', 'Life', 'Prismatic'] as const
 
 export type CardInput = {
   name: string

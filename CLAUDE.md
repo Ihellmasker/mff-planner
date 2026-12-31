@@ -23,7 +23,7 @@ Status: first version built.
 - Small Node server serves the API and built frontend. One Docker container, one data volume, no login (LAN only).
 
 ## Data model
-- Element is required, one of Fire, Water, Wind, Earth, Light, Dark, Life (in that order); icons in `public/elements/`.
+- Element is required, one of None (default), Fire, Water, Wind, Earth, Light, Dark, Life, Prismatic (in that order); icons in `public/elements/`.
 One `card` table: name, ability, kind (attack/support), source (summoned/dropped), element, rarity, level, role (main/fodder), image file. One row is one physical card; identical fodder is only stacked in the UI (`src/lib/group.ts`). Main cards are added one at a time. Cards with the same name and ability share an image.
 - My cards is grouped by ability: main cards, then fodder stacks under them.
 

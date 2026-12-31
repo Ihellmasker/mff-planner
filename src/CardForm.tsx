@@ -10,7 +10,7 @@ import { MAX_LEVEL } from './lib/solver'
 import type { CardInput, CardRequest, OwnedCard } from './lib/types'
 
 const blank: CardInput = {
-  name: '', ability: '', kind: 'attack', source: 'summoned', element: '',
+  name: '', ability: '', kind: 'attack', source: 'summoned', element: 'None',
   rarity: 3, level: 1, role: 'fodder', image: null,
 }
 
