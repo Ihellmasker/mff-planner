@@ -8,13 +8,15 @@ type Actions = {
   onSelect: (card: OwnedCard) => void
   onEdit: (card: OwnedCard) => void
   onCopy: (card: OwnedCard) => void
-  onDelete: (card: OwnedCard) => void
+  onDelete: (cards: OwnedCard[]) => void
 }
 
-type RowProps = Actions & { card: OwnedCard; count?: number; small?: boolean; selected?: boolean }
+/** `stack` holds the identical fodder cards this row stands for. */
+type RowProps = Actions & { card: OwnedCard; stack?: OwnedCard[]; selected?: boolean }
 
-function Row({ card, count, small, selected, onSelect, onEdit, onCopy, onDelete }: RowProps) {
-  const size = small ? 'size-10' : 'size-16'
+function Row({ card, stack, selected, onSelect, onEdit, onCopy, onDelete }: RowProps) {
+  const count = stack?.length
+  const size = stack ? 'size-10' : 'size-16'
   const one = count && count > 1 ? ' one' : ''
   const summary = (
     <>
@@ -48,7 +50,10 @@ function Row({ card, count, small, selected, onSelect, onEdit, onCopy, onDelete 
       <div className="flex gap-1">
         <Button variant="outline" size="sm" onClick={() => onEdit(card)}>Edit{one}</Button>
         <Button variant="outline" size="sm" onClick={() => onCopy(card)}>Copy</Button>
-        <Button variant="destructive" size="sm" onClick={() => onDelete(card)}>Delete{one}</Button>
+        <Button variant="destructive" size="sm" onClick={() => onDelete([card])}>Delete{one}</Button>
+        {stack && stack.length > 1 && (
+          <Button variant="destructive" size="sm" onClick={() => onDelete(stack)}>Delete all</Button>
+        )}
       </div>
     </div>
   )
@@ -71,7 +76,7 @@ export function CardList({ cards, selectedId, ...actions }: Actions & { cards: O
             <ul className="ml-4 grid gap-2 border-l pl-3 sm:ml-8">
               {group.stacks.map((stack) => (
                 <li key={stack[0].id}>
-                  <Row card={stack[0]} count={stack.length} small {...actions} />
+                  <Row card={stack[0]} stack={stack} {...actions} />
                 </li>
               ))}
             </ul>

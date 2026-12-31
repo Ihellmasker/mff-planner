@@ -32,10 +32,17 @@ export default function App() {
     setSelectedId(card.id)
   }
 
-  async function remove(card: OwnedCard) {
-    if (!confirm(`Delete one ${card.name} (Lv${card.level})?`)) return
-    await api('DELETE', `/api/cards/${card.id}`).catch((e: Error) => setError(e.message))
-    if (editing.card?.id === card.id) open()
+  /** Takes one card, or a whole stack of identical ones. */
+  async function remove(doomed: OwnedCard[]) {
+    const [{ name, level }] = doomed
+    const what = doomed.length > 1 ? `all ${doomed.length}` : 'one'
+    if (!confirm(`Delete ${what} ${name} (Lv${level})?`)) return
+    try {
+      for (const card of doomed) await api('DELETE', `/api/cards/${card.id}`)
+    } catch (e) {
+      setError((e as Error).message)
+    }
+    if (doomed.some((card) => card.id === editing.card?.id)) open()
     await load()
   }
 
