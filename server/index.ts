@@ -22,8 +22,18 @@ mkdirSync(IMAGE_DIR, { recursive: true })
 const db = new Database(join(DATA_DIR, 'mff.db'))
 db.exec(`CREATE TABLE IF NOT EXISTS card (
   id INTEGER PRIMARY KEY, name TEXT NOT NULL, ability TEXT NOT NULL, kind TEXT NOT NULL, source TEXT NOT NULL,
-  element TEXT NOT NULL, rarity INTEGER NOT NULL, level INTEGER NOT NULL, role TEXT NOT NULL,
-  quantity INTEGER NOT NULL, image TEXT)`)
+  element TEXT NOT NULL, rarity INTEGER NOT NULL, level INTEGER NOT NULL, role TEXT NOT NULL, image TEXT)`)
+
+// One row is one card. Older databases held a quantity per row: split those up.
+if (db.prepare("SELECT 1 FROM pragma_table_info('card') WHERE name = 'quantity'").get()) {
+  db.transaction(() => {
+    const copy = db.prepare(`INSERT INTO card (name, ability, kind, source, element, rarity, level, role, quantity, image)
+      SELECT name, ability, kind, source, element, rarity, level, role, 1, image FROM card WHERE id = ?`)
+    const stacked = db.prepare('SELECT id, quantity FROM card WHERE quantity > 1').all() as { id: number; quantity: number }[]
+    for (const { id, quantity } of stacked) for (let i = 1; i < quantity; i++) copy.run(id)
+    db.exec('ALTER TABLE card DROP COLUMN quantity')
+  })()
+}
 
 class BadRequest extends Error {}
 const check = (ok: unknown, message: string) => {
@@ -53,7 +63,7 @@ function parseCard(body: CardRequest): Omit<CardInput, 'image'> {
   const card = {
     name: text(body?.name), ability: text(body?.ability), element: text(body?.element),
     kind: body?.kind, source: body?.source, role: body?.role,
-    rarity: body?.rarity, level: body?.level, quantity: body?.quantity,
+    rarity: body?.rarity, level: body?.level,
   }
   check(card.name && card.ability, 'Name and ability are required')
   check(card.kind === 'attack' || card.kind === 'support', 'Invalid type')
@@ -62,32 +72,15 @@ function parseCard(body: CardRequest): Omit<CardInput, 'image'> {
   check(intIn(card.rarity, 1, 5), 'Rarity must be 1-5')
   const max = MAX_LEVEL[card.kind][card.rarity - 1]
   check(intIn(card.level, 1, max), `Ability level must be 1-${max}`)
-  check(intIn(card.quantity, 1, 999), 'Quantity must be 1-999')
   return card
 }
 
-async function saveImage({ imageUrl, imageData }: CardRequest): Promise<string | undefined> {
-  let type: string
-  let bytes: Buffer
-  if (imageData) {
-    const match = /^data:([^;,]+);base64,(.*)$/s.exec(imageData)
-    check(match, 'Invalid image data')
-    type = match![1]
-    bytes = Buffer.from(match![2], 'base64')
-  } else if (imageUrl) {
-    check(/^https?:\/\//i.test(imageUrl), 'Image URL must start with http or https')
-    const res = await fetch(imageUrl, { signal: AbortSignal.timeout(15_000) }).catch(() => null)
-    check(res?.ok, `Could not download the image (${res?.status ?? 'no response'}). Upload the file instead.`)
-    type = res!.headers.get('content-type')?.split(';')[0] ?? ''
-    const chunks: Uint8Array[] = []
-    let size = 0
-    for await (const chunk of res!.body!) {
-      size += chunk.length
-      check(size <= MAX_IMAGE, 'Image is over 5 MB')
-      chunks.push(chunk)
-    }
-    bytes = Buffer.concat(chunks)
-  } else return undefined
+function saveImage({ imageData }: CardRequest): string | undefined {
+  if (!imageData) return undefined
+  const match = /^data:([^;,]+);base64,(.*)$/s.exec(imageData)
+  check(match, 'Invalid image data')
+  const type = match![1]
+  const bytes = Buffer.from(match![2], 'base64')
   check(IMAGE_TYPES[type], 'Image must be PNG, JPEG, WebP or GIF')
   check(bytes.length <= MAX_IMAGE, 'Image is over 5 MB')
   const file = randomUUID() + IMAGE_TYPES[type]
@@ -127,14 +120,29 @@ async function api(req: IncomingMessage, res: ServerResponse, path: string) {
   if ((req.method === 'POST' && id === null) || (req.method === 'PUT' && id !== null)) {
     const body = await readJson(req)
     const card = parseCard(body)
-    const image = (await saveImage(body)) ?? (imageExists(body.image) ? body.image : null)
+    // Only fodder can be added several at a time.
+    const count = id === null && card.role === 'fodder' ? (body.quantity ?? 1) : 1
+    check(intIn(count, 1, 999), 'Quantity must be 1-999')
+    // Cards with the same name and ability share their art.
+    const same = 'name = ? COLLATE NOCASE AND ability = ? COLLATE NOCASE'
+    const art = () => db.prepare(`SELECT DISTINCT image FROM card WHERE ${same} AND image IS NOT NULL`).all(card.name, card.ability) as { image: string }[]
+    const upload = saveImage(body)
+    const image = upload ?? (imageExists(body.image) ? body.image : (art()[0]?.image ?? null))
     const row = { ...card, image }
     const columns = Object.keys(row)
     if (id === null) {
-      db.prepare(`INSERT INTO card (${columns}) VALUES (${columns.map((c) => '@' + c)})`).run(row)
+      const insert = db.prepare(`INSERT INTO card (${columns}) VALUES (${columns.map((c) => '@' + c)})`)
+      db.transaction(() => {
+        for (let i = 0; i < count; i++) insert.run(row)
+      })()
     } else {
       db.prepare(`UPDATE card SET ${columns.map((c) => `${c} = @${c}`)} WHERE id = @id`).run({ ...row, id })
       dropImage(old!.image)
+    }
+    if (upload) {
+      const replaced = art()
+      db.prepare(`UPDATE card SET image = ? WHERE ${same}`).run(upload, card.name, card.ability)
+      for (const other of replaced) dropImage(other.image)
     }
     return send(res, 200)
   }

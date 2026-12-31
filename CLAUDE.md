@@ -9,12 +9,12 @@ Status: first version built.
 
 ## Layout
 - `src/lib/solver.ts`: fusion search, 100% fusions only, levels fodder first when needed.
-- `server/index.ts`: node:http API, SQLite (better-sqlite3 11, for Node 20), images in `DATA_DIR/images`.
+- `server/index.ts`: node:http API, SQLite (better-sqlite3 11, for Node 20), images in `DATA_DIR/images`. Images are uploaded only: Fandom blocks downloading by URL.
 - `src/App.tsx`, `CardForm.tsx`, `FusionPanel.tsx`: UI. `src/components/ui/` is shadcn.
 
 ## Requirements
 - Add cards manually: card, current rarity, current skill level, role (main or fodder), image.
-- Images are downloaded and stored locally by the app.
+- Images are uploaded and stored locally by the app.
 - Select a main card and see whether stored fodder is enough to fuse it to the max ability level of the next rarity, both on Mobius Day and not.
 - Single user, self-hosted on a homelab server, persistent storage.
 
@@ -23,7 +23,8 @@ Status: first version built.
 - Small Node server serves the API and built frontend. One Docker container, one data volume, no login (LAN only).
 
 ## Data model
-One `card` table: name, ability, kind (attack/support), source (summoned/dropped), element, rarity, level, role (main/fodder), quantity, image file. "Copy" in the UI reuses a card and its image.
+One `card` table: name, ability, kind (attack/support), source (summoned/dropped), element, rarity, level, role (main/fodder), image file. One row is one physical card; identical fodder is only stacked in the UI (`src/lib/group.ts`). Main cards are added one at a time. Cards with the same name and ability share an image.
+- My cards is grouped by ability: main cards, then fodder stacks under them.
 
 ## Game rules
 Source: wiki pages saved by the user, text in `docs/wiki/`. Rates as data: `data/fusion-rates.json`. Blank Project may differ; do not guess numbers.
@@ -39,6 +40,8 @@ Source: wiki pages saved by the user, text in `docs/wiki/`. Rates as data: `data
 - Fodder may be a different rarity from the main card (user). Wiki: for dropped<dropped, same-name rates need equal rarity; otherwise use `dropped<dropped-other` (different name/rarity).
 
 ## Fusion screen
+- Picked by ability (from main cards), target rarity (current or higher) and fodder type (summoned/dropped, used by the ideal tables).
+- Shows the ideal main and fodder fusion tables (cheapest in Lv1 cards), then whether the owned fodder is enough.
 - Separate toggles for Mobius Day and Mog Amulet.
 
 ### Unconfirmed

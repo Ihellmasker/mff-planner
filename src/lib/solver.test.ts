@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { chance, solve, type Source, type Stack } from './solver'
+import { chance, idealPlan, solve, type Source, type Stack } from './solver'
 
 const off = { mobius: false, amulet: false }
 const card = (level: number, rarity = 3, source: Source = 'summoned') => ({ level, rarity, source })
@@ -35,4 +35,18 @@ test('toggles lower the fodder needed', () => {
 
 test('a large shortfall still finishes', () => {
   assert.notEqual(solve('attack', card(1, 5), 10, [stack(30)], off).status, 'yes')
+})
+
+test('ideal plan matches the reference table', () => {
+  const { main, cost } = idealPlan('attack', 'summoned', 'summoned', 3, off)
+  assert.deepEqual(main.methods.slice(1, 6), [[1], [1, 1], [1, 1], [1, 1, 2], [1, 1, 1, 1]])
+  assert.deepEqual(cost.slice(1, 7).map((c) => c - 1), [0, 1, 3, 5, 9, 13])
+  // Ties on cost go to the simplest recipe.
+  assert.deepEqual(idealPlan('attack', 'summoned', 'summoned', 4, off).main.methods[7], [2, 2, 2, 2, 2])
+})
+
+test('fodder type picks the rates', () => {
+  const { main, fodder } = idealPlan('attack', 'summoned', 'dropped', 3, off)
+  assert.deepEqual(main.methods[1], [1, 1, 1]) // 40% each onto a summoned card
+  assert.deepEqual(fodder.methods[1], [1, 1]) // 50% each onto a dropped card
 })

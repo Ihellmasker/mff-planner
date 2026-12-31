@@ -9,9 +9,9 @@ export type CardInput = {
   rarity: number
   level: number
   role: 'main' | 'fodder'
-  quantity: number
   image: string | null
 }
 export type OwnedCard = CardInput & { id: number }
-/** At most one of these replaces the current image. */
-export type CardRequest = CardInput & { imageUrl?: string; imageData?: string }
+/** imageData, a data URL, replaces the current image. */
+/** quantity is how many to add; only used when adding fodder. */
+export type CardRequest = CardInput & { imageData?: string; quantity?: number }

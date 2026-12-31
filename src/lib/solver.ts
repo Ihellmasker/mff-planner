@@ -134,3 +134,60 @@ export function solve(
   }
   return { status, steps: best, reached }
 }
+
+/**
+ * Cheapest guaranteed way to level a card, counted in Lv1 fodder cards, assuming all cards share a rarity.
+ * `methods[n]` lists the fodder levels that take Lv n to n+1; `cost[n]` is the Lv1 cards inside one Lv n fodder.
+ */
+export function idealPlan(kind: Kind, mainSource: Source, fodderSource: Source, rarity: number, toggles: Toggles) {
+  const mult = multiplier(toggles)
+  const top = MAX_LEVEL[kind][4]
+  const fodderMax = MAX_LEVEL[kind][rarity - 1]
+  const cost: number[] = [0, 1]
+  const rateFor = (source: Source) => (from: number, level: number) =>
+    Math.min(100, chance(kind, { source, rarity, level: from }, { source: fodderSource, rarity, level }) * mult)
+
+  const cheapest = (from: number, rate: ReturnType<typeof rateFor>) => {
+    let best: { levels: number[]; score: number[] } | undefined
+    const pick = (min: number, levels: number[], total: number, sum: number) => {
+      if (total >= 100 - 1e-9) {
+        const score = [sum, levels.length, new Set(levels).size, total]
+        const i = best ? score.findIndex((v, j) => v !== best!.score[j]) : 0
+        if (!best || (i >= 0 && score[i] < best.score[i])) best = { levels: [...levels], score }
+        return
+      }
+      if (levels.length === MAX_MATERIALS) return
+      for (let level = min; level <= fodderMax; level++) {
+        const r = rate(from, level)
+        if (cost[level] === undefined || !r) continue
+        levels.push(level)
+        pick(level, levels, total + r, sum + cost[level])
+        levels.pop()
+      }
+    }
+    pick(1, [], 0, 0)
+    return best
+  }
+
+  const fodder = { rate: rateFor(fodderSource), methods: [] as number[][] }
+  // Costs of higher level fodder feed back into lower steps, so repeat until nothing gets cheaper.
+  for (let changed = true; changed; ) {
+    changed = false
+    for (let from = 1; from < top; from++) {
+      const best = cheapest(from, fodder.rate)
+      if (!best) continue
+      fodder.methods[from] = best.levels
+      const next = cost[from] + best.score[0]
+      if (cost[from] !== undefined && next < (cost[from + 1] ?? Infinity)) {
+        cost[from + 1] = next
+        changed = true
+      }
+    }
+  }
+  const main = { rate: rateFor(mainSource), methods: [] as number[][] }
+  for (let from = 1; from < top; from++) {
+    const best = cheapest(from, main.rate)
+    if (best) main.methods[from] = best.levels
+  }
+  return { cost, main, fodder }
+}
