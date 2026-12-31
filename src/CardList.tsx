@@ -1,4 +1,5 @@
 import { Button } from '@/components/ui/button'
+import { ElementIcon } from './Element'
 import { byAbility } from './lib/group'
 import { MAX_LEVEL } from './lib/solver'
 import type { OwnedCard } from './lib/types'
@@ -20,9 +21,9 @@ function Row({ card, count, small, onEdit, onCopy, onDelete }: Actions & { card:
           {card.name} · {card.rarity}★ · {card.level}/{MAX_LEVEL[card.kind][card.rarity - 1]}
           {count ? ` · ×${count}` : ''}
         </p>
-        <p className="text-sm text-muted-foreground">
+        <p className="flex items-center gap-1.5 text-sm text-muted-foreground">
+          <ElementIcon element={card.element} className="size-4" />
           {card.kind}, {card.source}
-          {card.element && `, ${card.element}`}
         </p>
       </div>
       <div className="flex gap-1">
@@ -40,7 +41,10 @@ export function CardList({ cards, ...actions }: Actions & { cards: OwnedCard[] }
     <div className="grid gap-6">
       {byAbility(cards).map((group) => (
         <section key={group.ability} className="grid gap-2">
-          <h3 className="text-lg font-semibold">{group.ability}</h3>
+          <h3 className="flex items-center gap-2 text-lg font-semibold">
+            <ElementIcon element={group.element} />
+            {group.ability}
+          </h3>
           {group.mains.map((card) => <Row key={card.id} card={card} {...actions} />)}
           {group.stacks.length > 0 && (
             <ul className="ml-4 grid gap-2 border-l pl-3 sm:ml-8">

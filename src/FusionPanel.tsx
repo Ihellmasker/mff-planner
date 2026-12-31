@@ -1,9 +1,10 @@
 import { useMemo, useState } from 'react'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select'
 import { Switch } from '@/components/ui/switch'
+import { AbilityInput } from './AbilityInput'
+import { ElementIcon } from './Element'
 import { idealPlan, MAX_LEVEL, solve, type Source, type Step, type Unit } from './lib/solver'
 import type { OwnedCard } from './lib/types'
 
@@ -120,21 +121,16 @@ export function FusionPanel({ cards }: { cards: OwnedCard[] }) {
         <div className="grid gap-3 sm:grid-cols-[1fr_auto_auto]">
           <Label className="grid gap-1.5">
             Ability
-            <Input
-              type="search"
-              list="mains"
-              autoComplete="off"
+            <AbilityInput
               placeholder="Type or pick an ability"
+              options={mains.map((c) => ({ label: optionName(c), element: c.element }))}
               value={search}
-              onChange={(e) => {
-                setSearch(e.target.value)
+              onChange={(value) => {
+                setSearch(value)
                 setRarity(0)
                 setSource(undefined)
               }}
             />
-            <datalist id="mains">
-              {mains.map((c) => <option key={c.id} value={optionName(c)} />)}
-            </datalist>
           </Label>
           <Label className="grid gap-1.5">
             Max out at rarity
@@ -167,6 +163,7 @@ export function FusionPanel({ cards }: { cards: OwnedCard[] }) {
         ) : (
           <>
             <p className="text-sm text-muted-foreground">
+              <ElementIcon element={main.element} className="mr-1.5 size-4 align-text-bottom" />
               {main.name}: {main.rarity}★ Lv{main.level} → {rarity}★ Lv{result.target}.
               {rarity > main.rarity && ` Augment to ${rarity}★ first.`}
             </p>

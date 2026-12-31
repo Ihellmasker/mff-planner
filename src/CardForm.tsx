@@ -3,6 +3,8 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select'
+import { AbilityInput, type AbilityOption } from './AbilityInput'
+import { ElementPicker } from './Element'
 import { api } from './lib/api'
 import { MAX_LEVEL } from './lib/solver'
 import type { CardInput, CardRequest, OwnedCard } from './lib/types'
@@ -32,7 +34,7 @@ const readFile = (file: File) =>
 type Props = {
   card?: OwnedCard
   copy?: boolean
-  abilities: string[]
+  abilities: AbilityOption[]
   onSaved: () => void
   onCancel: () => void
 }
@@ -54,7 +56,7 @@ export function CardForm({ card, copy, abilities, onSaved, onCancel }: Props) {
     try {
       const typed = form.ability.trim()
       // Reuse the saved spelling so fodder keeps matching.
-      const ability = abilities.find((a) => a.toLowerCase() === typed.toLowerCase()) ?? typed
+      const ability = abilities.find((a) => a.label.toLowerCase() === typed.toLowerCase())?.label ?? typed
       const request: CardRequest = { ...form, ability, quantity: quantity || 1, level: Math.min(form.level, maxLevel) }
       if (file) request.imageData = await readFile(file)
       await api(editing ? 'PUT' : 'POST', editing ? `/api/cards/${card.id}` : '/api/cards', request)
@@ -72,10 +74,16 @@ export function CardForm({ card, copy, abilities, onSaved, onCancel }: Props) {
             <Input required value={form.name} onChange={(e) => set({ name: e.target.value })} />
           </Field>
           <Field label="Ability">
-            <Input required list="abilities" autoComplete="off" value={form.ability} onChange={(e) => set({ ability: e.target.value })} />
-            <datalist id="abilities">
-              {abilities.map((a) => <option key={a} value={a} />)}
-            </datalist>
+            <AbilityInput
+              required
+              options={abilities}
+              value={form.ability}
+              onChange={(ability) => {
+                // A known ability brings its element with it.
+                const element = abilities.find((a) => a.label === ability)?.element
+                set({ ability, ...(element && { element }) })
+              }}
+            />
           </Field>
           <Field label="Type">
             <NativeSelect className="w-full" value={form.kind} onChange={(e) => set({ kind: e.target.value as CardInput['kind'] })}>
@@ -110,12 +118,10 @@ export function CardForm({ card, copy, abilities, onSaved, onCancel }: Props) {
               <Input type="number" min={1} max={999} required value={quantity || ''} onChange={(e) => setQuantity(Number(e.target.value))} />
             </Field>
           )}
-          <Field label="Element (optional)">
-            <Input value={form.element} onChange={(e) => set({ element: e.target.value })} />
-          </Field>
           <Field label={form.image ? 'Replace image' : 'Image'}>
             <Input type="file" accept="image/png,image/jpeg,image/webp,image/gif" onChange={(e) => setFile(e.target.files?.[0])} />
           </Field>
+          <ElementPicker value={form.element} onChange={(element) => set({ element })} />
           {error && <p role="alert" className="text-destructive col-span-full">{error}</p>}
           <div className="flex gap-2 col-span-full">
             <Button type="submit" disabled={saving}>{saving ? 'Saving…' : editing ? 'Save' : 'Add'}</Button>

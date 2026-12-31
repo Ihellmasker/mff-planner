@@ -4,6 +4,7 @@ import { CardForm } from './CardForm'
 import { CardList } from './CardList'
 import { FusionPanel } from './FusionPanel'
 import { api } from './lib/api'
+import { byAbility } from './lib/group'
 import type { OwnedCard } from './lib/types'
 
 export default function App() {
@@ -47,7 +48,7 @@ export default function App() {
               key={editing.n}
               card={editing.card}
               copy={editing.copy}
-              abilities={[...new Set(cards.map((c) => c.ability))].sort()}
+              abilities={byAbility(cards).map((g) => ({ label: g.ability, element: g.element }))}
               onSaved={() => {
                 open()
                 void load()

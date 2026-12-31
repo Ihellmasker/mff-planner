@@ -4,7 +4,7 @@ import { existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } 
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http'
 import { extname, join, resolve, sep } from 'node:path'
 import { MAX_LEVEL } from '../src/lib/solver'
-import type { CardInput, CardRequest } from '../src/lib/types'
+import { ELEMENTS, type CardInput, type CardRequest } from '../src/lib/types'
 
 const DATA_DIR = resolve(process.env.DATA_DIR ?? 'appdata')
 const IMAGE_DIR = join(DATA_DIR, 'images')
@@ -66,6 +66,7 @@ function parseCard(body: CardRequest): Omit<CardInput, 'image'> {
     rarity: body?.rarity, level: body?.level,
   }
   check(card.name && card.ability, 'Name and ability are required')
+  check((ELEMENTS as readonly string[]).includes(card.element), 'Pick an element')
   check(card.kind === 'attack' || card.kind === 'support', 'Invalid type')
   check(card.source === 'summoned' || card.source === 'dropped', 'Invalid source')
   check(card.role === 'main' || card.role === 'fodder', 'Invalid role')

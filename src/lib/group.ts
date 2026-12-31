@@ -1,6 +1,6 @@
 import type { OwnedCard } from './types'
 
-export type AbilityGroup = { ability: string; mains: OwnedCard[]; stacks: OwnedCard[][] }
+export type AbilityGroup = { ability: string; element: string; mains: OwnedCard[]; stacks: OwnedCard[][] }
 
 /** Cards by ability: main cards one by one, then identical fodder stacked together. */
 export function byAbility(cards: OwnedCard[]): AbilityGroup[] {
@@ -14,7 +14,7 @@ export function byAbility(cards: OwnedCard[]): AbilityGroup[] {
   for (const card of sorted) {
     const ability = card.ability.toLowerCase()
     let group = groups.get(ability)
-    if (!group) groups.set(ability, (group = { ability: card.ability, mains: [], stacks: [] }))
+    if (!group) groups.set(ability, (group = { ability: card.ability, element: card.element, mains: [], stacks: [] }))
     if (card.role === 'main') {
       group.mains.push(card)
       continue
