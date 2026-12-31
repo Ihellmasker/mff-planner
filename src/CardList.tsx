@@ -1,4 +1,5 @@
-import { useMemo } from 'react'
+import { CopyIcon, PencilIcon, Trash2Icon } from 'lucide-react'
+import { useMemo, type ComponentProps } from 'react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { ElementIcon } from './Element'
@@ -20,6 +21,11 @@ const TONES: Record<Status['tone'], string> = {
   mobius: 'bg-violet-700 text-white',
   short: 'bg-muted text-muted-foreground',
   unknown: 'bg-amber-600 text-black',
+}
+
+/** The label is read out by screen readers and shown on hover. */
+function IconButton({ label, variant = 'outline', ...props }: ComponentProps<typeof Button> & { label: string }) {
+  return <Button variant={variant} size="icon-sm" aria-label={label} title={label} {...props} />
 }
 
 /** `stack` holds the identical fodder cards this row stands for. */
@@ -66,11 +72,21 @@ function Row({ card, stack, selected, status, onSelect, onEdit, onCopy, onDelete
         <div className={layout}>{summary}</div>
       )}
       <div className="flex gap-1">
-        <Button variant="outline" size="sm" onClick={() => onEdit(card)}>Edit{one}</Button>
-        <Button variant="outline" size="sm" onClick={() => onCopy(card)}>Copy</Button>
-        <Button variant="destructive" size="sm" onClick={() => onDelete([card])}>Delete{one}</Button>
+        <IconButton label={`Edit${one}`} onClick={() => onEdit(card)}>
+          <PencilIcon />
+        </IconButton>
+        <IconButton label="Copy" onClick={() => onCopy(card)}>
+          <CopyIcon />
+        </IconButton>
+        <IconButton label={`Delete${one}`} variant="destructive" onClick={() => onDelete([card])}>
+          <Trash2Icon />
+        </IconButton>
         {stack && stack.length > 1 && (
-          <Button variant="destructive" size="sm" onClick={() => onDelete(stack)}>Delete all</Button>
+          // Keeps a word, so it can't be mistaken for deleting one.
+          <Button variant="destructive" size="sm" aria-label="Delete all" title="Delete all" onClick={() => onDelete(stack)}>
+            <Trash2Icon />
+            All
+          </Button>
         )}
       </div>
     </div>
