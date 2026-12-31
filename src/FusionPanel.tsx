@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useState, type ReactNode } from 'react'
 import { Label } from '@/components/ui/label'
 import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select'
 import { Switch } from '@/components/ui/switch'
@@ -83,9 +83,9 @@ function fodderLevel(ideal: Ideal, from: number, to: number) {
   return highest
 }
 
-type PanelProps = { cards: OwnedCard[]; main?: OwnedCard; onClose: () => void }
+type PanelProps = { cards: OwnedCard[]; main?: OwnedCard; actions?: ReactNode; onClose: () => void }
 
-export function FusionPanel({ cards, main, onClose }: PanelProps) {
+export function FusionPanel({ cards, main, actions, onClose }: PanelProps) {
   // Choices belong to the card they were made for; another card starts from its defaults.
   const [choice, setChoice] = useState<{ id?: number; rarity?: number; source?: Source }>({})
   const [mobius, setMobius] = useState(false)
@@ -124,6 +124,7 @@ export function FusionPanel({ cards, main, onClose }: PanelProps) {
       }
     >
       <div className="grid grid-cols-[minmax(0,1fr)] gap-4">
+        {actions}
         <div className="grid gap-3 sm:grid-cols-[auto_auto] sm:justify-start">
           <Label className="grid gap-1.5">
             Max out at rarity

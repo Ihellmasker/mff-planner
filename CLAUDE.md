@@ -42,6 +42,7 @@ Source: wiki pages saved by the user, text in `docs/wiki/`. Rates as data: `data
 
 ## Card list
 - Built for 150+ main cards: compact rows grouped by ability, fodder folded until opened.
+- Second view, "Icons": a wall of tiles like in game, statuses as dots (colours in `src/tones.tsx`), fodder stacks optional. The choice of view is remembered in the browser.
 - Search, element, rarity and status filters; sorts (ready first by default) in `src/lib/view.ts`. Filters reset on reload.
 - Badges are worked out in a Web Worker (`src/useStatuses.ts`), cached by what affects them.
 

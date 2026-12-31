@@ -2,9 +2,19 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { ElementIcon } from './Element'
 import { ELEMENTS } from './lib/types'
 import { NO_FILTERS, type Filters, type Sort } from './lib/view'
+import { StatusDot } from './tones'
+
+const STATUSES = [
+  ['ready', 'Ready now'],
+  ['mobius', 'Ready on Mobius Day'],
+  ['maxed', 'Maxed'],
+  ['short', 'Needs fodder'],
+  ['unknown', 'Too many to check'],
+] as const
 
 type Props = { filters: Filters; onChange: (filters: Filters) => void }
 
@@ -26,14 +36,21 @@ export function CardFilters({ filters, onChange }: Props) {
         </Label>
         <Label className="grid gap-1.5">
           Status
-          <NativeSelect value={filters.status} onChange={(e) => set({ status: e.target.value as Filters['status'] })}>
-            <NativeSelectOption value="all">All</NativeSelectOption>
-            <NativeSelectOption value="ready">Ready now</NativeSelectOption>
-            <NativeSelectOption value="mobius">Ready on Mobius Day</NativeSelectOption>
-            <NativeSelectOption value="maxed">Maxed</NativeSelectOption>
-            <NativeSelectOption value="short">Needs fodder</NativeSelectOption>
-            <NativeSelectOption value="unknown">Too many to check</NativeSelectOption>
-          </NativeSelect>
+          {/* Not a native select: its options couldn't show the colours. */}
+          <Select value={filters.status} onValueChange={(status) => set({ status: status as Filters['status'] })}>
+            <SelectTrigger className="min-w-52">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent position="popper">
+              <SelectItem value="all">All</SelectItem>
+              {STATUSES.map(([tone, label]) => (
+                <SelectItem key={tone} value={tone}>
+                  <StatusDot tone={tone} />
+                  {label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
         </Label>
         <Label className="grid gap-1.5">
           Rarity

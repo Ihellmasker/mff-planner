@@ -1,34 +1,26 @@
-import { ChevronRightIcon, CopyIcon, PencilIcon, Trash2Icon } from 'lucide-react'
-import { useMemo, useState, type ComponentProps } from 'react'
+import { ChevronRightIcon, LayoutGridIcon, ListIcon } from 'lucide-react'
+import { useMemo, useState } from 'react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
+import { Label } from '@/components/ui/label'
+import { Switch } from '@/components/ui/switch'
+import { CardActions } from './CardActions'
 import { CardFilters } from './CardFilters'
+import { CardTile } from './CardTile'
 import { ELEMENT_TINT, ElementIcon } from './Element'
 import { byAbility, type AbilityGroup } from './lib/group'
 import { MAX_LEVEL } from './lib/solver'
 import type { Status } from './lib/status'
 import type { OwnedCard } from './lib/types'
 import { NO_FILTERS, viewGroups } from './lib/view'
+import { TONES } from './tones'
 import { useStatuses } from './useStatuses'
 
 type Actions = {
   onSelect: (card: OwnedCard) => void
-  onEdit: (card: OwnedCard) => void
+  onEdit: (card: OwnedCard, stack?: OwnedCard[]) => void
   onCopy: (card: OwnedCard) => void
   onDelete: (cards: OwnedCard[]) => void
-}
-
-const TONES: Record<Status['tone'], string> = {
-  maxed: 'bg-emerald-700 text-white',
-  ready: 'bg-sky-700 text-white',
-  mobius: 'bg-violet-700 text-white',
-  short: 'bg-muted text-muted-foreground',
-  unknown: 'bg-amber-600 text-black',
-}
-
-/** The label is read out by screen readers and shown on hover. */
-function IconButton({ label, variant = 'outline', ...props }: ComponentProps<typeof Button> & { label: string }) {
-  return <Button variant={variant} size="icon-sm" aria-label={label} title={label} {...props} />
 }
 
 /** `stack` holds the identical fodder cards this row stands for. */
@@ -37,7 +29,6 @@ type RowProps = Actions & { card: OwnedCard; stack?: OwnedCard[]; selected?: boo
 function Row({ card, stack, selected, status, onSelect, onEdit, onCopy, onDelete }: RowProps) {
   const count = stack?.length
   const size = stack ? 'size-8' : 'size-10'
-  const one = count && count > 1 ? ' one' : ''
   const summary = (
     <>
       {card.image ? (
@@ -75,24 +66,7 @@ function Row({ card, stack, selected, status, onSelect, onEdit, onCopy, onDelete
       ) : (
         <div className={layout}>{summary}</div>
       )}
-      <div className="flex gap-1">
-        <IconButton label={`Edit${one}`} onClick={() => onEdit(card)}>
-          <PencilIcon />
-        </IconButton>
-        <IconButton label="Copy" onClick={() => onCopy(card)}>
-          <CopyIcon />
-        </IconButton>
-        <IconButton label={`Delete${one}`} variant="destructive" onClick={() => onDelete([card])}>
-          <Trash2Icon />
-        </IconButton>
-        {stack && stack.length > 1 && (
-          // Keeps a word, so it can't be mistaken for deleting one.
-          <Button variant="destructive" size="sm" aria-label="Delete all" title="Delete all" onClick={() => onDelete(stack)}>
-            <Trash2Icon />
-            All
-          </Button>
-        )}
-      </div>
+      <CardActions card={card} stack={stack} onEdit={onEdit} onCopy={onCopy} onDelete={onDelete} />
     </div>
   )
 }
@@ -136,6 +110,12 @@ function Group({ group, selectedId, status, ...actions }: GroupProps) {
 
 export function CardList({ cards, ...props }: Actions & { cards: OwnedCard[]; selectedId?: number }) {
   const [filters, setFilters] = useState(NO_FILTERS)
+  const [icons, setIcons] = useState(() => localStorage.getItem('view') === 'icons')
+  const [showFodder, setShowFodder] = useState(false)
+  const showIcons = (on: boolean) => {
+    localStorage.setItem('view', on ? 'icons' : 'list')
+    setIcons(on)
+  }
   const groups = useMemo(() => byAbility(cards), [cards])
   const { current, lastKnown, pending } = useStatuses(cards)
   if (!cards.length) return <p className="text-muted-foreground">No cards yet.</p>
@@ -149,12 +129,56 @@ export function CardList({ cards, ...props }: Actions & { cards: OwnedCard[]; se
   return (
     <div className="grid gap-3">
       <CardFilters filters={filters} onChange={setFilters} />
-      <p className="text-sm text-muted-foreground" aria-live="polite">
-        Showing {count} of {total} main cards{pending > 0 && ` · checking ${pending}…`}
-      </p>
-      {shown.map((group) => (
-        <Group key={group.ability.toLowerCase()} group={group} status={current} {...props} />
-      ))}
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <p className="text-sm text-muted-foreground" aria-live="polite">
+          Showing {count} of {total} main cards{pending > 0 && ` · checking ${pending}…`}
+        </p>
+        <div className="flex flex-wrap items-center gap-3">
+          {icons && (
+            <Label>
+              <Switch checked={showFodder} onCheckedChange={setShowFodder} />
+              Show fodder
+            </Label>
+          )}
+          <div role="group" aria-label="View" className="flex gap-1">
+            <Button variant={icons ? 'outline' : 'default'} size="sm" aria-pressed={!icons} onClick={() => showIcons(false)}>
+              <ListIcon />
+              List
+            </Button>
+            <Button variant={icons ? 'default' : 'outline'} size="sm" aria-pressed={icons} onClick={() => showIcons(true)}>
+              <LayoutGridIcon />
+              Icons
+            </Button>
+          </div>
+        </div>
+      </div>
+      {icons ? (
+        <div className="flex flex-wrap gap-1.5">
+          {shown.flatMap((group) => [
+            ...group.mains.map((card) => (
+              <CardTile
+                key={card.id}
+                card={card}
+                element={group.element}
+                status={current.get(card.id)}
+                selected={card.id === props.selectedId}
+                onClick={() => props.onSelect(card)}
+              />
+            )),
+            ...(showFodder ? group.stacks : []).map((stack) => (
+              <CardTile
+                key={stack[0].id}
+                card={stack[0]}
+                element={group.element}
+                count={stack.length}
+                onClick={() => props.onEdit(stack[0], stack)}
+              />
+            )),
+          ])}
+        </div>
+      ) : (
+        shown.map((group) => <Group key={group.ability.toLowerCase()} group={group} status={current} {...props} />)
+      )}
       {!shown.length && <p className="text-muted-foreground">Nothing matches these filters.</p>}
     </div>
   )

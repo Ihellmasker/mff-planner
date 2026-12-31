@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { PlusIcon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { CardActions } from './CardActions'
 import { CardForm } from './CardForm'
 import { CardList } from './CardList'
 import { FusionPanel } from './FusionPanel'
@@ -13,7 +14,7 @@ import type { OwnedCard } from './lib/types'
 export default function App() {
   const [cards, setCards] = useState<OwnedCard[]>([])
   // The add/edit panel, when open. `n` gives each opening a fresh form.
-  const [form, setForm] = useState<{ card?: OwnedCard; copy?: boolean; n: number; added?: string }>()
+  const [form, setForm] = useState<{ card?: OwnedCard; stack?: OwnedCard[]; copy?: boolean; n: number; added?: string }>()
   const [selectedId, setSelectedId] = useState<number>()
   const [error, setError] = useState('')
 
@@ -23,8 +24,10 @@ export default function App() {
   )
   useEffect(() => void load(), [load])
 
-  const open = (card?: OwnedCard, copy?: boolean, added?: string) =>
-    setForm((old) => ({ card, copy, added, n: (old?.n ?? 0) + 1 }))
+  const open = (next: { card?: OwnedCard; stack?: OwnedCard[]; copy?: boolean; added?: string } = {}) =>
+    setForm((old) => ({ ...next, n: (old?.n ?? 0) + 1 }))
+  const edit = (card: OwnedCard, stack?: OwnedCard[]) => open({ card, stack })
+  const copy = (card: OwnedCard) => open({ card, copy: true })
 
   // Only one panel shows at a time.
   const select = (card: OwnedCard) => {
@@ -65,12 +68,17 @@ export default function App() {
             <p className="text-sm text-muted-foreground">Click a main card to check its fusions.</p>
           </CardHeader>
           <CardContent>
-            <CardList cards={cards} selectedId={form ? undefined : selectedId} onSelect={select} onEdit={(c) => open(c)} onCopy={(c) => open(c, true)} onDelete={(c) => void remove(c)} />
+            <CardList cards={cards} selectedId={form ? undefined : selectedId} onSelect={select} onEdit={edit} onCopy={copy} onDelete={(c) => void remove(c)} />
           </CardContent>
         </Card>
       </main>
       {/* Stays mounted while the form is open, so its toggles are kept. */}
-      <FusionPanel cards={cards} main={form ? undefined : selected} onClose={() => setSelectedId(undefined)} />
+      <FusionPanel
+        cards={cards}
+        main={form ? undefined : selected}
+        actions={selected && <CardActions card={selected} onEdit={edit} onCopy={copy} onDelete={(c) => void remove(c)} />}
+        onClose={() => setSelectedId(undefined)}
+      />
       {form && (
         <SidePanel
           label={form.card && !form.copy ? 'Edit card' : 'Add card'}
@@ -78,6 +86,12 @@ export default function App() {
           focusKey={form.n}
           onClose={() => setForm(undefined)}
         >
+          {/* The icon view has no buttons on its tiles, so fodder is copied and deleted from here. */}
+          {form.card?.role === 'fodder' && !form.copy && (
+            <div className="mb-3">
+              <CardActions card={form.card} stack={form.stack} onCopy={copy} onDelete={(c) => void remove(c)} />
+            </div>
+          )}
           {form.added && <p role="status" className="mb-3 text-sm text-muted-foreground">Added {form.added}.</p>}
           <CardForm
             key={form.n}
@@ -87,7 +101,7 @@ export default function App() {
             onSaved={(name) => {
               // Adding stays open for the next card; editing and copying are done.
               if (form.card) setForm(undefined)
-              else open(undefined, false, name)
+              else open({ added: name })
               void load()
             }}
             onCancel={() => setForm(undefined)}
