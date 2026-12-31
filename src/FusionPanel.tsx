@@ -1,10 +1,9 @@
-import { XIcon } from 'lucide-react'
-import { useEffect, useMemo, useRef, useState } from 'react'
-import { Button } from '@/components/ui/button'
+import { useMemo, useState } from 'react'
 import { Label } from '@/components/ui/label'
 import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select'
 import { Switch } from '@/components/ui/switch'
 import { ElementIcon } from './Element'
+import { SidePanel } from './SidePanel'
 import { idealPlan, MAX_LEVEL, solveTo, type Source, type Step, type Unit } from './lib/solver'
 import { fodderFor } from './lib/status'
 import type { OwnedCard } from './lib/types'
@@ -87,8 +86,6 @@ function fodderLevel(ideal: Ideal, from: number, to: number) {
 type PanelProps = { cards: OwnedCard[]; main?: OwnedCard; onClose: () => void }
 
 export function FusionPanel({ cards, main, onClose }: PanelProps) {
-  const closeButton = useRef<HTMLButtonElement>(null)
-  useEffect(() => closeButton.current?.focus({ preventScroll: true }), [main?.id])
   // Choices belong to the card they were made for; another card starts from its defaults.
   const [choice, setChoice] = useState<{ id?: number; rarity?: number; source?: Source }>({})
   const [mobius, setMobius] = useState(false)
@@ -116,20 +113,16 @@ export function FusionPanel({ cards, main, onClose }: PanelProps) {
   if (!main) return null
 
   return (
-    <aside
-      id="fusion-check"
-      aria-label="Fusion check"
-      onKeyDown={(e) => e.key === 'Escape' && onClose()}
-      className="fixed inset-0 z-40 overflow-y-auto overscroll-contain bg-card p-4 lg:sticky lg:inset-auto lg:top-0 lg:h-screen lg:w-[34rem] lg:shrink-0 lg:border-l xl:w-[42rem]"
-    >
-      <div className="mb-4 flex items-start justify-between gap-2">
-        <h2 className="flex flex-wrap items-center gap-2 font-medium">
+    <SidePanel
+      label="Fusion check"
+      focusKey={main.id}
+      onClose={onClose}
+      title={
+        <>
           Fusion check: <ElementIcon element={main.element} /> {main.ability} ({main.name})
-        </h2>
-        <Button ref={closeButton} variant="ghost" size="icon" aria-label="Close fusion check" onClick={onClose}>
-          <XIcon />
-        </Button>
-      </div>
+        </>
+      }
+    >
       <div className="grid grid-cols-[minmax(0,1fr)] gap-4">
         <div className="grid gap-3 sm:grid-cols-[auto_auto] sm:justify-start">
           <Label className="grid gap-1.5">
@@ -194,6 +187,6 @@ export function FusionPanel({ cards, main, onClose }: PanelProps) {
           </>
         ))}
       </div>
-    </aside>
+    </SidePanel>
   )
 }

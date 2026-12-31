@@ -1,16 +1,19 @@
 import { useCallback, useEffect, useState } from 'react'
+import { PlusIcon } from 'lucide-react'
+import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { CardForm } from './CardForm'
 import { CardList } from './CardList'
 import { FusionPanel } from './FusionPanel'
+import { SidePanel } from './SidePanel'
 import { api } from './lib/api'
 import { byAbility } from './lib/group'
 import type { OwnedCard } from './lib/types'
 
 export default function App() {
   const [cards, setCards] = useState<OwnedCard[]>([])
-  const [editing, setEditing] = useState<{ card?: OwnedCard; copy?: boolean; n: number }>({ n: 0 })
-  const [formOpen, setFormOpen] = useState(false)
+  // The add/edit panel, when open. `n` gives each opening a fresh form.
+  const [form, setForm] = useState<{ card?: OwnedCard; copy?: boolean; n: number; added?: string }>()
   const [selectedId, setSelectedId] = useState<number>()
   const [error, setError] = useState('')
 
@@ -20,15 +23,12 @@ export default function App() {
   )
   useEffect(() => void load(), [load])
 
-  const open = (card?: OwnedCard, copy?: boolean) => {
-    setEditing((e) => ({ card, copy, n: e.n + 1 }))
-    if (card) {
-      setFormOpen(true)
-      document.getElementById('card-form')?.scrollIntoView({ behavior: 'smooth' })
-    }
-  }
+  const open = (card?: OwnedCard, copy?: boolean, added?: string) =>
+    setForm((old) => ({ card, copy, added, n: (old?.n ?? 0) + 1 }))
 
+  // Only one panel shows at a time.
   const select = (card: OwnedCard) => {
+    setForm(undefined)
     setSelectedId(card.id)
   }
 
@@ -42,7 +42,7 @@ export default function App() {
     } catch (e) {
       setError((e as Error).message)
     }
-    if (doomed.some((card) => card.id === editing.card?.id)) open()
+    if (doomed.some((card) => card.id === form?.card?.id)) setForm(undefined)
     await load()
   }
 
@@ -51,46 +51,49 @@ export default function App() {
   return (
     <div className="flex items-start">
       <main className="mx-auto grid max-w-6xl min-w-0 flex-1 grid-cols-[minmax(0,1fr)] gap-4 p-4">
-        <h1 className="text-2xl font-semibold">MFF Planner</h1>
+        <div className="flex items-center justify-between gap-2">
+          <h1 className="text-2xl font-semibold">MFF Planner</h1>
+          <Button onClick={() => open()}>
+            <PlusIcon />
+            Add card
+          </Button>
+        </div>
         {error && <p role="alert" className="text-destructive">{error}</p>}
-        <Card id="card-form">
-          <details open={formOpen} onToggle={(e) => setFormOpen(e.currentTarget.open)}>
-            <summary className="cursor-pointer px-4 font-medium">
-              {editing.card && !editing.copy ? `Edit ${editing.card.name}` : 'Add card'}
-            </summary>
-            <CardContent className="@container pt-4">
-              <CardForm
-                key={editing.n}
-                card={editing.card}
-                copy={editing.copy}
-                abilities={byAbility(cards).map((g) => ({ label: g.ability, element: g.element }))}
-                onSaved={() => {
-                  open()
-                  void load()
-                }}
-                onCancel={() => open()}
-              />
-            </CardContent>
-          </details>
-        </Card>
         <Card>
           <CardHeader>
             <CardTitle>My cards ({cards.length})</CardTitle>
             <p className="text-sm text-muted-foreground">Click a main card to check its fusions.</p>
           </CardHeader>
           <CardContent>
-            <CardList cards={cards} selectedId={selectedId} onSelect={select} onEdit={(c) => open(c)} onCopy={(c) => open(c, true)} onDelete={(c) => void remove(c)} />
+            <CardList cards={cards} selectedId={form ? undefined : selectedId} onSelect={select} onEdit={(c) => open(c)} onCopy={(c) => open(c, true)} onDelete={(c) => void remove(c)} />
           </CardContent>
         </Card>
       </main>
-      <FusionPanel
-        cards={cards}
-        main={selected}
-        onClose={() => {
-          setSelectedId(undefined)
-          document.querySelector<HTMLElement>('button[title="Show fusion check"][aria-pressed="true"]')?.focus()
-        }}
-      />
+      {/* Stays mounted while the form is open, so its toggles are kept. */}
+      <FusionPanel cards={cards} main={form ? undefined : selected} onClose={() => setSelectedId(undefined)} />
+      {form && (
+        <SidePanel
+          label={form.card && !form.copy ? 'Edit card' : 'Add card'}
+          title={form.card && !form.copy ? `Edit ${form.card.name}` : 'Add card'}
+          focusKey={form.n}
+          onClose={() => setForm(undefined)}
+        >
+          {form.added && <p role="status" className="mb-3 text-sm text-muted-foreground">Added {form.added}.</p>}
+          <CardForm
+            key={form.n}
+            card={form.card}
+            copy={form.copy}
+            abilities={byAbility(cards).map((g) => ({ label: g.ability, element: g.element }))}
+            onSaved={(name) => {
+              // Adding stays open for the next card; editing and copying are done.
+              if (form.card) setForm(undefined)
+              else open(undefined, false, name)
+              void load()
+            }}
+            onCancel={() => setForm(undefined)}
+          />
+        </SidePanel>
+      )}
     </div>
   )
 }

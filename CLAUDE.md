@@ -50,7 +50,7 @@ Source: wiki pages saved by the user, text in `docs/wiki/`. Rates as data: `data
 - Next rarity also tries maxing the current rarity before augmenting. Each card is checked alone, so mains sharing fodder can all show ready.
 
 ## Fusion screen
-- A closable side panel (full screen on phones).
+- A closable side panel (full screen on phones). Add, edit and copy use the same panel (`src/SidePanel.tsx`); only one is open at a time.
 - Set up by selecting a main card in My cards; then choose target rarity (current or higher) and fodder type (summoned/dropped, used by the ideal tables).
 - Shows the ideal main and fodder fusion tables (cheapest in Lv1 cards), then whether the owned fodder is enough.
 - Separate toggles for Mobius Day and Mog Amulet.

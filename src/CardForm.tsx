@@ -35,7 +35,7 @@ type Props = {
   card?: OwnedCard
   copy?: boolean
   abilities: AbilityOption[]
-  onSaved: () => void
+  onSaved: (name: string) => void
   onCancel: () => void
 }
 
@@ -60,7 +60,7 @@ export function CardForm({ card, copy, abilities, onSaved, onCancel }: Props) {
       const request: CardRequest = { ...form, ability, quantity: quantity || 1, level: Math.min(form.level, maxLevel) }
       if (file) request.imageData = await readFile(file)
       await api(editing ? 'PUT' : 'POST', editing ? `/api/cards/${card.id}` : '/api/cards', request)
-      onSaved()
+      onSaved(request.name)
     } catch (err) {
       setError((err as Error).message)
       setSaving(false)
