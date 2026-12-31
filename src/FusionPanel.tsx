@@ -5,7 +5,8 @@ import { Label } from '@/components/ui/label'
 import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select'
 import { Switch } from '@/components/ui/switch'
 import { ElementIcon } from './Element'
-import { idealPlan, MAX_LEVEL, solve, type Source, type Step, type Unit } from './lib/solver'
+import { idealPlan, MAX_LEVEL, solveTo, type Source, type Step, type Unit } from './lib/solver'
+import { fodderFor } from './lib/status'
 import type { OwnedCard } from './lib/types'
 
 const describe = (u: Unit) => `${u.rarity}★ ${u.source} Lv${u.level}`
@@ -18,7 +19,7 @@ function group<T>(items: T[], name: (item: T) => string) {
 }
 
 const stepText = (step: Step) =>
-  `${step.isMain ? `Main Lv${step.base.level}` : `Level up fodder ${describe(step.base)}`} → Lv${step.base.level + 1}: use ${group(step.materials, describe)}`
+  `${step.isMain ? `Main ${step.base.rarity}★ Lv${step.base.level}` : `Level up fodder ${describe(step.base)}`} → Lv${step.base.level + 1}: use ${group(step.materials, describe)}`
 
 /** Collapses identical neighbouring steps into one line with a count. */
 function repeats(lines: string[]) {
@@ -101,15 +102,13 @@ export function FusionPanel({ cards, main, onClose }: PanelProps) {
     if (!main) return null
     const toggles = { mobius, amulet }
     const target = MAX_LEVEL[main.kind][rarity - 1]
-    const fodder = cards.filter(
-      (c) => c.role === 'fodder' && c.kind === main.kind && c.ability.toLowerCase() === main.ability.toLowerCase(),
-    )
+    const fodder = fodderFor(main, cards)
     // Default to the type you own when it is all one type, otherwise the main card's.
     const owned = new Set(fodder.map((c) => c.source))
     const source = chosenSource ?? (owned.size === 1 ? [...owned][0] : main.source)
     const ideal = idealPlan(main.kind, main.source, source, rarity, toggles)
     const stock = fodder.map((c) => ({ ...c, quantity: 1 }))
-    const pile = solve(main.kind, { source: main.source, rarity, level: main.level }, target, stock, toggles)
+    const pile = solveTo(main.kind, { source: main.source, rarity: main.rarity, level: main.level }, rarity, stock, toggles)
     return { target, fodder, source, ideal, pile }
   }, [cards, main, rarity, chosenSource, mobius, amulet])
 
@@ -161,7 +160,10 @@ export function FusionPanel({ cards, main, onClose }: PanelProps) {
           <>
             <p className="text-sm text-muted-foreground">
               {main.name}: {main.rarity}★ Lv{main.level} → {rarity}★ Lv{result.target}.
-              {rarity > main.rarity && ` Augment to ${rarity}★ first.`}
+              {rarity > main.rarity &&
+                (result.pile.steps.find((s) => s.isMain)?.base.rarity === main.rarity
+                  ? ` Augment to ${rarity}★ after Lv${MAX_LEVEL[main.kind][main.rarity - 1]}, as your fodder list shows.`
+                  : ` Augment to ${rarity}★ first.`)}
             </p>
             <FusionTable title="Main card fusions" side={result.ideal.main} costs={result.ideal.cost} from={main.level} to={result.target} slots />
             {fodderLevel(result.ideal, main.level, result.target) > 1 && (

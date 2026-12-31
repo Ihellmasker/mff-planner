@@ -45,13 +45,14 @@ const add = (stock: Stock, k: string, n: number) => {
 }
 
 /** Every minimal set of up to 5 materials that guarantees a level up, cheapest first. */
-function recipes(kind: Kind, base: Unit, stock: Stock, mult: number): string[][] {
+function recipes(kind: Kind, base: Unit, stock: Stock, mult: number, tick: () => void): string[][] {
   const options = [...stock]
     .map(([k, count]) => ({ k, count, rate: chance(kind, base, unit(k)) * mult }))
     .filter((o) => o.rate > 0)
     .sort((a, b) => b.rate - a.rate)
   const found: { keys: string[]; cost: number }[] = []
   const pick = (from: number, keys: string[], total: number) => {
+    tick()
     // Highest rates go in first, so dropping any one material would fall short of 100.
     if (total >= 100 - 1e-9) {
       found.push({ keys: [...keys], cost: keys.reduce((sum, k) => sum + unit(k).level ** 2, 0) })
@@ -70,6 +71,30 @@ function recipes(kind: Kind, base: Unit, stock: Stock, mult: number): string[][]
   return found.sort((a, b) => a.cost - b.cost || a.keys.length - b.keys.length).map((f) => f.keys)
 }
 
+/**
+ * The highest level the fodder could possibly reach, so hopeless targets aren't searched.
+ * shortcut: the card count check only runs when all fodder is one source.
+ */
+function affordable(kind: Kind, main: Unit, target: number, fodder: Stack[], toggles: Toggles): number {
+  // Even 5 of the best material, fully levelled, must be able to make 100.
+  for (let level = main.level; level < target; level++) {
+    const best = Math.max(0, ...fodder.map((f) => chance(kind, { ...main, level }, { ...f, level: MAX_LEVEL[kind][f.rarity - 1] })))
+    if (best * multiplier(toggles) * MAX_MATERIALS < 100 - 1e-9) target = level
+  }
+  if (new Set(fodder.map((f) => f.source)).size !== 1) return target
+  // Rarity 5 with matching fodder is the most generous case, so this never undersells.
+  const best = idealPlan(kind, main.source, fodder[0].source, 5, toggles)
+  let left = fodder.reduce((sum, f) => sum + f.quantity * (best.cost[f.level] ?? Infinity), 0)
+  let level = main.level
+  for (; level < target; level++) {
+    const method = best.main.methods[level]
+    if (!method) break
+    left -= method.reduce((sum, l) => sum + best.cost[l], 0)
+    if (left < 0) break
+  }
+  return level
+}
+
 /** Can the fodder take the main card to `target` using only 100% fusions? */
 export function solve(
   kind: Kind,
@@ -77,7 +102,7 @@ export function solve(
   target: number,
   fodder: Stack[],
   toggles: Toggles,
-  budget = 100_000,
+  budget = 1_000_000,
 ): Result {
   const mult = multiplier(toggles)
   const stock: Stock = new Map()
@@ -87,25 +112,29 @@ export function solve(
   const path: Step[] = []
   let best: Step[] = []
   let reached = main.level
-  let nodes = 0
+  let work = 0
   const GIVE_UP = Symbol()
+  const goal = affordable(kind, main, target, fodder, toggles)
+
+  const tick = () => {
+    if (++work > budget) throw GIVE_UP
+  }
 
   const search = (level: number): boolean => {
     if (level > reached) {
       reached = level
       best = [...path]
     }
-    if (level >= target) return true
+    if (level >= goal) return true
     const state = `${level};${[...stock].map(([k, n]) => `${k}x${n}`).sort().join(',')}`
     if (failed.has(state)) return false
-    if (++nodes > budget) throw GIVE_UP
 
     // Fuse into the main card (null) or into one fodder card to level it up first.
     for (const baseKey of [null, ...stock.keys()]) {
       const base = baseKey ? unit(baseKey) : { ...main, level }
       if (baseKey && base.level >= MAX_LEVEL[kind][base.rarity - 1]) continue
       if (baseKey) add(stock, baseKey, -1)
-      for (const used of recipes(kind, base, stock, mult)) {
+      for (const used of recipes(kind, base, stock, mult, tick)) {
         for (const k of used) add(stock, k, -1)
         const raised = baseKey && key({ ...base, level: base.level + 1 })
         if (raised) add(stock, raised, 1)
@@ -127,7 +156,7 @@ export function solve(
 
   let status: Result['status']
   try {
-    status = search(main.level) ? 'yes' : 'no'
+    status = search(main.level) && goal === target ? 'yes' : 'no'
   } catch (e) {
     if (e !== GIVE_UP) throw e
     status = 'unknown'
@@ -190,4 +219,31 @@ export function idealPlan(kind: Kind, mainSource: Source, fodderSource: Source, 
     if (best) main.methods[from] = best.levels
   }
   return { cost, main, fodder }
+}
+
+/**
+ * `solve` up to the max of `rarity`, augmenting first. If that fails, try maxing the current rarity before
+ * augmenting: dropped cards get better rates from fodder of their own rarity.
+ */
+export function solveTo(kind: Kind, main: Unit, rarity: number, fodder: Stack[], toggles: Toggles): Result {
+  const target = MAX_LEVEL[kind][rarity - 1]
+  const direct = solve(kind, { ...main, rarity }, target, fodder, toggles)
+  const current = MAX_LEVEL[kind][main.rarity - 1]
+  if (direct.status === 'yes' || rarity === main.rarity || main.level >= current) return direct
+
+  const first = solve(kind, main, current, fodder, toggles)
+  if (first.status !== 'yes') return direct
+  // shortcut: only the first plan found for stage one is tried, search both stages together if it misses cases.
+  const stock: Stock = new Map()
+  for (const f of fodder) add(stock, key(f), f.quantity)
+  for (const step of first.steps) {
+    for (const used of step.materials) add(stock, key(used), -1)
+    if (!step.isMain) {
+      add(stock, key(step.base), -1)
+      add(stock, key({ ...step.base, level: step.base.level + 1 }), 1)
+    }
+  }
+  const left = [...stock].map(([k, quantity]) => ({ ...unit(k), quantity }))
+  const second = solve(kind, { ...main, rarity, level: current }, target, left, toggles)
+  return second.status === 'yes' ? { ...second, steps: [...first.steps, ...second.steps] } : direct
 }

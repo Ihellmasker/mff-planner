@@ -1,7 +1,10 @@
+import { useMemo } from 'react'
+import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { ElementIcon } from './Element'
 import { byAbility } from './lib/group'
 import { MAX_LEVEL } from './lib/solver'
+import { statuses, type Status } from './lib/status'
 import type { OwnedCard } from './lib/types'
 
 type Actions = {
@@ -11,10 +14,18 @@ type Actions = {
   onDelete: (cards: OwnedCard[]) => void
 }
 
-/** `stack` holds the identical fodder cards this row stands for. */
-type RowProps = Actions & { card: OwnedCard; stack?: OwnedCard[]; selected?: boolean }
+const TONES: Record<Status['tone'], string> = {
+  maxed: 'bg-emerald-700 text-white',
+  ready: 'bg-sky-700 text-white',
+  mobius: 'bg-violet-700 text-white',
+  short: 'bg-muted text-muted-foreground',
+  unknown: 'bg-amber-600 text-black',
+}
 
-function Row({ card, stack, selected, onSelect, onEdit, onCopy, onDelete }: RowProps) {
+/** `stack` holds the identical fodder cards this row stands for. */
+type RowProps = Actions & { card: OwnedCard; stack?: OwnedCard[]; selected?: boolean; status?: Status[] }
+
+function Row({ card, stack, selected, status, onSelect, onEdit, onCopy, onDelete }: RowProps) {
   const count = stack?.length
   const size = stack ? 'size-10' : 'size-16'
   const one = count && count > 1 ? ' one' : ''
@@ -29,9 +40,16 @@ function Row({ card, stack, selected, onSelect, onEdit, onCopy, onDelete }: RowP
         {card.name} · {card.rarity}★ · {card.level}/{MAX_LEVEL[card.kind][card.rarity - 1]}
         {count ? ` · ×${count}` : ''}
       </span>
+      {status && (
+        <span className="flex flex-wrap gap-1">
+          {status.map(({ label, tone }) => (
+            <Badge key={label} className={TONES[tone]}>{label}</Badge>
+          ))}
+        </span>
+      )}
     </>
   )
-  const layout = 'flex min-w-56 flex-1 items-center gap-3 text-left'
+  const layout = 'flex min-w-56 flex-1 flex-wrap items-center gap-3 text-left'
   return (
     <div className={`flex flex-wrap items-center gap-3 rounded-lg border p-2 ${selected ? 'border-primary bg-muted/50' : ''}`}>
       {card.role === 'main' ? (
@@ -60,6 +78,11 @@ function Row({ card, stack, selected, onSelect, onEdit, onCopy, onDelete }: RowP
 }
 
 export function CardList({ cards, selectedId, ...actions }: Actions & { cards: OwnedCard[]; selectedId?: number }) {
+  // Checking the fodder is a search, so only redo it when the cards change.
+  const status = useMemo(
+    () => new Map(cards.filter((c) => c.role === 'main').map((c) => [c.id, statuses(c, cards)])),
+    [cards],
+  )
   if (!cards.length) return <p className="text-muted-foreground">No cards yet.</p>
   return (
     <div className="grid gap-6">
@@ -70,7 +93,7 @@ export function CardList({ cards, selectedId, ...actions }: Actions & { cards: O
             {group.ability}
           </h3>
           {group.mains.map((card) => (
-            <Row key={card.id} card={card} selected={card.id === selectedId} {...actions} />
+            <Row key={card.id} card={card} selected={card.id === selectedId} status={status.get(card.id)} {...actions} />
           ))}
           {group.stacks.length > 0 && (
             <ul className="ml-4 grid gap-2 border-l pl-3 sm:ml-8">
