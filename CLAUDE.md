@@ -41,7 +41,8 @@ Source: wiki pages saved by the user, text in `docs/wiki/`. Rates as data: `data
 - Fodder may be a different rarity from the main card (user). Wiki: for dropped<dropped, same-name rates need equal rarity; otherwise use `dropped<dropped-other` (different name/rarity).
 
 ## Fusion screen
-- Picked by ability (from main cards), target rarity (current or higher) and fodder type (summoned/dropped, used by the ideal tables).
+- A closable side panel (full screen on phones).
+- Set up by selecting a main card in My cards; then choose target rarity (current or higher) and fodder type (summoned/dropped, used by the ideal tables).
 - Shows the ideal main and fodder fusion tables (cheapest in Lv1 cards), then whether the owned fodder is enough.
 - Separate toggles for Mobius Day and Mog Amulet.
 

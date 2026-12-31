@@ -69,7 +69,7 @@ export function CardForm({ card, copy, abilities, onSaved, onCancel }: Props) {
 
   return (
     <>
-        <form onSubmit={submit} className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <form onSubmit={submit} className="grid gap-3 @md:grid-cols-2 @3xl:grid-cols-4">
           <Field label="Card name">
             <Input required value={form.name} onChange={(e) => set({ name: e.target.value })} />
           </Field>

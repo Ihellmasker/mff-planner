@@ -1,15 +1,14 @@
-import { useMemo, useState } from 'react'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { XIcon } from 'lucide-react'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { Button } from '@/components/ui/button'
 import { Label } from '@/components/ui/label'
 import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select'
 import { Switch } from '@/components/ui/switch'
-import { AbilityInput } from './AbilityInput'
 import { ElementIcon } from './Element'
 import { idealPlan, MAX_LEVEL, solve, type Source, type Step, type Unit } from './lib/solver'
 import type { OwnedCard } from './lib/types'
 
 const describe = (u: Unit) => `${u.rarity}★ ${u.source} Lv${u.level}`
-const optionName = (c: OwnedCard) => `${c.ability} (${c.name})`
 
 /** "2 × Lv1 + 1 × Lv2" from a list with repeats. */
 function group<T>(items: T[], name: (item: T) => string) {
@@ -67,8 +66,8 @@ function FusionTable({ title, side, costs, from, to, slots }: TableProps) {
             <th className="py-2 pr-4">Fusion</th>
             <th className="py-2 pr-4">Method</th>
             <th className="py-2 pr-4">Cost</th>
-            <th className="py-2 pr-4">Cumulative cost</th>
-            {slots && <th className="py-2">Cumulative bank slots</th>}
+            <th className="py-2 pr-4">Total cost</th>
+            {slots && <th className="py-2">Bank slots</th>}
           </tr>
         </thead>
         <tbody>{rows}</tbody>
@@ -84,16 +83,18 @@ function fodderLevel(ideal: Ideal, from: number, to: number) {
   return highest
 }
 
-export function FusionPanel({ cards }: { cards: OwnedCard[] }) {
-  const [search, setSearch] = useState('')
-  const [chosenRarity, setRarity] = useState(0)
-  const [chosenSource, setSource] = useState<Source>()
+type PanelProps = { cards: OwnedCard[]; main?: OwnedCard; onClose: () => void }
+
+export function FusionPanel({ cards, main, onClose }: PanelProps) {
+  const closeButton = useRef<HTMLButtonElement>(null)
+  useEffect(() => closeButton.current?.focus({ preventScroll: true }), [main?.id])
+  // Choices belong to the card they were made for; another card starts from its defaults.
+  const [choice, setChoice] = useState<{ id?: number; rarity?: number; source?: Source }>({})
   const [mobius, setMobius] = useState(false)
   const [amulet, setAmulet] = useState(false)
-  const mains = cards.filter((c) => c.role === 'main').sort((a, b) => optionName(a).localeCompare(optionName(b)))
-  const wanted = search.trim().toLowerCase()
-  const main =
-    mains.find((c) => optionName(c).toLowerCase() === wanted) ?? mains.find((c) => c.ability.toLowerCase() === wanted)
+  const { rarity: chosenRarity = 0, source: chosenSource } = choice.id === main?.id ? choice : {}
+  const choose = (changes: { rarity?: number; source?: Source }) =>
+    setChoice({ id: main?.id, rarity: chosenRarity, source: chosenSource, ...changes })
   const rarity = main ? Math.max(chosenRarity, main.rarity) : 0
 
   const result = useMemo(() => {
@@ -112,42 +113,39 @@ export function FusionPanel({ cards }: { cards: OwnedCard[] }) {
     return { target, fodder, source, ideal, pile }
   }, [cards, main, rarity, chosenSource, mobius, amulet])
 
+  // Hidden rather than unmounted by the parent, so the toggles survive closing it.
+  if (!main) return null
+
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Fusion check</CardTitle>
-      </CardHeader>
-      <CardContent className="grid grid-cols-[minmax(0,1fr)] gap-4">
-        <div className="grid gap-3 sm:grid-cols-[1fr_auto_auto]">
-          <Label className="grid gap-1.5">
-            Ability
-            <AbilityInput
-              placeholder="Type or pick an ability"
-              options={mains.map((c) => ({ label: optionName(c), element: c.element }))}
-              value={search}
-              onChange={(value) => {
-                setSearch(value)
-                setRarity(0)
-                setSource(undefined)
-              }}
-            />
-          </Label>
+    <aside
+      id="fusion-check"
+      aria-label="Fusion check"
+      onKeyDown={(e) => e.key === 'Escape' && onClose()}
+      className="fixed inset-0 z-40 overflow-y-auto overscroll-contain bg-card p-4 lg:sticky lg:inset-auto lg:top-0 lg:h-screen lg:w-[34rem] lg:shrink-0 lg:border-l xl:w-[42rem]"
+    >
+      <div className="mb-4 flex items-start justify-between gap-2">
+        <h2 className="flex flex-wrap items-center gap-2 font-medium">
+          Fusion check: <ElementIcon element={main.element} /> {main.ability} ({main.name})
+        </h2>
+        <Button ref={closeButton} variant="ghost" size="icon" aria-label="Close fusion check" onClick={onClose}>
+          <XIcon />
+        </Button>
+      </div>
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-4">
+        <div className="grid gap-3 sm:grid-cols-[auto_auto] sm:justify-start">
           <Label className="grid gap-1.5">
             Max out at rarity
-            <NativeSelect className="w-full" disabled={!main} value={rarity} onChange={(e) => setRarity(Number(e.target.value))}>
-              {!main && <NativeSelectOption value={0}>—</NativeSelectOption>}
-              {main &&
-                [1, 2, 3, 4, 5].filter((n) => n >= main.rarity).map((n) => (
+            <NativeSelect className="w-full" value={rarity} onChange={(e) => choose({ rarity: Number(e.target.value) })}>
+              {[1, 2, 3, 4, 5].filter((n) => n >= main.rarity).map((n) => (
                   <NativeSelectOption key={n} value={n}>
                     {n}★{n === main.rarity ? ' (current)' : ''}
                   </NativeSelectOption>
-                ))}
+              ))}
             </NativeSelect>
           </Label>
           <Label className="grid gap-1.5">
             Fodder type
-            <NativeSelect className="w-full" disabled={!main} value={result?.source ?? ''} onChange={(e) => setSource(e.target.value as Source)}>
-              {!main && <NativeSelectOption value="">—</NativeSelectOption>}
+            <NativeSelect className="w-full" value={result?.source ?? ''} onChange={(e) => choose({ source: e.target.value as Source })}>
               <NativeSelectOption value="summoned">Summoned</NativeSelectOption>
               <NativeSelectOption value="dropped">Dropped</NativeSelectOption>
             </NativeSelect>
@@ -157,13 +155,11 @@ export function FusionPanel({ cards }: { cards: OwnedCard[] }) {
           <Label><Switch checked={mobius} onCheckedChange={setMobius} />Mobius Day</Label>
           <Label><Switch checked={amulet} onCheckedChange={setAmulet} />Mog Amulet</Label>
         </div>
-        {!mains.length && <p className="text-sm text-muted-foreground">Add a card with the role Main to use this.</p>}
-        {main && result && (main.level >= result.target ? (
+        {result && (main.level >= result.target ? (
           <p className="text-lg font-medium">{main.name} is already at Lv{main.level}, the max for {rarity}★.</p>
         ) : (
           <>
             <p className="text-sm text-muted-foreground">
-              <ElementIcon element={main.element} className="mr-1.5 size-4 align-text-bottom" />
               {main.name}: {main.rarity}★ Lv{main.level} → {rarity}★ Lv{result.target}.
               {rarity > main.rarity && ` Augment to ${rarity}★ first.`}
             </p>
@@ -195,7 +191,7 @@ export function FusionPanel({ cards }: { cards: OwnedCard[] }) {
             </div>
           </>
         ))}
-      </CardContent>
-    </Card>
+      </div>
+    </aside>
   )
 }
