@@ -1,4 +1,5 @@
-import { useState, type FormEvent, type ReactNode } from 'react'
+import { Undo2Icon } from 'lucide-react'
+import { useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -16,6 +17,9 @@ const Field = ({ label, children }: { label: string; children: ReactNode }) => (
 )
 
 const range = (n: number) => Array.from({ length: n }, (_, i) => i + 1)
+
+/** What can be changed about a saved card. */
+type Entry = { card: CatalogCard; role: Role; level: number }
 
 type Props = {
   card?: OwnedCard
@@ -36,16 +40,61 @@ export function CardForm({ card, copy, onSaved, onCancel }: Props) {
   const role: Role = picked && unfusable(picked) ? 'main' : chosenRole
   const maxLevel = picked ? MAX_LEVEL[picked.kind][picked.rarity - 1] : 10
   const level = Math.min(chosenLevel, maxLevel)
+  // Editing saves as you go: what was last sent, what came before it, and saves kept in order.
+  const last = useRef<Entry | undefined>(card && { card: { ...card, id: card.card }, role: card.role, level: card.level })
+  const [history, setHistory] = useState<Entry[]>([])
+  const [undos, setUndos] = useState(0) // renews the search box, which keeps its own text
+  const queue = useRef(Promise.resolve())
+
+  function show(entry: Entry) {
+    setPicked(entry.card)
+    setRole(entry.role)
+    setLevel(entry.level)
+  }
+
+  function send(entry: Entry) {
+    last.current = entry
+    show(entry)
+    const request: CardRequest = { card: entry.card.id, role: entry.role, level: entry.level }
+    queue.current = queue.current
+      .then(() => api('PUT', `/api/cards/${card!.id}`, request))
+      .then(
+        () => {
+          setError('')
+          onSaved(entry.card.name, false)
+        },
+        (err: Error) => setError(`Not saved: ${err.message}`),
+      )
+  }
+
+  function change(patch: Partial<Entry>) {
+    const before = last.current
+    if (!editing || !before) return show({ card: picked!, role: chosenRole, level: chosenLevel, ...patch })
+    const next = { card: picked ?? before.card, role: chosenRole, level: chosenLevel, ...patch }
+    if (unfusable(next.card)) next.role = 'main'
+    next.level = Math.min(next.level, MAX_LEVEL[next.card.kind][next.card.rarity - 1])
+    if (next.card.id === before.card.id && next.role === before.role && next.level === before.level) return show(next)
+    setHistory([...history, before])
+    send(next)
+  }
+
+  function undo() {
+    const previous = history.at(-1)!
+    setHistory(history.slice(0, -1))
+    setUndos(undos + 1)
+    send(previous)
+  }
 
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
+    if (editing) return // already saved
     const keep = (e.nativeEvent as SubmitEvent).submitter?.getAttribute('value') === 'keep'
     if (!picked) return setError('Pick a card from the list')
     setSaving(true)
     setError('')
     try {
       const request: CardRequest = { card: picked.id, role, level, quantity: quantity || 1 }
-      await api(editing ? 'PUT' : 'POST', editing ? `/api/cards/${card.id}` : '/api/cards', request)
+      await api('POST', '/api/cards', request)
       onSaved(picked.name, keep)
       setSaving(false)
     } catch (err) {
@@ -58,7 +107,8 @@ export function CardForm({ card, copy, onSaved, onCancel }: Props) {
     <form onSubmit={submit} className="grid gap-3 @md:grid-cols-2 @3xl:grid-cols-3">
       <div className="col-span-full grid gap-2">
         <Field label="Card">
-          <CardPicker picked={picked} onPick={setPicked} />
+          {/* Typing clears the choice without saving anything. */}
+          <CardPicker key={undos} picked={picked} onPick={(next) => (next ? change({ card: next }) : setPicked(undefined))} />
         </Field>
         <div aria-live="polite" className="text-sm">
           {picked && <CardSummary card={picked} />}
@@ -71,13 +121,13 @@ export function CardForm({ card, copy, onSaved, onCancel }: Props) {
       ) : (
         <>
           <Field label="Role">
-            <NativeSelect className="w-full" value={role} onChange={(e) => setRole(e.target.value as Role)}>
+            <NativeSelect className="w-full" value={role} onChange={(e) => change({ role: e.target.value as Role })}>
               <NativeSelectOption value="main">Main</NativeSelectOption>
               <NativeSelectOption value="fodder">Fodder</NativeSelectOption>
             </NativeSelect>
           </Field>
           <Field label="Ability level">
-            <NativeSelect className="w-full" value={level} onChange={(e) => setLevel(Number(e.target.value))}>
+            <NativeSelect className="w-full" value={level} onChange={(e) => change({ level: Number(e.target.value) })}>
               {range(maxLevel).map((n) => <NativeSelectOption key={n} value={n}>{n}</NativeSelectOption>)}
             </NativeSelect>
           </Field>
@@ -90,9 +140,18 @@ export function CardForm({ card, copy, onSaved, onCancel }: Props) {
       )}
       {error && <p role="alert" className="text-destructive col-span-full">{error}</p>}
       <div className="flex gap-2 col-span-full">
-        <Button type="submit" disabled={saving}>{saving ? 'Saving…' : editing ? 'Save' : 'Add'}</Button>
-        {!editing && <Button type="submit" value="keep" variant="secondary" disabled={saving}>Add more</Button>}
-        {card && <Button type="button" variant="outline" onClick={onCancel}>Cancel</Button>}
+        {editing ? (
+          <Button type="button" variant="outline" disabled={!history.length} onClick={undo}>
+            <Undo2Icon />
+            Undo
+          </Button>
+        ) : (
+          <>
+            <Button type="submit" disabled={saving}>{saving ? 'Saving…' : 'Add'}</Button>
+            <Button type="submit" value="keep" variant="secondary" disabled={saving}>Add more</Button>
+            {card && <Button type="button" variant="outline" onClick={onCancel}>Cancel</Button>}
+          </>
+        )}
       </div>
     </form>
   )

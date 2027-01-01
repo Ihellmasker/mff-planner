@@ -49,7 +49,9 @@ export function viewGroups(
     const ranks = group.mains.flatMap((c) => (statusOf(c) ?? []).map((s) => READY_ORDER.indexOf(s.tone)))
     return Math.min(READY_ORDER.length, ...ranks)
   }
-  // Ties go by class, then stay A–Z.
+  // Ties go by class, then rarity (high first), then stay A–Z.
   const job = (group: AbilityGroup) => (sort === 'ability' ? 0 : jobRank(group))
-  return shown.sort((a, b) => rank(a) - rank(b) || job(a) - job(b))
+  const stars = (group: AbilityGroup) =>
+    sort === 'ability' ? 0 : Math.max(...(group.mains.length ? group.mains : group.stacks.flat()).map((c) => c.rarity))
+  return shown.sort((a, b) => rank(a) - rank(b) || job(a) - job(b) || stars(b) - stars(a))
 }

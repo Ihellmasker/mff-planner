@@ -52,3 +52,8 @@ test('hiding fast learners keeps the fodder beside them', () => {
   const shown = viewGroups(mixed, () => [], { ...NO_FILTERS, sort: 'ability', hideFast: true })
   assert.deepEqual(shown.map((g) => [g.ability, g.mains.length]), [['Bolt', 0], ['Cut', 1]])
 })
+
+test('rarity comes before the name', () => {
+  const same = byAbility([card('Aqua', 'A', { rarity: 3 }), card('Bolt', 'B', { rarity: 5 })])
+  assert.deepEqual(viewGroups(same, () => [], { ...NO_FILTERS, sort: 'element' }).map((g) => g.ability), ['Bolt', 'Aqua'])
+})

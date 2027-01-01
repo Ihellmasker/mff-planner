@@ -10,7 +10,7 @@ export function byAbility(cards: OwnedCard[]): AbilityGroup[] {
   // Ignore case, or differently typed copies of a name would sort apart.
   const text = (a: string, b: string) => a.localeCompare(b, undefined, { sensitivity: 'base' })
   const sorted = [...cards].sort(
-    (a, b) => text(a.ability, b.ability) || jobRank(a) - jobRank(b) || text(a.name, b.name) || b.rarity - a.rarity || b.level - a.level || a.id - b.id,
+    (a, b) => text(a.ability, b.ability) || jobRank(a) - jobRank(b) || b.rarity - a.rarity || text(a.name, b.name) || b.level - a.level || a.id - b.id,
   )
   for (const card of sorted) {
     const ability = card.ability.toLowerCase()

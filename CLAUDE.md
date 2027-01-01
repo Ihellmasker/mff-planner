@@ -50,7 +50,7 @@ Source: wiki pages saved by the user, text in `docs/wiki/`. Rates as data: `data
 ## Card list
 - Built for 150+ main cards: compact rows grouped by ability, fodder folded until opened.
 - Second view, "Icons": a wall of tiles like in game, statuses as dots (colours in `src/tones.tsx`), fodder stacks optional. The choice of view is remembered in the browser.
-- Search, element, rarity and status filters; sorts (ready first by default) in `src/lib/view.ts`; ties go by class (Warrior, Mage, Ranger, Monk, Support), then A–Z (user). Filters reset on reload.
+- Search, element, rarity and status filters; sorts (ready first by default) in `src/lib/view.ts`; ties go by class (Warrior, Mage, Ranger, Monk, Support), then rarity (high first), then A–Z (user). Filters reset on reload.
 - Badges are worked out in a Web Worker (`src/useStatuses.ts`), cached by what affects them.
 
 ## Main card status
@@ -58,7 +58,7 @@ Source: wiki pages saved by the user, text in `docs/wiki/`. Rates as data: `data
 - Next rarity also tries maxing the current rarity before augmenting. Each card is checked alone, so mains sharing fodder can all show ready.
 
 ## Fusion screen
-- One closable side panel (`src/SidePanel.tsx`, full screen on phones). Clicking any card opens it to edit; a main card also shows its fusion check below the form (user). Fodder, Fast Learners and no-ability cards don't.
+- One closable side panel (`src/SidePanel.tsx`, full screen on phones). Clicking any card opens it to edit (changes save at once, with step-by-step Undo until the panel is reopened); a main card also shows its fusion check below the form (user). Fodder, Fast Learners and no-ability cards don't.
 - In the check, choose target rarity (current or higher) and fodder type (summoned/dropped, used by the ideal tables).
 - Shows the ideal main and fodder fusion tables (cheapest in Lv1 cards), then whether the owned fodder is enough.
 - Separate toggles for Mobius Day and Mog Amulet.
