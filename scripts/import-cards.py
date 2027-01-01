@@ -71,7 +71,7 @@ def main(spreadsheet, thumbnail_dir):
             errors.append(f"{card_id}: {', '.join(problems)}")
             continue
         cards[card_id] = {
-            'id': card_id, 'name': row['A'], 'ability': ability, 'kind': KINDS[job], 'source': source,
+            'id': card_id, 'name': row['A'], 'ability': ability, 'kind': KINDS[job], 'job': job, 'source': source,
             'element': element, 'rarity': int(rarity[1]), 'fast': rarity[2] == '+', 'image': image,
         }
 

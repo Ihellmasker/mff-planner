@@ -1,4 +1,4 @@
-import { ELEMENTS } from './lib/types'
+import { ELEMENTS, JOBS } from './lib/types'
 
 /** Border and background for anything belonging to an element. Typed so none can be missed. */
 export const ELEMENT_TINT: Record<(typeof ELEMENTS)[number], string> = {
@@ -17,4 +17,11 @@ export function ElementIcon({ element, className = 'size-5' }: { element: string
   const name = ELEMENTS.find((e) => e.toLowerCase() === element.toLowerCase())
   if (!name) return null
   return <img src={`/elements/${name.toLowerCase()}.webp`} alt={name} title={name} className={`inline-block shrink-0 ${className}`} />
+}
+
+/** The class icons are white, so they sit on a dark disc to stay visible over art. */
+export function JobIcon({ job, className = 'size-5' }: { job: string; className?: string }) {
+  const name = JOBS.find((j) => j === job)
+  if (!name) return null
+  return <img src={`/jobs/${name.toLowerCase()}.webp`} alt={name} title={name} className={`inline-block shrink-0 rounded-full bg-black/60 p-0.5 ${className}`} />
 }

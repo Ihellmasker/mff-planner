@@ -7,7 +7,7 @@ import { NO_FILTERS, viewGroups, type Filters } from './view'
 
 let id = 0
 const card = (ability: string, name: string, extra: Partial<OwnedCard> = {}): OwnedCard => ({
-  id: ++id, card: name, fast: false, ability, name, role: 'main', level: 1, rarity: 3, kind: 'attack', source: 'summoned', element: 'Fire', image: null, ...extra,
+  id: ++id, job: 'Mage', card: name, fast: false, ability, name, role: 'main', level: 1, rarity: 3, kind: 'attack', source: 'summoned', element: 'Fire', image: null, ...extra,
 })
 const cards = [
   card('Aero', 'Sylph', { element: 'Wind' }),

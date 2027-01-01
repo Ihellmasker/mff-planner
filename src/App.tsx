@@ -13,7 +13,7 @@ import type { OwnedCard } from './lib/types'
 export default function App() {
   const [cards, setCards] = useState<OwnedCard[]>([])
   // The add/edit panel, when open. `n` gives each opening a fresh form.
-  const [form, setForm] = useState<{ card?: OwnedCard; stack?: OwnedCard[]; copy?: boolean; n: number; added?: string }>()
+  const [form, setForm] = useState<{ card?: OwnedCard; stack?: OwnedCard[]; copy?: boolean; n: number; added?: string; times?: number }>()
   const [selectedId, setSelectedId] = useState<number>()
   const [error, setError] = useState('')
 
@@ -91,14 +91,16 @@ export default function App() {
               <CardActions card={form.card} stack={form.stack} onCopy={copy} onDelete={(c) => void remove(c)} />
             </div>
           )}
-          {form.added && <p role="status" className="mb-3 text-sm text-muted-foreground">Added {form.added}.</p>}
+          {form.added && <p role="status" className="mb-3 text-sm text-muted-foreground">Added {form.added}{(form.times ?? 1) > 1 && `, ${form.times} times`}.</p>}
           <CardForm
             key={form.n}
             card={form.card}
             copy={form.copy}
-            onSaved={(name) => {
+            onSaved={(name, keep) => {
               // Adding stays open for the next card; editing and copying are done.
-              if (form.card) setForm(undefined)
+              // "Add more" also keeps what was entered, so the form isn't renewed.
+              if (keep) setForm((old) => old && { ...old, added: name, times: old.added === name ? (old.times ?? 1) + 1 : 1 })
+              else if (form.card) setForm(undefined)
               else open({ added: name })
               void load()
             }}

@@ -24,9 +24,9 @@ Status: first version built.
 - Small Node server serves the API and built frontend. One Docker container, one data volume, no login (LAN only).
 
 ## Data model
-- Catalog: `data/cards.json`, from the spreadsheet's "Final Card Database" tab: id, name, ability, kind, source, element, rarity, fast, image. Only cards with an ability, Material excluded. Job Support -> support, all others -> attack. Each rarity of a card is its own entry, so augmenting = editing and picking the higher one. Never drop an id: saved cards point at them.
+- Catalog: `data/cards.json`, from the spreadsheet's "Final Card Database" tab: id, name, ability, kind, job (class: Warrior, Ranger, Mage, Monk, Support; icons in `public/jobs/`), source, element, rarity, fast, image. Only cards with an ability, Material excluded. Job Support -> support, all others -> attack. Each rarity of a card is its own entry, so augmenting = editing and picking the higher one. Never drop an id: saved cards point at them.
 - Fixes on load, not in the data (`fixCatalog` in `src/lib/search.ts`): `$(#player_name)` shows as WoL; a 3★ marked dropped whose 4★/5★ are summoned is summoned (user, 40 cards).
-- Open: 339 `(Scroll)` 3★ cards are marked dropped although their description says summoning only; waiting on the user.
+- `(Scroll)` cards (355, all 3★) are bought from a shop: shown as Shop, fuse as summoned (user).
 - Saved: `owned` table: catalog id, role, level. One row is one physical card; identical fodder is only stacked in the UI (`src/lib/group.ts`). Main cards are added one at a time.
 - Elements: None, Fire, Water, Wind, Earth, Light, Dark, Life, Prismatic (in that order); icons in `public/elements/`. A few abilities come in several elements.
 - My cards is grouped by ability: main cards, then fodder stacks under them. Each group is tinted by element (`ELEMENT_TINT` in `src/Element.tsx`); a first pass, to be reviewed by the user.

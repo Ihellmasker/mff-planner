@@ -7,7 +7,7 @@ import { Switch } from '@/components/ui/switch'
 import { CardActions } from './CardActions'
 import { CardFilters } from './CardFilters'
 import { CardTile } from './CardTile'
-import { ELEMENT_TINT, ElementIcon } from './Element'
+import { ELEMENT_TINT, ElementIcon, JobIcon } from './Element'
 import { byAbility, type AbilityGroup } from './lib/group'
 import { MAX_LEVEL } from './lib/solver'
 import type { Status } from './lib/status'
@@ -36,6 +36,7 @@ function Row({ card, stack, selected, status, onSelect, onEdit, onCopy, onDelete
       ) : (
         <span className={`${size} block rounded bg-muted`} />
       )}
+      <JobIcon job={card.job} />
       <span className="font-medium">
         {card.name} · {stars(card)} · {card.level}/{MAX_LEVEL[card.kind][card.rarity - 1]}
         {count ? ` · ×${count}` : ''}

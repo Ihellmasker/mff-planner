@@ -5,7 +5,7 @@ import type { OwnedCard } from './types'
 
 let id = 0
 const card = (level: number, role: OwnedCard['role'], source: OwnedCard['source'] = 'summoned', rarity = 3): OwnedCard => ({
-  id: ++id, card: 'c1', fast: false, name: 'x', ability: 'Fire', level, role, source, kind: 'attack', element: 'Fire', rarity, image: null,
+  id: ++id, job: 'Mage', card: 'c1', fast: false, name: 'x', ability: 'Fire', level, role, source, kind: 'attack', element: 'Fire', rarity, image: null,
 })
 const labels = (main: OwnedCard, fodder: number, source?: OwnedCard['source']) =>
   statuses(main, [main, ...Array.from({ length: fodder }, () => card(1, 'fodder', source))]).map((s) => s.label)

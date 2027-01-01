@@ -2,12 +2,13 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import cards from '../../data/cards.json'
 import { fixCatalog, searchCatalog } from './search'
-import { ELEMENTS, type CatalogCard } from './types'
+import { ELEMENTS, JOBS, type CatalogCard } from './types'
 
 test('imported catalog is usable', () => {
   assert.equal(new Set(cards.map((c) => c.id)).size, cards.length)
   for (const c of cards) {
     assert.ok((ELEMENTS as readonly string[]).includes(c.element), c.id)
+    assert.ok((JOBS as readonly string[]).includes(c.job), c.id)
     assert.ok(c.rarity >= 1 && c.rarity <= 5 && c.name && c.ability && c.image, c.id)
   }
   const amazon = cards.find((c) => c.name === 'Amazon' && c.rarity === 3)
@@ -32,5 +33,8 @@ test('3★ versions of summoned cards are summoned', () => {
   assert.equal(source(cards as CatalogCard[], 'c0054'), 'dropped') // Ifrit 3★ as imported
   const fixed = fixCatalog(cards as CatalogCard[])
   assert.equal(source(fixed, 'c0054'), 'summoned')
-  assert.equal(fixed.filter((c) => c.source !== source(cards as CatalogCard[], c.id)).length, 40)
+  assert.equal(fixed.filter((c) => !c.shop && c.source !== source(cards as CatalogCard[], c.id)).length, 40)
+  const scrolls = fixed.filter((c) => c.shop)
+  assert.equal(scrolls.length, 355)
+  assert.ok(scrolls.every((c) => c.source === 'summoned'))
 })

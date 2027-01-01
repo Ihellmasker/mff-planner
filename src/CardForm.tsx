@@ -20,7 +20,8 @@ const range = (n: number) => Array.from({ length: n }, (_, i) => i + 1)
 type Props = {
   card?: OwnedCard
   copy?: boolean
-  onSaved: (name: string) => void
+  /** `keep` leaves the form as it is, to add more like it. */
+  onSaved: (name: string, keep: boolean) => void
   onCancel: () => void
 }
 
@@ -36,15 +37,17 @@ export function CardForm({ card, copy, onSaved, onCancel }: Props) {
   const maxLevel = picked ? MAX_LEVEL[picked.kind][picked.rarity - 1] : 10
   const level = Math.min(chosenLevel, maxLevel)
 
-  async function submit(e: FormEvent) {
+  async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
+    const keep = (e.nativeEvent as SubmitEvent).submitter?.getAttribute('value') === 'keep'
     if (!picked) return setError('Pick a card from the list')
     setSaving(true)
     setError('')
     try {
       const request: CardRequest = { card: picked.id, role, level, quantity: quantity || 1 }
       await api(editing ? 'PUT' : 'POST', editing ? `/api/cards/${card.id}` : '/api/cards', request)
-      onSaved(picked.name)
+      onSaved(picked.name, keep)
+      if (keep) setSaving(false)
     } catch (err) {
       setError((err as Error).message)
       setSaving(false)
@@ -86,6 +89,7 @@ export function CardForm({ card, copy, onSaved, onCancel }: Props) {
       {error && <p role="alert" className="text-destructive col-span-full">{error}</p>}
       <div className="flex gap-2 col-span-full">
         <Button type="submit" disabled={saving}>{saving ? 'Saving…' : editing ? 'Save' : 'Add'}</Button>
+        {!editing && <Button type="submit" value="keep" variant="secondary" disabled={saving}>Add more</Button>}
         {card && <Button type="button" variant="outline" onClick={onCancel}>Cancel</Button>}
       </div>
     </form>

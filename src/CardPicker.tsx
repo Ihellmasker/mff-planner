@@ -1,10 +1,10 @@
 import { Autocomplete } from '@base-ui/react/autocomplete'
 import { useEffect, useMemo, useState } from 'react'
 import { Input } from '@/components/ui/input'
-import { ElementIcon } from './Element'
+import { ElementIcon, JobIcon } from './Element'
 import { api } from './lib/api'
 import { searchCatalog } from './lib/search'
-import { stars, type CatalogCard } from './lib/types'
+import { sourceName, stars, type CatalogCard } from './lib/types'
 
 const LIMIT = 50
 let loaded: Promise<CatalogCard[]> | undefined
@@ -24,7 +24,8 @@ export function CardSummary({ card }: { card: CatalogCard }) {
         </span>
         <span className="flex items-center gap-1 text-muted-foreground">
           <ElementIcon element={card.element} className="size-4" />
-          {card.ability} · {card.source === 'summoned' ? 'Summoned' : 'Dropped'}
+          <JobIcon job={card.job} className="size-4" />
+          {card.ability} · {card.job} · <span className="capitalize">{sourceName(card)}</span>
         </span>
       </span>
     </span>

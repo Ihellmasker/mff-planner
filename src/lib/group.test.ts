@@ -5,7 +5,7 @@ import type { OwnedCard } from './types'
 
 let id = 0
 const card = (name: string, level: number, role: OwnedCard['role'] = 'fodder', ability = 'Flame Cross'): OwnedCard => ({
-  id: ++id, card: name.toLowerCase(), fast: false, name, ability, level, role, kind: 'attack', source: 'dropped', element: '', rarity: 3, image: null,
+  id: ++id, job: 'Mage', card: name.toLowerCase(), fast: false, name, ability, level, role, kind: 'attack', source: 'dropped', element: '', rarity: 3, image: null,
 })
 
 test('stacks identical fodder under its ability, never main cards', () => {

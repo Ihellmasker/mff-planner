@@ -3,17 +3,22 @@ import type { CatalogCard } from './types'
 /**
  * Fixes applied on top of the imported data, in name order:
  * - the game's placeholder for the player's name shows as WoL;
- * - a 3★ listed as dropped whose higher rarities are summoned is summoned (user).
+ * - a 3★ listed as dropped whose higher rarities are summoned is summoned (user);
+ * - Scroll cards come from a shop and fuse as summoned (user).
  */
 export function fixCatalog(cards: CatalogCard[]): CatalogCard[] {
   const key = (card: CatalogCard) => `${card.name}|${card.ability}`
   const summoned = new Set(cards.filter((card) => card.rarity > 3 && card.source === 'summoned').map(key))
   return cards
-    .map((card): CatalogCard => ({
-      ...card,
-      name: card.name.replaceAll('$(#player_name)', 'WoL'),
-      source: card.rarity === 3 && summoned.has(key(card)) ? 'summoned' : card.source,
-    }))
+    .map((card): CatalogCard => {
+      const shop = card.name.endsWith('(Scroll)')
+      return {
+        ...card,
+        name: card.name.replaceAll('$(#player_name)', 'WoL'),
+        source: shop || (card.rarity === 3 && summoned.has(key(card))) ? 'summoned' : card.source,
+        shop,
+      }
+    })
     .sort((a, b) => a.name.localeCompare(b.name))
 }
 

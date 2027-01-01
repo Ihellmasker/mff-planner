@@ -6,9 +6,9 @@ import { ElementIcon } from './Element'
 import { SidePanel } from './SidePanel'
 import { idealPlan, MAX_LEVEL, solveTo, type Source, type Step, type Unit } from './lib/solver'
 import { fodderFor } from './lib/status'
-import type { OwnedCard } from './lib/types'
+import { sourceName, type OwnedCard } from './lib/types'
 
-const describe = (u: Unit) => `${u.rarity}★ ${u.source} Lv${u.level}`
+const describe = (u: Unit & { shop?: boolean }) => `${u.rarity}★ ${sourceName(u)} Lv${u.level}`
 
 /** "2 × Lv1 + 1 × Lv2" from a list with repeats. */
 function group<T>(items: T[], name: (item: T) => string) {
@@ -139,7 +139,7 @@ export function FusionPanel({ cards, main, actions, onClose }: PanelProps) {
           <Label className="grid gap-1.5">
             Fodder type
             <NativeSelect className="w-full" value={result?.source ?? ''} onChange={(e) => choose({ source: e.target.value as Source })}>
-              <NativeSelectOption value="summoned">Summoned</NativeSelectOption>
+              <NativeSelectOption value="summoned">Summoned or Shop</NativeSelectOption>
               <NativeSelectOption value="dropped">Dropped</NativeSelectOption>
             </NativeSelect>
           </Label>
