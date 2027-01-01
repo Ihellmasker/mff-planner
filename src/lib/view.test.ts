@@ -7,7 +7,7 @@ import { NO_FILTERS, viewGroups, type Filters } from './view'
 
 let id = 0
 const card = (ability: string, name: string, extra: Partial<OwnedCard> = {}): OwnedCard => ({
-  id: ++id, ability, name, role: 'main', level: 1, rarity: 3, kind: 'attack', source: 'summoned', element: 'Fire', image: null, ...extra,
+  id: ++id, card: name, fast: false, ability, name, role: 'main', level: 1, rarity: 3, kind: 'attack', source: 'summoned', element: 'Fire', image: null, ...extra,
 })
 const cards = [
   card('Aero', 'Sylph', { element: 'Wind' }),
@@ -36,4 +36,6 @@ test('filters, keeping fodder-only abilities out of card filters', () => {
   assert.deepEqual(show({ rarity: 4 }), ['Cura'])
   assert.deepEqual(show({ status: 'maxed' }), ['Cura', 'Blizzard'])
   assert.deepEqual(show({ status: 'mobius' }), [])
+  const mixed = byAbility([card('Taunt', 'A', { element: 'Fire' }), card('Taunt', 'B', { element: 'Dark' })])
+  assert.equal(viewGroups(mixed, () => [], { ...NO_FILTERS, elements: ['Dark'] }).length, 1)
 })

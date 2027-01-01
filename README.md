@@ -5,7 +5,16 @@ Tracks Mobius Final Fantasy ability cards and checks whether your fodder can max
 ## Run on a server
     docker compose up -d --build
 Open `http://<server>:3000`. There is no login: keep it on your LAN or VPN.
-Cards and images are in the `mff-data` volume.
+Your cards and the card art are in the `mff-data` volume. Copy the art in once, and after each import:
+
+    docker compose cp appdata/thumbnails/. mff-planner:/data/thumbnails
+
+## Update the card list
+`data/cards.json` is built from the "Final Card Database" tab of the card spreadsheet:
+
+    python -I scripts/import-cards.py <spreadsheet.xlsx> <thumbnail folder>
+
+This also copies the art it needs to `appdata/thumbnails` (not committed). Restart or rebuild afterwards.
 
 ## Develop (Node 20+)
     npm install

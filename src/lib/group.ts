@@ -20,7 +20,7 @@ export function byAbility(cards: OwnedCard[]): AbilityGroup[] {
       group.mains.push(card)
       continue
     }
-    const key = [ability, card.name.toLowerCase(), card.kind, card.source, card.rarity, card.level].join('|')
+    const key = [ability, card.card, card.level].join('|')
     let stack = stacks.get(key)
     if (!stack) {
       stacks.set(key, (stack = []))

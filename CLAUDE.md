@@ -9,12 +9,13 @@ Status: first version built.
 
 ## Layout
 - `src/lib/solver.ts`: fusion search, 100% fusions only, levels fodder first when needed.
-- `server/index.ts`: node:http API, SQLite (better-sqlite3 11, for Node 20), images in `DATA_DIR/images`. Images are uploaded only: Fandom blocks downloading by URL.
+- `server/index.ts`: node:http API, SQLite (better-sqlite3 11, for Node 20), serves card art from `DATA_DIR/thumbnails`.
+- `scripts/import-cards.py`: spreadsheet + thumbnails -> `data/cards.json` (committed) and `DATA_DIR/thumbnails` (not committed). Usage in README.
 - `src/App.tsx`, `CardForm.tsx`, `FusionPanel.tsx`: UI. `src/components/ui/` is shadcn.
 
 ## Requirements
-- Add cards manually: card, current rarity, current skill level, role (main or fodder), image.
-- Images are uploaded and stored locally by the app.
+- Add cards by picking them from the card database; record role (main or fodder) and current skill level. No cards outside the database.
+- Card art comes from the local thumbnail folder (no uploads).
 - Select a main card and see whether stored fodder is enough to fuse it to the max ability level of the next rarity, both on Mobius Day and not.
 - Single user, self-hosted on a homelab server, persistent storage.
 
@@ -23,8 +24,11 @@ Status: first version built.
 - Small Node server serves the API and built frontend. One Docker container, one data volume, no login (LAN only).
 
 ## Data model
-- Element is required, one of None (default), Fire, Water, Wind, Earth, Light, Dark, Life, Prismatic (in that order); icons in `public/elements/`.
-One `card` table: name, ability, kind (attack/support), source (summoned/dropped), element, rarity, level, role (main/fodder), image file. One row is one physical card; identical fodder is only stacked in the UI (`src/lib/group.ts`). Main cards are added one at a time. Cards with the same name and ability share an image.
+- Catalog: `data/cards.json`, from the spreadsheet's "Final Card Database" tab: id, name, ability, kind, source, element, rarity, fast, image. Only cards with an ability, Material excluded. Job Support -> support, all others -> attack. Each rarity of a card is its own entry, so augmenting = editing and picking the higher one. Never drop an id: saved cards point at them.
+- Fixes on load, not in the data (`fixCatalog` in `src/lib/search.ts`): `$(#player_name)` shows as WoL; a 3★ marked dropped whose 4★/5★ are summoned is summoned (user, 40 cards).
+- Open: 339 `(Scroll)` 3★ cards are marked dropped although their description says summoning only; waiting on the user.
+- Saved: `owned` table: catalog id, role, level. One row is one physical card; identical fodder is only stacked in the UI (`src/lib/group.ts`). Main cards are added one at a time.
+- Elements: None, Fire, Water, Wind, Earth, Light, Dark, Life, Prismatic (in that order); icons in `public/elements/`. A few abilities come in several elements.
 - My cards is grouped by ability: main cards, then fodder stacks under them. Each group is tinted by element (`ELEMENT_TINT` in `src/Element.tsx`); a first pass, to be reviewed by the user.
 
 ## Game rules
@@ -39,6 +43,9 @@ Source: wiki pages saved by the user, text in `docs/wiki/`. Rates as data: `data
 - At most 5 fodder cards per fusion (user).
 - Augmentation keeps the ability level: 3 star Lv6 becomes 4 star Lv6, 2 levels below the max of 8 (user).
 - Fodder may be a different rarity from the main card (user). Wiki: for dropped<dropped, same-name rates need equal rarity; otherwise use `dropped<dropped-other` (different name/rarity).
+
+### Fast Learner cards (★3+, ★4+, ★5+)
+- Main only, never fodder; no fusion check (user). Stored and shown as maxed for their number (3+ = 6/6), with the + wherever rarity shows (user). Own "Fast learner" status.
 
 ## Card list
 - Built for 150+ main cards: compact rows grouped by ability, fodder folded until opened.

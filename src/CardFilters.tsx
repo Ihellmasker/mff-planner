@@ -14,6 +14,7 @@ const STATUSES = [
   ['maxed', 'Maxed'],
   ['short', 'Needs fodder'],
   ['unknown', 'Too many to check'],
+  ['fast', 'Fast learner'],
 ] as const
 
 type Props = { filters: Filters; onChange: (filters: Filters) => void }

@@ -7,6 +7,7 @@ export const TONES: Record<Status['tone'], string> = {
   mobius: 'bg-violet-600 text-white',
   short: 'bg-zinc-600 text-white',
   unknown: 'bg-amber-500 text-black',
+  fast: 'bg-rose-600 text-white',
 }
 
 export const StatusDot = ({ tone }: { tone: Status['tone'] }) => (

@@ -5,7 +5,7 @@ import type { OwnedCard } from './types'
 
 let id = 0
 const card = (level: number, role: OwnedCard['role'], source: OwnedCard['source'] = 'summoned', rarity = 3): OwnedCard => ({
-  id: ++id, name: 'x', ability: 'Fire', level, role, source, kind: 'attack', element: 'Fire', rarity, image: null,
+  id: ++id, card: 'c1', fast: false, name: 'x', ability: 'Fire', level, role, source, kind: 'attack', element: 'Fire', rarity, image: null,
 })
 const labels = (main: OwnedCard, fodder: number, source?: OwnedCard['source']) =>
   statuses(main, [main, ...Array.from({ length: fodder }, () => card(1, 'fodder', source))]).map((s) => s.label)
@@ -18,6 +18,10 @@ test('reports what the fodder can reach', () => {
   assert.deepEqual(labels(card(6, 'main'), 40), ['Maxed at 3★', 'Ready for 4★ max'])
   // 6->7 takes 5 x 20% normally, 4 x 24% on Mobius Day; 7->8 takes more
   assert.ok(labels(card(6, 'main'), 14).includes('Ready for 4★ max on Mobius Day') || labels(card(6, 'main'), 14).length === 1)
+})
+
+test('fast learners are only reported as such', () => {
+  assert.deepEqual(statuses({ ...card(6, 'main'), fast: true }, []).map((s) => s.label), ['Fast learner'])
 })
 
 test('dropped cards can max their rarity before augmenting', () => {

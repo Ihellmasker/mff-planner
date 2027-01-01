@@ -12,7 +12,7 @@ export type Filters = {
 }
 export const NO_FILTERS: Filters = { search: '', elements: [], rarity: 0, status: 'all', sort: 'ready' }
 
-const READY_ORDER: Status['tone'][] = ['ready', 'mobius', 'unknown', 'short', 'maxed']
+const READY_ORDER: Status['tone'][] = ['ready', 'mobius', 'unknown', 'short', 'maxed', 'fast']
 
 /** Filters and sorts groups that are already in A–Z order. */
 export function viewGroups(
@@ -24,7 +24,9 @@ export function viewGroups(
   const matches = (text: string) => text.toLowerCase().includes(wanted)
 
   const shown = groups.flatMap((group) => {
-    if (elements.length && !elements.includes(group.element)) return []
+    // Some abilities come in several elements, so any card of the group counts.
+    const owned = [...group.mains, ...group.stacks.flat()]
+    if (elements.length && !owned.some((card) => elements.includes(card.element))) return []
     const wholeGroup = matches(group.ability) || group.stacks.some((stack) => matches(stack[0].name))
     const mains = group.mains.filter(
       (card) =>

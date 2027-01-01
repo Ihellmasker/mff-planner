@@ -8,7 +8,6 @@ import { CardList } from './CardList'
 import { FusionPanel } from './FusionPanel'
 import { SidePanel } from './SidePanel'
 import { api } from './lib/api'
-import { byAbility } from './lib/group'
 import type { OwnedCard } from './lib/types'
 
 export default function App() {
@@ -49,7 +48,7 @@ export default function App() {
     await load()
   }
 
-  const selected = cards.find((c) => c.id === selectedId && c.role === 'main')
+  const selected = cards.find((c) => c.id === selectedId && c.role === 'main' && !c.fast)
 
   return (
     <div className="flex items-start">
@@ -97,7 +96,6 @@ export default function App() {
             key={form.n}
             card={form.card}
             copy={form.copy}
-            abilities={byAbility(cards).map((g) => ({ label: g.ability, element: g.element }))}
             onSaved={(name) => {
               // Adding stays open for the next card; editing and copying are done.
               if (form.card) setForm(undefined)

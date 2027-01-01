@@ -1,7 +1,7 @@
 import { MAX_LEVEL, solveTo } from './solver'
 import type { OwnedCard } from './types'
 
-export type Status = { label: string; tone: 'maxed' | 'ready' | 'mobius' | 'short' | 'unknown' }
+export type Status = { label: string; tone: 'maxed' | 'ready' | 'mobius' | 'short' | 'unknown' | 'fast' }
 
 export const fodderFor = (main: OwnedCard, cards: OwnedCard[]) =>
   cards.filter(
@@ -10,6 +10,9 @@ export const fodderFor = (main: OwnedCard, cards: OwnedCard[]) =>
 
 /** Badges for a main card: its current rarity, then the next one. Amulets are ignored. */
 export function statuses(main: OwnedCard, cards: OwnedCard[]): Status[] {
+  // Comes maxed and is never fused, so there is nothing to check.
+  if (main.fast) return [{ label: 'Fast learner', tone: 'fast' }]
+
   const stock = fodderFor(main, cards).map((c) => ({ ...c, quantity: 1 }))
   const found: Status[] = []
   let unsure = false
@@ -36,5 +39,5 @@ export function statuses(main: OwnedCard, cards: OwnedCard[]): Status[] {
 /** Everything a card's badges depend on, so unchanged cards aren't checked again. */
 export function statusKey(main: OwnedCard, fodder: OwnedCard[]): string {
   const pile = fodder.map((c) => `${c.source}${c.rarity}.${c.level}`).sort()
-  return [main.kind, main.source, main.rarity, main.level, ...pile].join()
+  return [main.kind, main.source, main.fast, main.rarity, main.level, ...pile].join()
 }
