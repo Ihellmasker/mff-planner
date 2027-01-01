@@ -28,6 +28,12 @@ test('cards with no ability are only reported as such', () => {
   assert.deepEqual(statuses({ ...card(1, 'main'), ability: 'No ability' }, []).map((s) => s.label), ['No ability'])
 })
 
+test('fodder of another class is a different ability', () => {
+  const main = card(5, 'main')
+  const others = Array.from({ length: 8 }, () => ({ ...card(1, 'fodder'), job: 'Warrior' }))
+  assert.deepEqual(statuses(main, [main, ...others]).map((s) => s.label), ['Needs fodder'])
+})
+
 test('dropped cards can max their rarity before augmenting', () => {
   // 5 x 3★ only guarantee 5->6 while the main is still 3★; 6->8 then takes 30 x 4★.
   const main = card(5, 'main', 'dropped')

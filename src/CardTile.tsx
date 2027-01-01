@@ -1,7 +1,7 @@
 import { ELEMENT_TINT, ElementIcon, JobIcon } from './Element'
 import { MAX_LEVEL } from './lib/solver'
 import type { Status } from './lib/status'
-import { NO_ABILITY, stars, unfusable, type OwnedCard } from './lib/types'
+import { NO_ABILITY, stars, type OwnedCard } from './lib/types'
 import { StatusDot } from './tones'
 
 type Props = {
@@ -28,7 +28,7 @@ export function CardTile({ card, element, count, status, selected, onClick }: Pr
         type="button"
         aria-label={label}
         title={label}
-        aria-pressed={isMain && !unfusable(card) ? selected : undefined}
+        aria-pressed={isMain ? selected : undefined}
         onClick={onClick}
         className={`relative size-20 cursor-pointer overflow-hidden rounded-lg border-2 outline-none focus-visible:ring-3 focus-visible:ring-ring ${ELEMENT_TINT[element as keyof typeof ELEMENT_TINT] ?? ''} ${selected ? 'ring-3 ring-primary' : ''}`}
       >

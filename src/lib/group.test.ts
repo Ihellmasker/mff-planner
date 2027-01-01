@@ -26,3 +26,8 @@ test('cards with no ability are grouped by element', () => {
   const egg = (element: string) => ({ ...card('Egg', 1, 'main', 'No ability'), element })
   assert.deepEqual(byAbility([egg('Life'), egg('Fire'), egg('Life')]).map((g) => [g.element, g.mains.length]).sort(), [['Fire', 1], ['Life', 2]])
 })
+
+test('one ability name in two classes is two groups', () => {
+  const groups = byAbility([card('A', 1, 'main'), { ...card('B', 1, 'main'), job: 'Warrior' }])
+  assert.deepEqual(groups.map((g) => g.job).sort(), ['Mage', 'Warrior'])
+})

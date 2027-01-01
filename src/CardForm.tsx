@@ -47,7 +47,7 @@ export function CardForm({ card, copy, onSaved, onCancel }: Props) {
       const request: CardRequest = { card: picked.id, role, level, quantity: quantity || 1 }
       await api(editing ? 'PUT' : 'POST', editing ? `/api/cards/${card.id}` : '/api/cards', request)
       onSaved(picked.name, keep)
-      if (keep) setSaving(false)
+      setSaving(false)
     } catch (err) {
       setError((err as Error).message)
       setSaving(false)

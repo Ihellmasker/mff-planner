@@ -5,7 +5,7 @@ export type Status = { label: string; tone: 'maxed' | 'ready' | 'mobius' | 'shor
 
 export const fodderFor = (main: OwnedCard, cards: OwnedCard[]) =>
   cards.filter(
-    (c) => c.role === 'fodder' && c.kind === main.kind && c.ability.toLowerCase() === main.ability.toLowerCase(),
+    (c) => c.role === 'fodder' && c.job === main.job && c.ability.toLowerCase() === main.ability.toLowerCase(),
   )
 
 /** Badges for a main card: its current rarity, then the next one. Amulets are ignored. */

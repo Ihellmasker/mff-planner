@@ -39,3 +39,16 @@ test('filters, keeping fodder-only abilities out of card filters', () => {
   const mixed = byAbility([card('Taunt', 'A', { element: 'Fire' }), card('Taunt', 'B', { element: 'Dark' })])
   assert.equal(viewGroups(mixed, () => [], { ...NO_FILTERS, elements: ['Dark'] }).length, 1)
 })
+
+test('ties go by class, then ability', () => {
+  const same = byAbility([card('Aqua', 'A', { job: 'Support' }), card('Bolt', 'B', { job: 'Monk' }), card('Cut', 'C', { job: 'Warrior' }), card('Dash', 'D', { job: 'Warrior' })])
+  const order = (sort: Filters['sort']) => viewGroups(same, () => [], { ...NO_FILTERS, sort }).map((g) => g.ability)
+  assert.deepEqual(order('element'), ['Cut', 'Dash', 'Bolt', 'Aqua'])
+  assert.deepEqual(order('ability'), ['Aqua', 'Bolt', 'Cut', 'Dash'])
+})
+
+test('hiding fast learners keeps the fodder beside them', () => {
+  const mixed = byAbility([card('Aqua', 'A', { fast: true }), card('Bolt', 'B', { fast: true }), card('Bolt', 'C', { role: 'fodder' }), card('Cut', 'D')])
+  const shown = viewGroups(mixed, () => [], { ...NO_FILTERS, sort: 'ability', hideFast: true })
+  assert.deepEqual(shown.map((g) => [g.ability, g.mains.length]), [['Bolt', 0], ['Cut', 1]])
+})

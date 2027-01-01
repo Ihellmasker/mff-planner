@@ -11,13 +11,12 @@ import { ELEMENT_TINT, ElementIcon, JobIcon } from './Element'
 import { byAbility, type AbilityGroup } from './lib/group'
 import { MAX_LEVEL } from './lib/solver'
 import type { Status } from './lib/status'
-import { NO_ABILITY, stars, unfusable, type OwnedCard } from './lib/types'
+import { NO_ABILITY, stars, type OwnedCard } from './lib/types'
 import { NO_FILTERS, viewGroups } from './lib/view'
 import { TONES } from './tones'
 import { useStatuses } from './useStatuses'
 
 type Actions = {
-  onSelect: (card: OwnedCard) => void
   onEdit: (card: OwnedCard, stack?: OwnedCard[]) => void
   onCopy: (card: OwnedCard) => void
   onDelete: (cards: OwnedCard[]) => void
@@ -26,7 +25,7 @@ type Actions = {
 /** `stack` holds the identical fodder cards this row stands for. */
 type RowProps = Actions & { card: OwnedCard; stack?: OwnedCard[]; selected?: boolean; status?: Status[] | 'checking' }
 
-function Row({ card, stack, selected, status, onSelect, onEdit, onCopy, onDelete }: RowProps) {
+function Row({ card, stack, selected, status, onEdit, onCopy, onDelete }: RowProps) {
   const count = stack?.length
   const size = stack ? 'size-8' : 'size-10'
   const summary = (
@@ -52,22 +51,17 @@ function Row({ card, stack, selected, status, onSelect, onEdit, onCopy, onDelete
       )}
     </>
   )
-  const layout = 'flex min-w-56 flex-1 flex-wrap items-center gap-2 text-sm text-left'
   return (
     <div className={`flex flex-wrap items-center gap-2 rounded-lg border p-1.5 ${selected ? 'border-primary bg-muted/50' : ''}`}>
-      {card.role === 'main' && !unfusable(card) ? (
-        <button
-          type="button"
-          aria-pressed={selected}
-          title="Show fusion check"
-          className={`${layout} cursor-pointer rounded outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring`}
-          onClick={() => onSelect(card)}
-        >
-          {summary}
-        </button>
-      ) : (
-        <div className={layout}>{summary}</div>
-      )}
+      <button
+        type="button"
+        aria-pressed={selected}
+        title="Open card"
+        className="flex min-w-56 flex-1 cursor-pointer flex-wrap items-center gap-2 rounded text-left text-sm outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring"
+        onClick={() => onEdit(card, stack)}
+      >
+        {summary}
+      </button>
       <CardActions card={card} stack={stack} onEdit={onEdit} onCopy={onCopy} onDelete={onDelete} />
     </div>
   )
@@ -83,6 +77,7 @@ function Group({ group, selectedId, status, ...actions }: GroupProps) {
       <div className="flex items-center justify-between gap-2">
         <h3 className="flex items-center gap-2 font-semibold">
           <ElementIcon element={group.element} />
+          <JobIcon job={group.job} />
           {group.ability}
         </h3>
         {fodder ? (
@@ -136,6 +131,10 @@ export function CardList({ cards, ...props }: Actions & { cards: OwnedCard[]; se
           Showing {count} of {total} main cards{pending > 0 && ` · checking ${pending}…`}
         </p>
         <div className="flex flex-wrap items-center gap-3">
+          <Label>
+            <Switch checked={filters.hideFast} onCheckedChange={(hideFast) => setFilters({ ...filters, hideFast })} />
+            Hide Fast Learners
+          </Label>
           {icons && (
             <Label>
               <Switch checked={showFodder} onCheckedChange={setShowFodder} />
@@ -164,7 +163,7 @@ export function CardList({ cards, ...props }: Actions & { cards: OwnedCard[]; se
                 element={group.element}
                 status={current.get(card.id)}
                 selected={card.id === props.selectedId}
-                onClick={() => (unfusable(card) ? props.onEdit(card) : props.onSelect(card))}
+                onClick={() => props.onEdit(card)}
               />
             )),
             ...(showFodder ? group.stacks : []).map((stack) => (
@@ -179,7 +178,7 @@ export function CardList({ cards, ...props }: Actions & { cards: OwnedCard[]; se
           ])}
         </div>
       ) : (
-        shown.map((group) => <Group key={`${group.ability.toLowerCase()}|${group.element}`} group={group} status={current} {...props} />)
+        shown.map((group) => <Group key={`${group.ability.toLowerCase()}|${group.job}|${group.element}`} group={group} status={current} {...props} />)
       )}
       {!shown.length && <p className="text-muted-foreground">Nothing matches these filters.</p>}
     </div>

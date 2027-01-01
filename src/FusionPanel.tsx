@@ -1,9 +1,8 @@
-import { useMemo, useState, type ReactNode } from 'react'
+import { useMemo, useState } from 'react'
 import { Label } from '@/components/ui/label'
 import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select'
 import { Switch } from '@/components/ui/switch'
-import { ElementIcon } from './Element'
-import { SidePanel } from './SidePanel'
+import { ElementIcon, JobIcon } from './Element'
 import { idealPlan, MAX_LEVEL, solveTo, type Source, type Step, type Unit } from './lib/solver'
 import { fodderFor } from './lib/status'
 import { sourceName, type OwnedCard } from './lib/types'
@@ -83,20 +82,20 @@ function fodderLevel(ideal: Ideal, from: number, to: number) {
   return highest
 }
 
-type PanelProps = { cards: OwnedCard[]; main?: OwnedCard; actions?: ReactNode; onClose: () => void }
+export type Toggles = { mobius: boolean; amulet: boolean }
 
-export function FusionPanel({ cards, main, actions, onClose }: PanelProps) {
+// The toggles are the caller's, so they last while the panel is closed.
+type Props = { cards: OwnedCard[]; main: OwnedCard; toggles: Toggles; onToggle: (toggles: Toggles) => void }
+
+export function FusionCheck({ cards, main, toggles: { mobius, amulet }, onToggle }: Props) {
   // Choices belong to the card they were made for; another card starts from its defaults.
   const [choice, setChoice] = useState<{ id?: number; rarity?: number; source?: Source }>({})
-  const [mobius, setMobius] = useState(false)
-  const [amulet, setAmulet] = useState(false)
-  const { rarity: chosenRarity = 0, source: chosenSource } = choice.id === main?.id ? choice : {}
+  const { rarity: chosenRarity = 0, source: chosenSource } = choice.id === main.id ? choice : {}
   const choose = (changes: { rarity?: number; source?: Source }) =>
-    setChoice({ id: main?.id, rarity: chosenRarity, source: chosenSource, ...changes })
-  const rarity = main ? Math.max(chosenRarity, main.rarity) : 0
+    setChoice({ id: main.id, rarity: chosenRarity, source: chosenSource, ...changes })
+  const rarity = Math.max(chosenRarity, main.rarity)
 
   const result = useMemo(() => {
-    if (!main) return null
     const toggles = { mobius, amulet }
     const target = MAX_LEVEL[main.kind][rarity - 1]
     const fodder = fodderFor(main, cards)
@@ -109,22 +108,12 @@ export function FusionPanel({ cards, main, actions, onClose }: PanelProps) {
     return { target, fodder, source, ideal, pile }
   }, [cards, main, rarity, chosenSource, mobius, amulet])
 
-  // Hidden rather than unmounted by the parent, so the toggles survive closing it.
-  if (!main) return null
-
   return (
-    <SidePanel
-      label="Fusion check"
-      focusKey={main.id}
-      onClose={onClose}
-      title={
-        <>
-          Fusion check: <ElementIcon element={main.element} /> {main.ability} ({main.name})
-        </>
-      }
-    >
+    <section aria-label="Fusion check" className="border-t pt-4">
       <div className="grid grid-cols-[minmax(0,1fr)] gap-4">
-        {actions}
+        <h3 className="flex items-center gap-2 font-medium">
+          Fusion check: <ElementIcon element={main.element} /> <JobIcon job={main.job} /> {main.ability}
+        </h3>
         <div className="grid gap-3 sm:grid-cols-[auto_auto] sm:justify-start">
           <Label className="grid gap-1.5">
             Max out at rarity
@@ -138,17 +127,17 @@ export function FusionPanel({ cards, main, actions, onClose }: PanelProps) {
           </Label>
           <Label className="grid gap-1.5">
             Fodder type
-            <NativeSelect className="w-full" value={result?.source ?? ''} onChange={(e) => choose({ source: e.target.value as Source })}>
+            <NativeSelect className="w-full" value={result.source} onChange={(e) => choose({ source: e.target.value as Source })}>
               <NativeSelectOption value="summoned">Summoned or Shop</NativeSelectOption>
               <NativeSelectOption value="dropped">Dropped</NativeSelectOption>
             </NativeSelect>
           </Label>
         </div>
         <div className="flex flex-wrap gap-6">
-          <Label><Switch checked={mobius} onCheckedChange={setMobius} />Mobius Day</Label>
-          <Label><Switch checked={amulet} onCheckedChange={setAmulet} />Mog Amulet</Label>
+          <Label><Switch checked={mobius} onCheckedChange={(mobius) => onToggle({ mobius, amulet })} />Mobius Day</Label>
+          <Label><Switch checked={amulet} onCheckedChange={(amulet) => onToggle({ mobius, amulet })} />Mog Amulet</Label>
         </div>
-        {result && (main.level >= result.target ? (
+        {(main.level >= result.target ? (
           <p className="text-lg font-medium">{main.name} is already at Lv{main.level}, the max for {rarity}★.</p>
         ) : (
           <>
@@ -172,7 +161,7 @@ export function FusionPanel({ cards, main, actions, onClose }: PanelProps) {
               <p className="text-sm">
                 {result.fodder.length
                   ? group(result.fodder, (c) => `${describe(c)} ${c.name}`)
-                  : `No ${main.ability} fodder saved.`}
+                  : `No ${main.job} ${main.ability} fodder saved.`}
               </p>
               <p className="text-lg font-medium">
                 {result.pile.status === 'yes' && `Ready: you can reach Lv${result.target}.`}
@@ -188,6 +177,6 @@ export function FusionPanel({ cards, main, actions, onClose }: PanelProps) {
           </>
         ))}
       </div>
-    </SidePanel>
+    </section>
   )
 }

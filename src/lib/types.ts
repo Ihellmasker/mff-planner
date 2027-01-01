@@ -2,7 +2,9 @@ import type { Kind, Source } from './solver'
 
 export const ELEMENTS = ['None', 'Fire', 'Water', 'Wind', 'Earth', 'Light', 'Dark', 'Life', 'Prismatic'] as const
 
-export const JOBS = ['Warrior', 'Ranger', 'Mage', 'Monk', 'Support'] as const
+/** In sort order (user). */
+export const JOBS = ['Warrior', 'Mage', 'Ranger', 'Monk', 'Support'] as const
+export const jobRank = (card: { job: string }) => (JOBS as readonly string[]).indexOf(card.job)
 
 /** One entry of data/cards.json, built from the card spreadsheet. */
 export type CatalogCard = {

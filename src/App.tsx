@@ -5,16 +5,17 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { CardActions } from './CardActions'
 import { CardForm } from './CardForm'
 import { CardList } from './CardList'
-import { FusionPanel } from './FusionPanel'
+import { ElementIcon } from './Element'
+import { FusionCheck, type Toggles } from './FusionPanel'
 import { SidePanel } from './SidePanel'
 import { api } from './lib/api'
 import { unfusable, type OwnedCard } from './lib/types'
 
 export default function App() {
   const [cards, setCards] = useState<OwnedCard[]>([])
-  // The add/edit panel, when open. `n` gives each opening a fresh form.
-  const [form, setForm] = useState<{ card?: OwnedCard; stack?: OwnedCard[]; copy?: boolean; n: number; added?: string; times?: number }>()
-  const [selectedId, setSelectedId] = useState<number>()
+  // The card panel, when open. `n` gives each opening a fresh form.
+  const [form, setForm] = useState<{ card?: OwnedCard; copy?: boolean; n: number; added?: string; times?: number; saved?: boolean }>()
+  const [toggles, setToggles] = useState<Toggles>({ mobius: false, amulet: false })
   const [error, setError] = useState('')
 
   const load = useCallback(
@@ -23,16 +24,10 @@ export default function App() {
   )
   useEffect(() => void load(), [load])
 
-  const open = (next: { card?: OwnedCard; stack?: OwnedCard[]; copy?: boolean; added?: string } = {}) =>
+  const open = (next: { card?: OwnedCard; copy?: boolean; added?: string } = {}) =>
     setForm((old) => ({ ...next, n: (old?.n ?? 0) + 1 }))
-  const edit = (card: OwnedCard, stack?: OwnedCard[]) => open({ card, stack })
+  const edit = (card: OwnedCard) => open({ card })
   const copy = (card: OwnedCard) => open({ card, copy: true })
-
-  // Only one panel shows at a time.
-  const select = (card: OwnedCard) => {
-    setForm(undefined)
-    setSelectedId(card.id)
-  }
 
   /** Takes one card, or a whole stack of identical ones. */
   async function remove(doomed: OwnedCard[]) {
@@ -48,7 +43,9 @@ export default function App() {
     await load()
   }
 
-  const selected = cards.find((c) => c.id === selectedId && c.role === 'main' && !unfusable(c))
+  // The saved card being looked at, as it is now rather than when the panel opened.
+  const viewed = form?.card && !form.copy ? (cards.find((c) => c.id === form.card!.id) ?? form.card) : undefined
+  const stack = viewed?.role === 'fodder' ? cards.filter((c) => c.role === 'fodder' && c.card === viewed.card && c.level === viewed.level) : undefined
 
   return (
     <div className="flex items-start">
@@ -64,48 +61,55 @@ export default function App() {
         <Card>
           <CardHeader>
             <CardTitle>My cards ({cards.length})</CardTitle>
-            <p className="text-sm text-muted-foreground">Click a main card to check its fusions.</p>
+            <p className="text-sm text-muted-foreground">Click a card to edit it. Main cards also show their fusion check.</p>
           </CardHeader>
           <CardContent>
-            <CardList cards={cards} selectedId={form ? undefined : selectedId} onSelect={select} onEdit={edit} onCopy={copy} onDelete={(c) => void remove(c)} />
+            <CardList cards={cards} selectedId={viewed?.id} onEdit={edit} onCopy={copy} onDelete={(c) => void remove(c)} />
           </CardContent>
         </Card>
       </main>
-      {/* Stays mounted while the form is open, so its toggles are kept. */}
-      <FusionPanel
-        cards={cards}
-        main={form ? undefined : selected}
-        actions={selected && <CardActions card={selected} onEdit={edit} onCopy={copy} onDelete={(c) => void remove(c)} />}
-        onClose={() => setSelectedId(undefined)}
-      />
       {form && (
         <SidePanel
-          label={form.card && !form.copy ? 'Edit card' : 'Add card'}
-          title={form.card && !form.copy ? `Edit ${form.card.name}` : 'Add card'}
+          label={viewed ? 'Card' : 'Add card'}
+          title={
+            viewed ? (
+              <>
+                <ElementIcon element={viewed.element} /> {viewed.name}
+              </>
+            ) : (
+              'Add card'
+            )
+          }
           focusKey={form.n}
           onClose={() => setForm(undefined)}
         >
-          {/* The icon view has no buttons on its tiles, so fodder is copied and deleted from here. */}
-          {form.card?.role === 'fodder' && !form.copy && (
+          {viewed && (
             <div className="mb-3">
-              <CardActions card={form.card} stack={form.stack} onCopy={copy} onDelete={(c) => void remove(c)} />
+              <CardActions card={viewed} stack={stack} onCopy={copy} onDelete={(c) => void remove(c)} />
             </div>
           )}
+          {form.saved && <p role="status" className="mb-3 text-sm text-muted-foreground">Saved.</p>}
           {form.added && <p role="status" className="mb-3 text-sm text-muted-foreground">Added {form.added}{(form.times ?? 1) > 1 && `, ${form.times} times`}.</p>}
           <CardForm
             key={form.n}
             card={form.card}
             copy={form.copy}
             onSaved={(name, keep) => {
-              // Adding stays open for the next card; editing and copying are done.
+              // Adding stays open for the next card, and editing to show the result. Copying is done.
               // "Add more" also keeps what was entered, so the form isn't renewed.
               if (keep) setForm((old) => old && { ...old, added: name, times: old.added === name ? (old.times ?? 1) + 1 : 1 })
+              else if (viewed) setForm((old) => old && { ...old, saved: true })
               else if (form.card) setForm(undefined)
               else open({ added: name })
               void load()
             }}
             onCancel={() => setForm(undefined)}
           />
+          {viewed?.role === 'main' && !unfusable(viewed) && (
+            <div className="mt-4">
+              <FusionCheck cards={cards} main={viewed} toggles={toggles} onToggle={setToggles} />
+            </div>
+          )}
         </SidePanel>
       )}
     </div>

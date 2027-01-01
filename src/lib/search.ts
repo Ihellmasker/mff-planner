@@ -7,7 +7,7 @@ import type { CatalogCard } from './types'
  * - Scroll cards come from a shop and fuse as summoned (user).
  */
 export function fixCatalog(cards: CatalogCard[]): CatalogCard[] {
-  const key = (card: CatalogCard) => `${card.name}|${card.ability}`
+  const key = (card: CatalogCard) => `${card.name}|${card.ability}|${card.job}`
   const summoned = new Set(cards.filter((card) => card.rarity > 3 && card.source === 'summoned').map(key))
   return cards
     .map((card): CatalogCard => {
