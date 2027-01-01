@@ -11,7 +11,7 @@ import { ELEMENT_TINT, ElementIcon, JobIcon } from './Element'
 import { byAbility, type AbilityGroup } from './lib/group'
 import { MAX_LEVEL } from './lib/solver'
 import type { Status } from './lib/status'
-import { stars, type OwnedCard } from './lib/types'
+import { NO_ABILITY, stars, unfusable, type OwnedCard } from './lib/types'
 import { NO_FILTERS, viewGroups } from './lib/view'
 import { TONES } from './tones'
 import { useStatuses } from './useStatuses'
@@ -38,7 +38,8 @@ function Row({ card, stack, selected, status, onSelect, onEdit, onCopy, onDelete
       )}
       <JobIcon job={card.job} />
       <span className="font-medium">
-        {card.name} · {stars(card)} · {card.level}/{MAX_LEVEL[card.kind][card.rarity - 1]}
+        {card.name} · {stars(card)}
+        {card.ability !== NO_ABILITY && ` · ${card.level}/${MAX_LEVEL[card.kind][card.rarity - 1]}`}
         {count ? ` · ×${count}` : ''}
       </span>
       {status === 'checking' && <Badge className={TONES.short}>Checking…</Badge>}
@@ -54,7 +55,7 @@ function Row({ card, stack, selected, status, onSelect, onEdit, onCopy, onDelete
   const layout = 'flex min-w-56 flex-1 flex-wrap items-center gap-2 text-sm text-left'
   return (
     <div className={`flex flex-wrap items-center gap-2 rounded-lg border p-1.5 ${selected ? 'border-primary bg-muted/50' : ''}`}>
-      {card.role === 'main' && !card.fast ? (
+      {card.role === 'main' && !unfusable(card) ? (
         <button
           type="button"
           aria-pressed={selected}
@@ -163,7 +164,7 @@ export function CardList({ cards, ...props }: Actions & { cards: OwnedCard[]; se
                 element={group.element}
                 status={current.get(card.id)}
                 selected={card.id === props.selectedId}
-                onClick={() => (card.fast ? props.onEdit(card) : props.onSelect(card))}
+                onClick={() => (unfusable(card) ? props.onEdit(card) : props.onSelect(card))}
               />
             )),
             ...(showFodder ? group.stacks : []).map((stack) => (
@@ -178,7 +179,7 @@ export function CardList({ cards, ...props }: Actions & { cards: OwnedCard[]; se
           ])}
         </div>
       ) : (
-        shown.map((group) => <Group key={group.ability.toLowerCase()} group={group} status={current} {...props} />)
+        shown.map((group) => <Group key={`${group.ability.toLowerCase()}|${group.element}`} group={group} status={current} {...props} />)
       )}
       {!shown.length && <p className="text-muted-foreground">Nothing matches these filters.</p>}
     </div>

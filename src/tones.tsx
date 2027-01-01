@@ -8,6 +8,7 @@ export const TONES: Record<Status['tone'], string> = {
   short: 'bg-zinc-600 text-white',
   unknown: 'bg-amber-500 text-black',
   fast: 'bg-rose-600 text-white',
+  none: 'bg-stone-300 text-black',
 }
 
 export const StatusDot = ({ tone }: { tone: Status['tone'] }) => (

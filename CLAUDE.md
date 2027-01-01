@@ -24,7 +24,7 @@ Status: first version built.
 - Small Node server serves the API and built frontend. One Docker container, one data volume, no login (LAN only).
 
 ## Data model
-- Catalog: `data/cards.json`, from the spreadsheet's "Final Card Database" tab: id, name, ability, kind, job (class: Warrior, Ranger, Mage, Monk, Support; icons in `public/jobs/`), source, element, rarity, fast, image. Only cards with an ability, Material excluded. Job Support -> support, all others -> attack. Each rarity of a card is its own entry, so augmenting = editing and picking the higher one. Never drop an id: saved cards point at them.
+- Catalog: `data/cards.json`, from the spreadsheet's "Final Card Database" tab: id, name, ability, kind, job (class: Warrior, Ranger, Mage, Monk, Support; icons in `public/jobs/`), source, element, rarity, fast, image. Material excluded. Cards with no ability (14: eggs, Metal Slimes) get ability "No ability": main only, no level, no fusion check (`unfusable` in `src/lib/types.ts`). Job Support -> support, all others -> attack. Each rarity of a card is its own entry, so augmenting = editing and picking the higher one. Never drop an id: saved cards point at them.
 - Fixes on load, not in the data (`fixCatalog` in `src/lib/search.ts`): `$(#player_name)` shows as WoL; a 3★ marked dropped whose 4★/5★ are summoned is summoned (user, 40 cards).
 - `(Scroll)` cards (355, all 3★) are bought from a shop: shown as Shop, fuse as summoned (user).
 - Saved: `owned` table: catalog id, role, level. One row is one physical card; identical fodder is only stacked in the UI (`src/lib/group.ts`). Main cards are added one at a time.

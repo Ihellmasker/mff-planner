@@ -1,4 +1,4 @@
-import type { OwnedCard } from './types'
+import { NO_ABILITY, type OwnedCard } from './types'
 
 export type AbilityGroup = { ability: string; element: string; mains: OwnedCard[]; stacks: OwnedCard[][] }
 
@@ -13,8 +13,10 @@ export function byAbility(cards: OwnedCard[]): AbilityGroup[] {
   )
   for (const card of sorted) {
     const ability = card.ability.toLowerCase()
-    let group = groups.get(ability)
-    if (!group) groups.set(ability, (group = { ability: card.ability, element: card.element, mains: [], stacks: [] }))
+    // Cards with no ability share nothing, so they are split by element, to sort and tint with it.
+    const id = card.ability === NO_ABILITY ? `${ability}|${card.element}` : ability
+    let group = groups.get(id)
+    if (!group) groups.set(id, (group = { ability: card.ability, element: card.element, mains: [], stacks: [] }))
     if (group.element === 'None') group.element = card.element
     if (card.role === 'main') {
       group.mains.push(card)

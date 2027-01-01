@@ -6,7 +6,7 @@ import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select'
 import { CardPicker, CardSummary } from './CardPicker'
 import { api } from './lib/api'
 import { MAX_LEVEL } from './lib/solver'
-import type { CardRequest, CatalogCard, OwnedCard, Role } from './lib/types'
+import { unfusable, type CardRequest, type CatalogCard, type OwnedCard, type Role } from './lib/types'
 
 const Field = ({ label, children }: { label: string; children: ReactNode }) => (
   <Label className="grid gap-1.5">
@@ -33,7 +33,7 @@ export function CardForm({ card, copy, onSaved, onCancel }: Props) {
   const [error, setError] = useState('')
   const [saving, setSaving] = useState(false)
   const editing = card && !copy
-  const role: Role = picked?.fast ? 'main' : chosenRole
+  const role: Role = picked && unfusable(picked) ? 'main' : chosenRole
   const maxLevel = picked ? MAX_LEVEL[picked.kind][picked.rarity - 1] : 10
   const level = Math.min(chosenLevel, maxLevel)
 
@@ -64,8 +64,10 @@ export function CardForm({ card, copy, onSaved, onCancel }: Props) {
           {picked && <CardSummary card={picked} />}
         </div>
       </div>
-      {picked?.fast ? (
-        <p className="col-span-full text-sm text-muted-foreground">Fast Learner: already maxed, and can't be used as fodder.</p>
+      {picked && unfusable(picked) ? (
+        <p className="col-span-full text-sm text-muted-foreground">
+          {picked.fast ? 'Fast Learner: already maxed' : 'No ability to level'}, and can't be used as fodder.
+        </p>
       ) : (
         <>
           <Field label="Role">

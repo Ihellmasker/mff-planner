@@ -24,6 +24,10 @@ test('fast learners are only reported as such', () => {
   assert.deepEqual(statuses({ ...card(6, 'main'), fast: true }, []).map((s) => s.label), ['Fast learner'])
 })
 
+test('cards with no ability are only reported as such', () => {
+  assert.deepEqual(statuses({ ...card(1, 'main'), ability: 'No ability' }, []).map((s) => s.label), ['No ability'])
+})
+
 test('dropped cards can max their rarity before augmenting', () => {
   // 5 x 3★ only guarantee 5->6 while the main is still 3★; 6->8 then takes 30 x 4★.
   const main = card(5, 'main', 'dropped')

@@ -5,7 +5,7 @@ import { extname, join, resolve, sep } from 'node:path'
 import cards from '../data/cards.json'
 import { MAX_LEVEL } from '../src/lib/solver'
 import { fixCatalog } from '../src/lib/search'
-import type { CardRequest, CatalogCard, OwnedCard } from '../src/lib/types'
+import { NO_ABILITY, unfusable, type CardRequest, type CatalogCard, type OwnedCard } from '../src/lib/types'
 
 const DATA_DIR = resolve(process.env.DATA_DIR ?? 'appdata')
 const THUMBNAIL_DIR = join(DATA_DIR, 'thumbnails')
@@ -52,10 +52,10 @@ function parseCard(body: CardRequest): Omit<CardRequest, 'quantity'> {
   const { role } = body
   check(role === 'main' || role === 'fodder', 'Invalid role')
   const { id, kind, rarity, fast } = entry!
-  check(!fast || role === 'main', "Fast Learner cards can't be fodder")
+  check(!unfusable(entry!) || role === 'main', "Fast Learners and cards with no ability can't be fodder")
   const max = MAX_LEVEL[kind][rarity - 1]
   // Fast Learners come maxed, whatever was sent.
-  const level = fast ? max : body.level
+  const level = fast ? max : entry!.ability === NO_ABILITY ? 1 : body.level
   check(intIn(level, 1, max), `Ability level must be 1-${max}`)
   return { card: id, role, level }
 }

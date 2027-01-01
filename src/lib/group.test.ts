@@ -21,3 +21,8 @@ test('stacks identical fodder under its ability, never main cards', () => {
   assert.equal(groups[1].mains.length, 2)
   assert.deepEqual(groups[1].stacks.map((s) => [s[0].level, s.length]), [[3, 1], [1, 2]])
 })
+
+test('cards with no ability are grouped by element', () => {
+  const egg = (element: string) => ({ ...card('Egg', 1, 'main', 'No ability'), element })
+  assert.deepEqual(byAbility([egg('Life'), egg('Fire'), egg('Life')]).map((g) => [g.element, g.mains.length]).sort(), [['Fire', 1], ['Life', 2]])
+})

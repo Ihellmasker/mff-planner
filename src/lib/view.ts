@@ -12,7 +12,7 @@ export type Filters = {
 }
 export const NO_FILTERS: Filters = { search: '', elements: [], rarity: 0, status: 'all', sort: 'ready' }
 
-const READY_ORDER: Status['tone'][] = ['ready', 'mobius', 'unknown', 'short', 'maxed', 'fast']
+const READY_ORDER: Status['tone'][] = ['ready', 'mobius', 'unknown', 'short', 'maxed', 'fast', 'none']
 
 /** Filters and sorts groups that are already in A–Z order. */
 export function viewGroups(

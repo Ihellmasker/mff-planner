@@ -29,4 +29,8 @@ export type CardRequest = { card: string; role: Role; level: number; quantity?: 
 
 export const sourceName = (card: { source: Source; shop?: boolean }) => (card.shop ? 'shop' : card.source)
 
+export const NO_ABILITY = 'No ability'
+/** Fast Learners come maxed and some cards have no ability: neither is ever fused, either way round. */
+export const unfusable = (card: { fast: boolean; ability: string }) => card.fast || card.ability === NO_ABILITY
+
 export const stars = (card: { rarity: number; fast: boolean }) => `${card.rarity}★${card.fast ? '+' : ''}`

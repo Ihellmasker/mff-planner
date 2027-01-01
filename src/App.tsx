@@ -8,7 +8,7 @@ import { CardList } from './CardList'
 import { FusionPanel } from './FusionPanel'
 import { SidePanel } from './SidePanel'
 import { api } from './lib/api'
-import type { OwnedCard } from './lib/types'
+import { unfusable, type OwnedCard } from './lib/types'
 
 export default function App() {
   const [cards, setCards] = useState<OwnedCard[]>([])
@@ -48,7 +48,7 @@ export default function App() {
     await load()
   }
 
-  const selected = cards.find((c) => c.id === selectedId && c.role === 'main' && !c.fast)
+  const selected = cards.find((c) => c.id === selectedId && c.role === 'main' && !unfusable(c))
 
   return (
     <div className="flex items-start">

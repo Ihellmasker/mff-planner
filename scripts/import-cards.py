@@ -50,9 +50,10 @@ def main(spreadsheet, thumbnail_dir):
     cards, errors = {}, []
     for row in read_rows(spreadsheet):
         card_id, ability, job = row.get('B', ''), row.get('N', ''), row.get('Q', '')
-        # Materials and cards without an ability can't be fused for ability levels.
-        if not re.fullmatch(r'c\d+', card_id) or not ability or job == 'Material':
+        # Materials aren't ability cards. Eggs and the like have no ability but can still be owned.
+        if not re.fullmatch(r'c\d+', card_id) or job == 'Material':
             continue
+        ability = ability or 'No ability'
         rarity = re.fullmatch(r'★([1-5])(\+?)', row.get('E', ''))
         element, source = row.get('P', ''), SOURCES.get(row.get('F', ''))
         image = f"{row.get('L', '')}_Thum_Atlas.png"
