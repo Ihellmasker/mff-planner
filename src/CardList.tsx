@@ -52,7 +52,7 @@ function Row({ card, stack, selected, status, onEdit, onCopy, onDelete }: RowPro
     </>
   )
   return (
-    <div className={`flex flex-wrap items-center gap-2 rounded-lg border p-1.5 ${selected ? 'border-primary bg-muted/50' : ''}`}>
+    <div className={`flex flex-wrap items-center gap-2 rounded-lg border p-1.5 ${selected ? 'border-yellow-400 bg-yellow-400/15 ring-2 ring-yellow-400' : ''}`}>
       <button
         type="button"
         aria-pressed={selected}
@@ -96,7 +96,7 @@ function Group({ group, selectedId, status, ...actions }: GroupProps) {
         <ul className="ml-4 grid gap-1.5 border-l pl-3 sm:ml-8">
           {group.stacks.map((stack) => (
             <li key={stack[0].id}>
-              <Row card={stack[0]} stack={stack} {...actions} />
+              <Row card={stack[0]} stack={stack} selected={stack.some((c) => c.id === selectedId)} {...actions} />
             </li>
           ))}
         </ul>
@@ -172,6 +172,7 @@ export function CardList({ cards, ...props }: Actions & { cards: OwnedCard[]; se
                 card={stack[0]}
                 element={group.element}
                 count={stack.length}
+                selected={stack.some((c) => c.id === props.selectedId)}
                 onClick={() => props.onEdit(stack[0], stack)}
               />
             )),

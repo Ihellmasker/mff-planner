@@ -23,14 +23,14 @@ export function CardTile({ card, element, count, status, selected, onClick }: Pr
   const label = `${card.name}, ${card.ability}, ${card.element}, ${card.job}, ${card.rarity}${card.fast ? '+' : ''} star, level ${card.level}: ${state}`
   return (
     // The element and class sit over the border, so they can't be inside the button, which clips.
-    <div className={`relative ${isMain ? '' : 'opacity-60 hover:opacity-100 focus-within:opacity-100'}`}>
+    <div className={`relative ${isMain || selected ? '' : 'opacity-60 hover:opacity-100 focus-within:opacity-100'}`}>
       <button
         type="button"
         aria-label={label}
         title={label}
-        aria-pressed={isMain ? selected : undefined}
+        aria-pressed={selected ?? false}
         onClick={onClick}
-        className={`relative size-20 cursor-pointer overflow-hidden rounded-lg border-2 outline-none focus-visible:ring-3 focus-visible:ring-ring ${ELEMENT_TINT[element as keyof typeof ELEMENT_TINT] ?? ''} ${selected ? 'ring-3 ring-primary' : ''}`}
+        className={`relative size-20 cursor-pointer overflow-hidden rounded-lg border-2 outline-none focus-visible:ring-3 focus-visible:ring-ring ${ELEMENT_TINT[element as keyof typeof ELEMENT_TINT] ?? ''} ${selected ? 'ring-4 ring-yellow-400' : ''}`}
       >
         {card.image ? (
           <img src={`/images/${card.image}`} alt="" loading="lazy" className="size-full object-cover" />
