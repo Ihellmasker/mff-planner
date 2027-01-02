@@ -15,7 +15,7 @@ export type CatalogCard = {
   /** The card's class, one of JOBS. */
   job: string
   source: Source
-  /** Bought from a shop (the Scroll cards). Fuses as summoned. */
+  /** Bought from a shop (the Scroll cards). Fuses as a dropped card. */
   shop?: boolean
   element: string
   rarity: number

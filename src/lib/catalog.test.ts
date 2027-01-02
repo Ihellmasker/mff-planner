@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import cards from '../../data/cards.json'
 import { fixCatalog, searchCatalog } from './search'
@@ -36,5 +37,13 @@ test('3★ versions of summoned cards are summoned', () => {
   assert.equal(fixed.filter((c) => !c.shop && c.source !== source(cards as CatalogCard[], c.id)).length, 40)
   const scrolls = fixed.filter((c) => c.shop)
   assert.equal(scrolls.length, 355)
-  assert.ok(scrolls.every((c) => c.source === 'summoned'))
+  assert.ok(scrolls.every((c) => c.source === 'dropped'))
+})
+
+test('the errata are applied to the imported data', () => {
+  const rows = [...readFileSync('docs/errata.md', 'utf8').matchAll(/^\| (c\d+) \| (rarity|ability) \| (.+?) \|/gm)]
+  assert.ok(rows.length >= 14)
+  for (const [, id, field, value] of rows) {
+    assert.equal(String(cards.find((c) => c.id === id)?.[field as 'rarity' | 'ability']), value, id)
+  }
 })

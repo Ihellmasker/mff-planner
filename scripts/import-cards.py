@@ -13,6 +13,7 @@ from pathlib import Path
 SHEET = 'Final Card Database'
 ROOT = Path(__file__).resolve().parent.parent
 CARDS = ROOT / 'data' / 'cards.json'
+ERRATA = ROOT / 'docs' / 'errata.md'
 # The server reads thumbnails from DATA_DIR, which is appdata when developing.
 THUMBNAILS = ROOT / 'appdata' / 'thumbnails'
 NS = '{http://schemas.openxmlformats.org/spreadsheetml/2006/main}'
@@ -46,6 +47,22 @@ def read_rows(path):
             yield cells
 
 
+def apply_errata(cards, errors):
+    """Corrects the spreadsheet's known mistakes, from the table in docs/errata.md."""
+    for line in ERRATA.read_text(encoding='utf-8').splitlines():
+        if not re.match(r'\|\s*c\d+\s*\|', line):
+            continue
+        card_id, field, value = [cell.strip() for cell in line.split('|')[1:4]]
+        if card_id not in cards:
+            errors.append(f'errata: no card {card_id}')
+        elif field == 'rarity' and value in ('1', '2', '3', '4', '5'):
+            cards[card_id]['rarity'] = int(value)
+        elif field == 'ability' and value:
+            cards[card_id]['ability'] = value
+        else:
+            errors.append(f'errata: {card_id} has a bad field or value: {field!r} {value!r}')
+
+
 def main(spreadsheet, thumbnail_dir):
     cards, errors = {}, []
     for row in read_rows(spreadsheet):
@@ -76,6 +93,7 @@ def main(spreadsheet, thumbnail_dir):
             'element': element, 'rarity': int(rarity[1]), 'fast': rarity[2] == '+', 'image': image,
         }
 
+    apply_errata(cards, errors)
     if CARDS.exists():
         # Saved cards point at these ids.
         gone = [c['id'] for c in json.loads(CARDS.read_text(encoding='utf-8')) if c['id'] not in cards]

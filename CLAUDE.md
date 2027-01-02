@@ -26,7 +26,8 @@ Status: first version built.
 ## Data model
 - Catalog: `data/cards.json`, from the spreadsheet's "Final Card Database" tab: id, name, ability, kind, job (class: Warrior, Ranger, Mage, Monk, Support; icons in `public/jobs/`), source, element, rarity, fast, image. Material excluded. Cards with no ability (14: eggs, Metal Slimes) get ability "No ability": main only, no level, no fusion check (`unfusable` in `src/lib/types.ts`). Job Support -> support, all others -> attack. Each rarity of a card is its own entry, so augmenting = editing and picking the higher one. Never drop an id: saved cards point at them.
 - Fixes on load, not in the data (`fixCatalog` in `src/lib/search.ts`): `$(#player_name)` shows as WoL; a 3★ marked dropped whose 4★/5★ are summoned is summoned (user, 40 cards).
-- `(Scroll)` cards (355, all 3★) are bought from a shop: shown as Shop, fuse as summoned (user).
+- `(Scroll)` cards (355; 3★ except the FFRK ones, 2★) are bought from a shop: shown as Shop. They fuse as dropped cards with a different name, even with each other (user, checked in game: 40% for Lv2 into Lv2), and start at ability Lv2.
+- Spreadsheet mistakes go in `docs/errata.md`; the importer applies its table every run (user).
 - Saved: `owned` table: catalog id, role, level. One row is one physical card; identical fodder is only stacked in the UI (`src/lib/group.ts`). Main cards are added one at a time.
 - Elements: None, Fire, Water, Wind, Earth, Light, Dark, Life, Prismatic (in that order); icons in `public/elements/`. A few abilities come in several elements.
 - My cards is grouped by ability: main cards, then fodder stacks under them. Each group is tinted by element (`ELEMENT_TINT` in `src/Element.tsx`); a first pass, to be reviewed by the user.
@@ -59,7 +60,7 @@ Source: wiki pages saved by the user, text in `docs/wiki/`. Rates as data: `data
 
 ## Fusion screen
 - One closable side panel (`src/SidePanel.tsx`, full screen on phones). Clicking any card opens it to edit (changes save at once, with step-by-step Undo until the panel is reopened); a main card also shows its fusion check below the form (user). Fodder, Fast Learners and no-ability cards don't.
-- In the check, choose target rarity (current or higher) and fodder type (summoned/dropped, used by the ideal tables).
+- In the check, choose target rarity (current or higher) and fodder type (summoned/dropped/shop, used by the ideal tables).
 - Shows the ideal main and fodder fusion tables (cheapest in Lv1 cards), then whether the owned fodder is enough.
 - Separate toggles for Mobius Day and Mog Amulet.
 

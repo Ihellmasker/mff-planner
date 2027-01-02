@@ -33,9 +33,9 @@ function repeats(lines: string[]) {
 type Ideal = ReturnType<typeof idealPlan>
 type Side = Ideal['main']
 
-type TableProps = { title: string; side: Side; costs: number[]; from: number; to: number; slots?: boolean }
+type TableProps = { title: string; side: Side; costs: number[]; unit: string; from: number; to: number; slots?: boolean }
 
-function FusionTable({ title, side, costs, from, to, slots }: TableProps) {
+function FusionTable({ title, side, costs, unit, from, to, slots }: TableProps) {
   let total: number | undefined = 0
   let used = 0
   const rows = []
@@ -50,8 +50,8 @@ function FusionTable({ title, side, costs, from, to, slots }: TableProps) {
         <td className="py-2 pr-4">
           {method ? group(method, (l) => `Lv${l} (${Math.round(side.rate(level, l))}% each)`) : 'No rate data'}
         </td>
-        <td className="py-2 pr-4">{cost === undefined ? '—' : `${cost} × Lv1`}</td>
-        <td className="py-2 pr-4">{total === undefined ? '—' : `${total} × Lv1`}</td>
+        <td className="py-2 pr-4">{cost === undefined ? '—' : `${cost} × ${unit}`}</td>
+        <td className="py-2 pr-4">{total === undefined ? '—' : `${total} × ${unit}`}</td>
         {slots && <td className="py-2">{total === undefined ? '—' : used}</td>}
       </tr>,
     )
@@ -77,10 +77,12 @@ function FusionTable({ title, side, costs, from, to, slots }: TableProps) {
 
 /** Highest fodder level the main card's steps need, directly or to make other fodder. */
 function fodderLevel(ideal: Ideal, from: number, to: number) {
-  let highest = Math.max(1, ...ideal.main.methods.slice(from, to).flatMap((m) => m ?? []))
-  for (let level = 1; level < highest; level++) highest = Math.max(highest, ...(ideal.fodder.methods[level] ?? []))
+  let highest = Math.max(ideal.start, ...ideal.main.methods.slice(from, to).flatMap((m) => m ?? []))
+  for (let level = ideal.start; level < highest; level++) highest = Math.max(highest, ...(ideal.fodder.methods[level] ?? []))
   return highest
 }
+
+type FodderType = Source | 'shop'
 
 export type Toggles = { mobius: boolean; amulet: boolean }
 
@@ -89,9 +91,9 @@ type Props = { cards: OwnedCard[]; main: OwnedCard; toggles: Toggles; onToggle: 
 
 export function FusionCheck({ cards, main, toggles: { mobius, amulet }, onToggle }: Props) {
   // Choices belong to the card they were made for; another card starts from its defaults.
-  const [choice, setChoice] = useState<{ id?: number; rarity?: number; source?: Source }>({})
+  const [choice, setChoice] = useState<{ id?: number; rarity?: number; source?: FodderType }>({})
   const { rarity: chosenRarity = 0, source: chosenSource } = choice.id === main.id ? choice : {}
-  const choose = (changes: { rarity?: number; source?: Source }) =>
+  const choose = (changes: { rarity?: number; source?: FodderType }) =>
     setChoice({ id: main.id, rarity: chosenRarity, source: chosenSource, ...changes })
   const rarity = Math.max(chosenRarity, main.rarity)
 
@@ -100,11 +102,12 @@ export function FusionCheck({ cards, main, toggles: { mobius, amulet }, onToggle
     const target = MAX_LEVEL[main.kind][rarity - 1]
     const fodder = fodderFor(main, cards)
     // Default to the type you own when it is all one type, otherwise the main card's.
-    const owned = new Set(fodder.map((c) => c.source))
-    const source = chosenSource ?? (owned.size === 1 ? [...owned][0] : main.source)
-    const ideal = idealPlan(main.kind, main.source, source, rarity, toggles)
+    const owned = new Set<FodderType>(fodder.map(sourceName))
+    const source = chosenSource ?? (owned.size === 1 ? [...owned][0] : sourceName(main))
+    const type = source === 'shop' ? { source: 'dropped' as const, shop: true } : { source }
+    const ideal = idealPlan(main.kind, main, type, rarity, toggles)
     const stock = fodder.map((c) => ({ ...c, quantity: 1 }))
-    const pile = solveTo(main.kind, { source: main.source, rarity: main.rarity, level: main.level }, rarity, stock, toggles)
+    const pile = solveTo(main.kind, { source: main.source, shop: main.shop, rarity: main.rarity, level: main.level }, rarity, stock, toggles)
     return { target, fodder, source, ideal, pile }
   }, [cards, main, rarity, chosenSource, mobius, amulet])
 
@@ -127,9 +130,10 @@ export function FusionCheck({ cards, main, toggles: { mobius, amulet }, onToggle
           </Label>
           <Label className="grid gap-1.5">
             Fodder type
-            <NativeSelect className="w-full" value={result.source} onChange={(e) => choose({ source: e.target.value as Source })}>
-              <NativeSelectOption value="summoned">Summoned or Shop</NativeSelectOption>
+            <NativeSelect className="w-full" value={result.source} onChange={(e) => choose({ source: e.target.value as FodderType })}>
+              <NativeSelectOption value="summoned">Summoned</NativeSelectOption>
               <NativeSelectOption value="dropped">Dropped</NativeSelectOption>
+              <NativeSelectOption value="shop">Shop (Scrolls)</NativeSelectOption>
             </NativeSelect>
           </Label>
         </div>
@@ -148,9 +152,9 @@ export function FusionCheck({ cards, main, toggles: { mobius, amulet }, onToggle
                   ? ` Augment to ${rarity}★ after Lv${MAX_LEVEL[main.kind][main.rarity - 1]}, as your fodder list shows.`
                   : ` Augment to ${rarity}★ first.`)}
             </p>
-            <FusionTable title="Main card fusions" side={result.ideal.main} costs={result.ideal.cost} from={main.level} to={result.target} slots />
-            {fodderLevel(result.ideal, main.level, result.target) > 1 && (
-              <FusionTable title="Fodder fusions" side={result.ideal.fodder} costs={result.ideal.cost} from={1} to={fodderLevel(result.ideal, main.level, result.target)} />
+            <FusionTable title="Main card fusions" side={result.ideal.main} costs={result.ideal.cost} unit={result.ideal.start > 1 ? `Lv${result.ideal.start} scroll` : 'Lv1'} from={main.level} to={result.target} slots />
+            {fodderLevel(result.ideal, main.level, result.target) > result.ideal.start && (
+              <FusionTable title="Fodder fusions" side={result.ideal.fodder} costs={result.ideal.cost} unit={result.ideal.start > 1 ? `Lv${result.ideal.start} scroll` : 'Lv1'} from={result.ideal.start} to={fodderLevel(result.ideal, main.level, result.target)} />
             )}
             <p className="text-xs text-muted-foreground">
               The tables assume {rarity}★ {result.source} fodder. Rates come from the wiki and may differ in game.

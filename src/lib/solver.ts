@@ -2,7 +2,8 @@ import rates from '../../data/fusion-rates.json'
 
 export type Kind = 'attack' | 'support'
 export type Source = 'summoned' | 'dropped'
-export type Unit = { source: Source; rarity: number; level: number }
+/** `shop`: a Scroll, which is dropped but never counts as having the same name. */
+export type Unit = { source: Source; rarity: number; level: number; shop?: boolean }
 export type Stack = Unit & { quantity: number }
 export type Toggles = { mobius: boolean; amulet: boolean }
 export type Step = { isMain: boolean; base: Unit; materials: Unit[] }
@@ -22,7 +23,7 @@ const tables = rates as unknown as Record<Kind, Record<string, Table>>
 export function chance(kind: Kind, base: Unit, material: Unit): number {
   let name = `${base.source}<${material.source}`
   // Only dropped cards have documented rarity rules.
-  if (name === 'dropped<dropped' && base.rarity !== material.rarity) name += '-other'
+  if (name === 'dropped<dropped' && (base.rarity !== material.rarity || base.shop || material.shop)) name += '-other'
   const row = tables[kind][name]?.[base.level]
   if (!row) return 0
   // A higher level material is at least as good, so a gap falls back to the level below.
@@ -31,10 +32,10 @@ export function chance(kind: Kind, base: Unit, material: Unit): number {
 
 export const multiplier = ({ mobius, amulet }: Toggles) => (mobius ? 1.2 : 1) * (amulet ? 1.5 : 1)
 
-const key = (u: Unit) => `${u.source}|${u.rarity}|${u.level}`
+const key = (u: Unit) => `${u.source}|${u.rarity}|${u.level}${u.shop ? '|shop' : ''}`
 const unit = (k: string): Unit => {
-  const [source, rarity, level] = k.split('|')
-  return { source: source as Source, rarity: Number(rarity), level: Number(level) }
+  const [source, rarity, level, shop] = k.split('|')
+  return { source: source as Source, rarity: Number(rarity), level: Number(level), ...(shop && { shop: true }) }
 }
 
 type Stock = Map<string, number>
@@ -83,7 +84,8 @@ function affordable(kind: Kind, main: Unit, target: number, fodder: Stack[], tog
   }
   if (new Set(fodder.map((f) => f.source)).size !== 1) return target
   // Rarity 5 with matching fodder is the most generous case, so this never undersells.
-  const best = idealPlan(kind, main.source, fodder[0].source, 5, toggles)
+  const scrolls = fodder.every((f) => f.shop)
+  const best = idealPlan(kind, main, { source: fodder[0].source, shop: scrolls }, 5, toggles)
   let left = fodder.reduce((sum, f) => sum + f.quantity * (best.cost[f.level] ?? Infinity), 0)
   let level = main.level
   for (; level < target; level++) {
@@ -167,14 +169,18 @@ export function solve(
 /**
  * Cheapest guaranteed way to level a card, counted in Lv1 fodder cards, assuming all cards share a rarity.
  * `methods[n]` lists the fodder levels that take Lv n to n+1; `cost[n]` is the Lv1 cards inside one Lv n fodder.
+ * Scrolls start at Lv2, so theirs are counted in Lv2 scrolls.
  */
-export function idealPlan(kind: Kind, mainSource: Source, fodderSource: Source, rarity: number, toggles: Toggles) {
+type From = { source: Source; shop?: boolean }
+export function idealPlan(kind: Kind, mainCard: From, fodderCard: From, rarity: number, toggles: Toggles) {
   const mult = multiplier(toggles)
   const top = MAX_LEVEL[kind][4]
   const fodderMax = MAX_LEVEL[kind][rarity - 1]
-  const cost: number[] = [0, 1]
-  const rateFor = (source: Source) => (from: number, level: number) =>
-    Math.min(100, chance(kind, { source, rarity, level: from }, { source: fodderSource, rarity, level }) * mult)
+  const start = fodderCard.shop ? 2 : 1
+  const cost: number[] = []
+  cost[start] = 1
+  const rateFor = ({ source, shop }: From) => (from: number, level: number) =>
+    Math.min(100, chance(kind, { source, shop, rarity, level: from }, { ...fodderCard, rarity, level }) * mult)
 
   const cheapest = (from: number, rate: ReturnType<typeof rateFor>) => {
     let best: { levels: number[]; score: number[] } | undefined
@@ -198,7 +204,7 @@ export function idealPlan(kind: Kind, mainSource: Source, fodderSource: Source, 
     return best
   }
 
-  const fodder = { rate: rateFor(fodderSource), methods: [] as number[][] }
+  const fodder = { rate: rateFor(fodderCard), methods: [] as number[][] }
   // Costs of higher level fodder feed back into lower steps, so repeat until nothing gets cheaper.
   for (let changed = true; changed; ) {
     changed = false
@@ -213,12 +219,12 @@ export function idealPlan(kind: Kind, mainSource: Source, fodderSource: Source, 
       }
     }
   }
-  const main = { rate: rateFor(mainSource), methods: [] as number[][] }
+  const main = { rate: rateFor(mainCard), methods: [] as number[][] }
   for (let from = 1; from < top; from++) {
     const best = cheapest(from, main.rate)
     if (best) main.methods[from] = best.levels
   }
-  return { cost, main, fodder }
+  return { cost, start, main, fodder }
 }
 
 /**

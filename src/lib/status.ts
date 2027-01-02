@@ -39,6 +39,6 @@ export function statuses(main: OwnedCard, cards: OwnedCard[]): Status[] {
 
 /** Everything a card's badges depend on, so unchanged cards aren't checked again. */
 export function statusKey(main: OwnedCard, fodder: OwnedCard[]): string {
-  const pile = fodder.map((c) => `${c.source}${c.rarity}.${c.level}`).sort()
-  return [main.kind, main.source, main.fast, main.ability === NO_ABILITY, main.rarity, main.level, ...pile].join()
+  const pile = fodder.map((c) => `${c.source}${c.shop ? 's' : ''}${c.rarity}.${c.level}`).sort()
+  return [main.kind, main.source, main.shop, main.fast, main.ability === NO_ABILITY, main.rarity, main.level, ...pile].join()
 }

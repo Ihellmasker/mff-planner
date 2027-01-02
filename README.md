@@ -14,6 +14,8 @@ Your cards and the card art are in the `mff-data` volume. Copy the art in once, 
 
     python -I scripts/import-cards.py <spreadsheet.xlsx> <thumbnail folder>
 
+Known mistakes in the spreadsheet are corrected from [docs/errata.md](docs/errata.md).
+
 This also copies the art it needs to `appdata/thumbnails` (not committed). Restart or rebuild afterwards.
 
 ## Develop (Node 20+)

@@ -4,7 +4,7 @@ import type { CatalogCard } from './types'
  * Fixes applied on top of the imported data, in name order:
  * - the game's placeholder for the player's name shows as WoL;
  * - a 3★ listed as dropped whose higher rarities are summoned is summoned (user);
- * - Scroll cards come from a shop and fuse as summoned (user).
+ * - Scroll cards come from a shop and fuse as dropped cards with their own name (user).
  */
 export function fixCatalog(cards: CatalogCard[]): CatalogCard[] {
   const key = (card: CatalogCard) => `${card.name}|${card.ability}|${card.job}`
@@ -15,7 +15,7 @@ export function fixCatalog(cards: CatalogCard[]): CatalogCard[] {
       return {
         ...card,
         name: card.name.replaceAll('$(#player_name)', 'WoL'),
-        source: shop || (card.rarity === 3 && summoned.has(key(card))) ? 'summoned' : card.source,
+        source: shop ? 'dropped' : card.rarity === 3 && summoned.has(key(card)) ? 'summoned' : card.source,
         shop,
       }
     })
